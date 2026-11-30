@@ -50,6 +50,21 @@ const MUST = {
     "Haben Sie samstags geöffnet?", "Prof. dr Aleksandar Krunić", "Termin buchen", "Datenschutz",
     "Bewertungen sind auf Serbisch", "Ljubica Pavlović",
   ],
+  ar: [
+    "قائمة الأسعار",            // nav Prices
+    "تعال بقلقك.",              // hero h1a
+    "لاحظت تغيّرًا في جلدي",     // hero c[0][0]
+    "أقرب موعد متاح",           // hero.first
+    "التحضير",                  // a Mohs step title
+    "الفحص والتنظير الجلدي",    // price row (dermo)
+    "9.000 RSD",
+    "هل تعملون يوم السبت؟",     // FAQ
+    "Prof. dr Aleksandar Krunić", // team names stay Latin (same as ru/de)
+    "احجز موعدك",               // common.book
+    "سياسة الخصوصية",           // legal
+    "التقييمات باللغة الصربية", // reviews.srNote
+    "Ljubica Pavlović",         // verbatim review author, all locales
+  ],
 };
 // FORBID — 'Cenovnik'/'Zakaži termin'/'Dođite sa brigom'/'Zdrava koža' are
 // Serbian-only chrome (nav/hero/CTA) that must not survive in translated
@@ -61,12 +76,25 @@ const FORBID = {
   en: ["Cenovnik", "Zakaži termin", "Dođite sa brigom", "Zdrava koža", "Više sadržaja na engleskom"],
   ru: ["Cenovnik", "Zakaži termin", "Dođite sa brigom", "Zdrava koža", "Više sadržaja na engleskom"],
   de: ["Cenovnik", "Zakaži termin", "Dođite sa brigom", "Zdrava koža", "Više sadržaja na engleskom"],
+  ar: ["Cenovnik", "Zakaži termin", "Dođite sa brigom", "Zdrava koža", "Više sadržaja na engleskom"],
 };
-const BOOK_BTN = { sr: "Zakaži termin", en: "Book now", ru: "Записаться", de: "Termin buchen" };
-const RU_ASSERTS = {
-  step0: "На что вы хотите записаться?", next: "Далее", confirm: "Подтвердить запись",
-  done: "Вы записаны", seeYou: "До встречи", proto: "Прототип:",
-  sheetAria: "Запись на приём", svc: "Осмотр и дерматоскопия", name: "Марко Марковић",
+const BOOK_BTN = { sr: "Zakaži termin", en: "Book now", ru: "Записаться", de: "Termin buchen", ar: "احجز موعدك" };
+// Booking E2E strings per locale (RU Cyrillic walkthrough, generalized for AR).
+const E2E = {
+  ru: {
+    step0: "На что вы хотите записаться?", next: "Далее", confirm: "Подтвердить запись",
+    done: "Вы записаны", seeYou: "До встречи", proto: "Прототип:",
+    sheetAria: "Запись на приём", svc: "Осмотр и дерматоскопия", name: "Марко Марковић",
+    dayStripRe: /^[А-Яа-я]/, ticketDateRe: /[А-Яа-я]{4}[,]? \d{1,2} /,
+  },
+  ar: {
+    step0: "على ماذا تريد أن تحجز؟", next: "التالي", confirm: "تأكيد الحجز",
+    done: "تم حجز موعدك", seeYou: "نراك", proto: "نموذج أولي:",
+    sheetAria: "حجز موعد", svc: "الفحص والتنظير الجلدي", name: "ماركو ماركوفيتش",
+    // day strip: Arabic weekday words; ticket date: Arabic month/weekday + LATIN
+    // day digits (LOCALE_TAG ar-u-nu-latn), comma may be ASCII or Arabic «،».
+    dayStripRe: /^[\u0600-\u06FF]/, ticketDateRe: /[\u0600-\u06FF]{3,}[,،]? \d{1,2} /,
+  },
 };
 
 // Matching is case-insensitive: .mono labels carry CSS text-transform:uppercase
@@ -77,8 +105,8 @@ const has = (t, c, st, s) => { s = s.toLowerCase(); return t.includes(s) || c.in
 const forbids = (t, c, s) => { s = s.toLowerCase(); return t.includes(s) || c.includes(collapse(s)); };
 
 const B = await chromium.launch({ executablePath: CHROME });
-let fail = 0, ruE2eFail = 0;
-for (const lang of ["sr", "en", "ru", "de"]) {
+let fail = 0, e2eFail = 0;
+for (const lang of ["sr", "en", "ru", "de", "ar"]) {
   const ctx = await B.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage();
   const missing = [];
@@ -91,6 +119,8 @@ for (const lang of ["sr", "en", "ru", "de"]) {
     await p.waitForTimeout(1600); // LangView remount + intro
   }
   const htmlLang = await p.evaluate(() => document.documentElement.lang);
+  const htmlDir = await p.evaluate(() => document.documentElement.dir);
+  const wantDir = lang === "ar" ? "rtl" : "ltr";
   let text = await p.evaluate(() => document.body.innerText);
   await p.goto(BASE + "/mohs-hirurgija", { waitUntil: "networkidle" });
   await p.waitForTimeout(1800);
@@ -98,72 +128,82 @@ for (const lang of ["sr", "en", "ru", "de"]) {
   await p.goto(BASE + "/", { waitUntil: "networkidle" }); // persistence: localStorage, no re-click
   await p.waitForTimeout(1800);
   const persisted = await p.evaluate(() => document.documentElement.lang);
-  await p.getByRole("button", { name: BOOK_BTN[lang] }).first().click();
+  let bookOpen = true;
+  await p.getByRole("button", { name: BOOK_BTN[lang] }).first().click({ timeout: 10000 }).catch(() => { bookOpen = false; });
   await p.waitForTimeout(900);
-  text += "\n" + await p.evaluate(() => document.body.innerText);
+  if (bookOpen) text += "\n" + await p.evaluate(() => document.body.innerText);
 
   const t = text.toLowerCase(), c = collapse(text), st = strip(text);
   const miss = MUST[lang].filter((s) => !has(t, c, st, s));
   const hit = MUST[lang].length - miss.length;
   const bad = FORBID[lang].filter((s) => forbids(t, c, s));
-  const ok = htmlLang === lang && persisted === lang && missing.length === 0 && miss.length === 0 && bad.length === 0;
+  const eastern = lang === "ar" ? /[\u0660-\u0669\u06F0-\u06F9]/.test(text) : false;
+  const ok = htmlLang === lang && htmlDir === wantDir && persisted === lang && missing.length === 0 && miss.length === 0 && bad.length === 0 && !eastern;
   fail += ok ? 0 : 1;
-  console.log(`${lang} ${ok ? "PASS" : "FAIL"}  html-lang=${htmlLang} persisted=${persisted} missing-keys=${missing.length} samples=${hit}/${MUST[lang].length}${bad.length ? "" : " forbidden-clean"}`);
+  console.log(`${lang} ${ok ? "PASS" : "FAIL"}  html-lang=${htmlLang} html-dir=${htmlDir} persisted=${persisted} missing-keys=${missing.length} samples=${hit}/${MUST[lang].length}${bad.length ? "" : " forbidden-clean"}${lang === "ar" ? (eastern ? " EASTERN-DIGITS-FOUND" : " eastern-digits-pass") : ""}`);
   miss.forEach((s) => console.log(`   MISSING  «${s}»`));
   bad.forEach((s) => console.log(`   FORBIDDEN-PRESENT  «${s}»`));
   missing.slice(0, 4).forEach((s) => console.log("   " + s));
 
-  // RU booking E2E (plan V3): sheet still open from the walkthrough above.
-  if (lang === "ru") {
+  // Booking E2E to the confirmation screen (plan V3, RU + AR): sheet still
+  // open from the walkthrough above.
+  if (lang === "ru" || lang === "ar") {
+    const A = E2E[lang];
+    const TAG = lang.toUpperCase() + "-E2E";
+    if (!bookOpen) {
+      console.log(`   ${TAG} FAIL | booking button «${BOOK_BTN[lang]}» not found — E2E skipped`);
+      e2eFail++;
+    } else {
     const sheet = p.locator(".sheet");
     let nAssert = 0;
-    const ea = (name, cond, extra = "") => { nAssert++; console.log(`   RU-E2E ${cond ? "PASS" : "FAIL"} | ${name}${extra ? " | " + extra : ""}`); if (!cond) ruE2eFail++; };
+    const ea = (name, cond, extra = "") => { nAssert++; console.log(`   ${TAG} ${cond ? "PASS" : "FAIL"} | ${name}${extra ? " | " + extra : ""}`); if (!cond) e2eFail++; };
     ea("dialog role+aria-modal", (await sheet.getAttribute("role")) === "dialog" && (await sheet.getAttribute("aria-modal")) === "true");
-    ea("aria-label = «Запись на приём»", (await sheet.getAttribute("aria-label")) === RU_ASSERTS.sheetAria);
+    ea(`aria-label = «${A.sheetAria}»`, (await sheet.getAttribute("aria-label")) === A.sheetAria);
     ea("focus inside dialog", await p.evaluate(() => !!(document.activeElement && document.activeElement.closest(".sheet"))));
-    ea("step0 heading RU", (await sheet.locator("h3").innerText()).includes(RU_ASSERTS.step0));
-    let dayStripCyr = false, nextLabelSeen = false;
+    ea("step0 heading localized", (await sheet.locator("h3").innerText()).includes(A.step0));
+    let dayStripLoc = false, nextLabelSeen = false;
     const checkDy = async () => {
-      if (dayStripCyr) return;
+      if (dayStripLoc) return;
       const dy = sheet.locator(".dy").first();
-      if (await dy.count()) dayStripCyr = /^[А-Яа-я]/.test((await dy.locator("small").innerText()).trim());
+      if (await dy.count()) dayStripLoc = A.dayStripRe.test((await dy.locator("small").innerText()).trim());
     };
     for (let i = 0; i < 6 && !(await sheet.locator("#bk-n").count()); i++) {
       const opt = sheet.locator("button.opt").first();
       if (await opt.count()) await opt.click({ timeout: 5000 }).catch(() => {});
       const nx = () => sheet.locator("button.btn-a:not([disabled])");
       if (await nx().count()) {
-        if ((await nx().first().innerText()).includes(RU_ASSERTS.next)) nextLabelSeen = true;
+        if ((await nx().first().innerText()).includes(A.next)) nextLabelSeen = true;
         await nx().first().click({ timeout: 4000 }).catch(() => {});
         await checkDy(); // day strip renders right after entering the date step
       }
       const sl = sheet.locator(".slt:not([disabled])").first();
       if (await sl.count()) await sl.click({ timeout: 4000 }).catch(() => {});
       if (await nx().count()) {
-        if ((await nx().first().innerText()).includes(RU_ASSERTS.next)) nextLabelSeen = true;
+        if ((await nx().first().innerText()).includes(A.next)) nextLabelSeen = true;
         await nx().first().click({ timeout: 4000 }).catch(() => {});
       }
       await p.waitForTimeout(450);
     }
-    ea("forward button label «Далее» seen during the walk", nextLabelSeen);
-    ea("day strip localized Cyrillic (.dy small)", dayStripCyr);
+    ea(`forward button label «${A.next}» seen during the walk`, nextLabelSeen);
+    ea(`day strip localized (${lang} script in .dy small)`, dayStripLoc);
     ea("reached data step (#bk-n)", (await sheet.locator("#bk-n").count()) === 1);
-    await sheet.locator("#bk-n").fill(RU_ASSERTS.name);
+    await sheet.locator("#bk-n").fill(A.name);
     await sheet.locator("#bk-p").fill("0641234567"); // phone required by the real flow's validation
-    ea("Cyrillic name typed", (await sheet.locator("#bk-n").inputValue()) === RU_ASSERTS.name);
+    ea(`${lang} name typed`, (await sheet.locator("#bk-n").inputValue()) === A.name);
     const confirmBtn = sheet.locator("button.btn-a");
-    ea("submit button label «Подтвердить запись»", (await confirmBtn.innerText()).includes(RU_ASSERTS.confirm));
+    ea(`submit button label «${A.confirm}»`, (await confirmBtn.innerText()).includes(A.confirm));
     await confirmBtn.click();
     await p.waitForTimeout(900);
     const doneTxt = collapse(await sheet.innerText().catch(() => "")); // collapse() lowercases
     const dn = (s) => doneTxt.includes(s.toLowerCase());
-    ea("confirmation: done label «Вы записаны»", dn(RU_ASSERTS.done));
-    ea("confirmation: «До встречи …» + «Прототип:» disclosure", dn(RU_ASSERTS.seeYou) && dn(RU_ASSERTS.proto));
-    ea("ticket: Cyrillic date + RU service name + code", /[А-Яа-я]{4}[,]? \d{1,2} /.test(doneTxt) && dn(RU_ASSERTS.svc) && /#a-\d+/.test(doneTxt), "date=" + /[А-Яа-я]{4}[,]? \d{1,2} /.test(doneTxt) + " svc=" + dn(RU_ASSERTS.svc) + " code=" + /#a-\d+/.test(doneTxt)); // #A-#### is mono/uppercased -> lowercase the needle
-    console.log(`   RU-E2E ${nAssert} assertions, ${ruE2eFail} failed`);
+    ea(`confirmation: done label «${A.done}»`, dn(A.done));
+    ea(`confirmation: «${A.seeYou} …» + «${A.proto}» disclosure`, dn(A.seeYou) && dn(A.proto));
+    ea(`ticket: localized date + ${lang} service name + code`, A.ticketDateRe.test(doneTxt) && dn(A.svc) && /#a-\d+/.test(doneTxt), "date=" + A.ticketDateRe.test(doneTxt) + " svc=" + dn(A.svc) + " code=" + /#a-\d+/.test(doneTxt)); // #A-#### is mono/uppercased -> lowercase the needle
+    console.log(`   ${TAG} ${nAssert} assertions, ${e2eFail} failed`);
+    }
   }
   await p.close(); await ctx.close();
 }
-fail += ruE2eFail > 0 ? 1 : 0;
+fail += e2eFail > 0 ? 1 : 0;
 console.log(fail ? `${fail} LOCALE(S) FAILED` : "ALL GREEN");
 process.exit(fail ? 1 : 0);
