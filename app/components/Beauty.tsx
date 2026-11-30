@@ -5,6 +5,7 @@ import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import { BEAUTY, fmt } from "@/lib/data";
 import { dayShort, firstFree, useDays } from "@/lib/slots";
+import { tabKeys } from "@/lib/tabkeys";
 
 function Face({ zones }: { zones: number[] }) {
   const z = (i: number) => (zones.includes(i) ? 1 : 0.08);
@@ -71,12 +72,12 @@ export default function Beauty() {
       </div>
       <div className="bg">
         <div>
-          <div className="btabs" role="tablist" aria-label="Tretmani">
-            {BEAUTY.map((x, i) => <button key={x.k} role="tab" aria-selected={i === bi} className={i === bi ? "on" : ""} onClick={() => { setBi(i); setBo(0); }}>{x.k}</button>)}
+          <div className="btabs" role="tablist" aria-label="Tretmani" onKeyDown={tabKeys(BEAUTY.length, bi, (i) => { setBi(i); setBo(0); })}>
+            {BEAUTY.map((x, i) => <button key={x.k} role="tab" id={`bt-tab-${i}`} aria-selected={i === bi} aria-controls="bt-panel" tabIndex={i === bi ? 0 : -1} className={i === bi ? "on" : ""} onClick={() => { setBi(i); setBo(0); }}>{x.k}</button>)}
           </div>
           <div className="bstage">
             <Face zones={T.zones} />
-            <div className="bdesc" role="tabpanel">
+            <div className="bdesc" id="bt-panel" role="tabpanel" aria-labelledby={`bt-tab-${bi}`} tabIndex={0}>
               <h3 className="h">{T.h}</h3>
               <p>{T.p}</p>
               <div className="bfacts">

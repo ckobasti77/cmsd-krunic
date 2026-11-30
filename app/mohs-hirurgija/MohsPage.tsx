@@ -7,6 +7,7 @@ import { useUI } from "../components/UIProvider";
 import Rings from "../components/Rings";
 import MohsMap from "../components/MohsMap";
 import { Dropzone } from "../components/Mohs";
+import { tabKeys } from "@/lib/tabkeys";
 import { MOHS_STEPS, PRICES } from "@/lib/data";
 
 const LAYERS = [
@@ -176,8 +177,10 @@ export default function MohsPage() {
         <div className="mohs-pin" style={{ minHeight: 0, padding: 0 }}>
           <div className="mapwrap lmap"><MohsMap id="lm" /></div>
           <div>
-            <div className="btabs" role="tablist">{LAYERS.map((l, i) => <button key={l.t} role="tab" aria-selected={i === layer} className={i === layer ? "on" : ""} onClick={() => setLayer(i)}>{l.t}</button>)}</div>
-            <p className="serif" style={{ fontSize: "clamp(1.8rem,2.8vw,2.6rem)", lineHeight: 1.1, marginTop: "1.4rem", maxWidth: "30rem" }}>{LAYERS[layer].c}</p>
+            <div className="btabs" role="tablist" aria-label="Sloji uzorka" onKeyDown={tabKeys(LAYERS.length, layer, setLayer)}>
+              {LAYERS.map((l, i) => <button key={l.t} role="tab" id={`ml-tab-${i}`} aria-selected={i === layer} aria-controls="ml-panel" tabIndex={i === layer ? 0 : -1} className={i === layer ? "on" : ""} onClick={() => setLayer(i)}>{l.t}</button>)}
+            </div>
+            <p id="ml-panel" role="tabpanel" aria-labelledby={`ml-tab-${layer}`} tabIndex={0} className="serif" style={{ fontSize: "clamp(1.8rem,2.8vw,2.6rem)", lineHeight: 1.1, marginTop: "1.4rem", maxWidth: "30rem" }}>{LAYERS[layer].c}</p>
             <div className="cmp" style={{ marginTop: "2rem" }}>
               <div><h3>Klasična ekscizija</h3><ul>
                 <li><Minus size={16} /> Ivice se proveravaju na uzorcima preseka</li>
