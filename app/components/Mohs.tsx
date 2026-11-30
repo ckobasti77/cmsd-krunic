@@ -25,7 +25,7 @@ export function Dropzone({ compact = false }: { compact?: boolean }) {
       <input type="file" className="vh-file" accept=".pdf,image/*" onChange={(e) => e.target.files?.[0] && setFile(e.target.files[0].name)} />
       <span className="pi">{file ? <Check size={24} weight="bold" /> : <FileArrowUp size={24} />}</span>
       <span style={{ flex: 1 }}><b>{file ?? "Imate nalaz biopsije?"}</b>
-        <p>{file ? "Nalaz je spreman. Izaberite termin za konsultaciju kod profesora." : compact ? "Prevucite PDF ili sliku ovde." : "Prevucite PDF ili sliku ovde. Javljamo se sa predlogom termina za konsultaciju kod profesora."}</p></span>
+        <p>{file ? "Nalaz je spreman. U prototipu fajl ostaje na vašem uređaju — ništa se ne šalje. Izaberite termin za konsultaciju kod profesora." : compact ? "Prevucite PDF ili sliku ovde." : "Prevucite PDF ili sliku ovde. Javljamo se sa predlogom termina za konsultaciju kod profesora."}</p></span>
       <span className="btn btn-a btn-sm">{file ? "Izaberi termin" : "Izaberi fajl"}</span>
     </label>
   );

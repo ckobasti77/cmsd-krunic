@@ -4,6 +4,9 @@ import { GoogleLogo, Star } from "@phosphor-icons/react";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 import { REVIEWS } from "@/lib/data";
 
+// TODO(owner): paste the real CMSD Krunić Google reviews page URL here before launch.
+const GOOGLE_REVIEWS_URL = "#";
+
 function Card({ q, n }: { q: string; n: string }) {
   return (
     <figure className="rv">
@@ -64,6 +67,7 @@ export default function Reviews() {
             <div className="rv-score"><GoogleLogo size={30} weight="bold" /><span className="serif num">5,0</span><span className="st">{[0, 1, 2, 3, 4].map((i) => <Star key={i} size={18} weight="fill" />)}</span></div>
             <p className="lead">Odabrane Google recenzije sa pet zvezdica, iz istog izbora koji Centar prikazuje na svom sajtu. Zaustavite traku mišem da pročitate.</p>
             <button className="btn btn-o btn-sm" style={{ alignSelf: "start" }} onClick={togglePause} aria-pressed={paused} aria-label={paused ? "Pokreni prikaz recenzija" : "Pauziraj prikaz recenzija"}>{paused ? "Pusti" : "Pauza"}</button>
+            <a className="lnk" href={GOOGLE_REVIEWS_URL} style={{ alignSelf: "start", fontWeight: 600 }}>Pogledaj sve recenzije na Google-u</a>
           </div>
         </div>
       </div>

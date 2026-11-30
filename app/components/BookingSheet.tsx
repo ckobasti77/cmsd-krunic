@@ -95,6 +95,7 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
             <div className="done">
               <div className="tick"><Check size={30} weight="bold" /></div>
               <h3 className="h" style={{ fontSize: "2.6rem", marginTop: "1rem" }}>Vidimo se {dayLong(day).split(",")[0].toLowerCase()}.</h3>
+              <p className="muted" style={{ fontSize: ".85rem", marginTop: ".35rem" }}>Rezervacija je prikaz prototipa — termin nije stvarno zakazan i ništa nije poslato Centru.</p>
               <p className="muted">Potvrda stiže na {remind === "viber" ? "Viber" : remind === "sms" ? "SMS" : "mejl"}. Dan pre termina šaljemo podsetnik sa dugmetom „Potvrđujem”.</p>
               <div className="ticket">
                 <div className="th mono"><span>CMSD · Vračar</span><span>#{code}</span></div>
@@ -105,11 +106,11 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
                 {pseudo && <div className="li"><LockSimple size={18} /><span><b>Pod pseudonimom „{form.name}”</b></span></div>}
                 <div className="li"><CreditCard size={18} /><span><b>{fmt(svc.p, true)}</b><br /><small className="muted">{form.ins ? "Polisa: " + form.ins : "Plaćanje u Centru, gotovinom ili karticom"}</small></span></div>
               </div>
+              <p className="muted" style={{ fontSize: ".83rem", marginTop: "1.1rem" }}>Prototip: Ovo je demonstracija interfejsa. Termin nije rezervisan, podaci nisu poslati i nijedan zapis nije sačuvan.</p>
               <div style={{ display: "flex", gap: ".6rem", justifyContent: "center", marginTop: "1.4rem", flexWrap: "wrap" }}>
                 <button className="btn btn-i" onClick={ics}><CalendarPlus size={18} /> Dodaj u kalendar</button>
                 <button className="btn btn-o" onClick={onClose}>Nazad na sajt</button>
               </div>
-              <p className="muted" style={{ fontSize: ".78rem", marginTop: "1.2rem" }}>Prototip: termin nije stvarno zakazan i podaci nisu poslati.</p>
             </div>
           ) : (
             <>
@@ -175,8 +176,9 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
                     <div className="fld w2"><label>Kako da vas podsetimo dan pre termina?</label>
                       <div style={{ display: "flex", gap: ".4rem" }}>{(["viber", "sms", "email"] as const).map((c) => <button key={c} className={`chip ${remind === c ? "on" : ""}`} onClick={() => setRemind(c)} style={{ height: "2.4rem", padding: "0 1rem" }}>{c === "viber" ? "Viber" : c === "sms" ? "SMS" : "Email"}</button>)}</div></div>
                     <button className="box w2" onClick={() => setPseudo(!pseudo)} aria-pressed={pseudo}><span className={`sw ${pseudo ? "on" : ""}`} /><span><b>Zakaži pod pseudonimom</b><small>Za preglede kod kojih želite punu diskreciju.</small></span></button>
-                    <label className="box w2"><input type="file" className="vh-file" accept=".pdf,image/*" onChange={(e) => e.target.files?.[0] && setFile(e.target.files[0].name)} /><FileArrowUp size={22} color="var(--brand)" /><span><b>{file ?? "Priložite nalaz ili fotografiju"}</b><small>{file ? "Priloženo. Lekar ga vidi pre pregleda." : "PDF ili slika, do 10 MB. Opciono."}</small></span></label>
+                    <label className="box w2"><input type="file" className="vh-file" accept=".pdf,image/*" onChange={(e) => e.target.files?.[0] && setFile(e.target.files[0].name)} /><FileArrowUp size={22} color="var(--brand)" /><span><b>{file ?? "Priložite nalaz ili fotografiju"}</b><small>{file ? "Priloženo — u prototipu fajl ostaje na vašem uređaju, ne šalje se." : "PDF ili slika, do 10 MB. Opciono."}</small></span></label>
                   </div>
+                  <p className="muted" style={{ fontSize: ".78rem", marginTop: ".9rem" }}>Slanjem se slažete sa obradom podataka — <a href="/privatnost" style={{ color: "var(--accent-ink)", fontWeight: 600 }}>uslovi prototipa</a>.</p>
                 </>)}
               </div>
               <aside className="sum">

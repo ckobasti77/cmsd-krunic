@@ -55,6 +55,7 @@ export default function Contact() {
           <img src="/img/cmsd_word_white.png" alt="CMSD" />
           <span>© 2026 {CLINIC.name}, Beograd</span>
           <span>Prototip dizajna: Enigma IT</span>
+          <a href="/privatnost">Privatnost podataka</a>
         </footer>
       </div>
     </section>
