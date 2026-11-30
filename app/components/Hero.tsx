@@ -75,7 +75,7 @@ export default function Hero() {
           <div className="muted" style={{ fontSize: ".88rem" }}>{L.hero.slotService} {fmtPrice(L, 9000)}</div>
           <div style={{ display: "flex", gap: ".45rem", alignItems: "center", marginTop: ".9rem", flexWrap: "wrap" }}>
             {same.map((x) => <button key={x.t} className="chip num" onClick={() => book("dermo", { doc: "ma", day: x.d, time: x.t })} aria-label={`${L.hero.reserve} ${dayBtn(x.d, lang)} ${x.t}`}>{x.t}</button>)}
-            <button className="btn btn-i btn-sm" style={{ marginLeft: "auto" }} onClick={() => f0 && book("dermo", { doc: "ma", day: f0.d, time: f0.t })}>{L.hero.reserve} <ArrowRight size={16} className="arr" /></button>
+            <button className="btn btn-i btn-sm" style={{ marginInlineStart: "auto" }} onClick={() => f0 && book("dermo", { doc: "ma", day: f0.d, time: f0.t })}>{L.hero.reserve} <ArrowRight size={16} className="arr" /></button>
           </div>
         </div>
       </div>

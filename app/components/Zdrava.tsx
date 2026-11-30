@@ -111,7 +111,7 @@ export default function Zdrava() {
           {ROWS.map((r, ri) => { const rc = L.zdrava.rows[ri]; return (
             <div key={r.k} className="svc" onMouseEnter={() => setImg(r.img)}>
               <div><h3>{rc.h}</h3><p>{rc.p}</p></div>
-              <div style={{ textAlign: "right" }}><div className="p num">{fmtPrice(L, SERVICE_META[r.k].p)}</div><div className="d mono">{L.services.items[r.k].d}</div></div>
+              <div style={{ textAlign: "end" }}><div className="p num">{fmtPrice(L, SERVICE_META[r.k].p)}</div><div className="d mono">{L.services.items[r.k].d}</div></div>
               <button className="btn btn-o btn-sm" onClick={() => book(r.k)}>{L.common.bookShort}</button>
             </div>); })}
           <p className="muted" style={{ fontSize: ".9rem", marginTop: "1.2rem" }}>{L.zdrava.moreLine} <a href="#cene" style={{ color: "var(--accent-ink)", fontWeight: 600 }}>{L.zdrava.moreLink}</a></p>
