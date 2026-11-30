@@ -5,16 +5,14 @@ import { ArrowRight, Check, FileArrowUp, Globe } from "@phosphor-icons/react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import MohsMap from "./MohsMap";
-import { t } from "@/lib/i18n";
+import { t, fmtPrice } from "@/lib/i18n";
+import { PRICE_META } from "@/lib/data";
 
-const CAPS = [
-  ["Sloj 1 · ćelije tumora u kvadrantima II i III", "Lekar ih označava na mapi uzorka."],
-  ["Sloj 2 · uklanja se samo kvadrant II", "Ostatak kože ostaje netaknut."],
-  ["Sloj 3 · ivice su čiste", "Rana se zatvara istog dana."],
-];
+const PT_ROWS = [0, 1, 3, 4]; // PRICE_META.mohs indices shown in the home ptable
 
 export function Dropzone({ compact = false }: { compact?: boolean }) {
-  const { book } = useUI();
+  const { book, lang } = useUI();
+  const L = t(lang);
   const [file, setFile] = useState<string | null>(null);
   const [over, setOver] = useState(false);
   return (
@@ -24,9 +22,9 @@ export function Dropzone({ compact = false }: { compact?: boolean }) {
       onClick={(e) => { if (file) { e.preventDefault(); book("mohs", { file }); } }}>
       <input type="file" className="vh-file" accept=".pdf,image/*" onChange={(e) => e.target.files?.[0] && setFile(e.target.files[0].name)} />
       <span className="pi">{file ? <Check size={24} weight="bold" /> : <FileArrowUp size={24} />}</span>
-      <span style={{ flex: 1 }}><b>{file ?? "Imate nalaz biopsije?"}</b>
-        <p>{file ? "Nalaz je spreman. U prototipu fajl ostaje na vašem uređaju — ništa se ne šalje. Izaberite termin za konsultaciju kod profesora." : compact ? "Prevucite PDF ili sliku ovde." : "Prevucite PDF ili sliku ovde. Javljamo se sa predlogom termina za konsultaciju kod profesora."}</p></span>
-      <span className="btn btn-a btn-sm">{file ? "Izaberi termin" : "Izaberi fajl"}</span>
+      <span style={{ flex: 1 }}><b>{file ?? L.mohs.drop.q}</b>
+        <p>{file ? L.mohs.drop.ready : compact ? L.mohs.drop.short : L.mohs.drop.long}</p></span>
+      <span className="btn btn-a btn-sm">{file ? L.mohs.drop.pickBtn : L.mohs.drop.pickFile}</span>
     </label>
   );
 }
@@ -84,8 +82,8 @@ export default function Mohs() {
     <section ref={root} id="mohs" className="mohs" aria-labelledby="mohs-h">
       <div className="wrap mohs-pin">
         <div>
-          <h2 id="mohs-h" className="h">Tumor se uklanja sloj po sloj, dok mikroskop ne potvrdi <em>da je čisto.</em></h2>
-          <p className="lead" style={{ marginTop: "1.2rem" }}>Mohs hirurgija za bazocelularni i planocelularni karcinom, naročito na licu, nosu, ušima i kapcima. Lekar koji operiše sam pregleda uzorak, pa se zdrava koža čuva, a ožiljak ostaje što manji.</p>
+          <h2 id="mohs-h" className="h">{L.mohs.h2a} <em>{L.mohs.h2em}</em></h2>
+          <p className="lead" style={{ marginTop: "1.2rem" }}>{L.mohs.lead}</p>
           <div className="steps-v">
             {L.mohs.steps.map((s, i) => (
               <div key={s.t} className={`stepv ${i <= step ? "on" : ""}`}>
@@ -97,23 +95,22 @@ export default function Mohs() {
         </div>
         <div>
           <div className="map-pin">
-            <div className="mapwrap"><MohsMap id="home" /><span className="layer-ix mono muted num">Sloj {layer + 1} / 3</span></div>
-            <div className="layer-cap"><b>{CAPS[layer][0]}</b><span className="muted">{CAPS[layer][1]}</span></div>
+            <div className="mapwrap"><MohsMap id="home" aria={L.mohs.mapAria} /><span className="layer-ix mono muted num">{L.common.layerIx(layer + 1, 3)}</span></div>
+            <div className="layer-cap"><b>{L.mohs.caps[layer][0]}</b><span className="muted">{L.mohs.caps[layer][1]}</span></div>
           </div>
         </div>
       </div>
       <div className="wrap mohs-foot">
         <div className="card ptable">
-          <div className="pr2"><span>Mohs hirurgija, I stadijum tumora</span><b className="num">60.000 RSD</b></div>
-          <div className="pr2"><span>Svaki sledeći stadijum</span><b className="num">25.000 RSD</b></div>
-          <div className="pr2"><span>Primarno zatvaranje</span><b className="num">48.000 RSD</b></div>
-          <div className="pr2"><span>Flap/graft zatvaranje</span><b className="num">107.000 RSD</b></div>
+          {L.mohs.ptable.map((nm, i) => (
+            <div key={nm} className="pr2"><span>{nm}</span><b className="num">{fmtPrice(L, PRICE_META.mohs[PT_ROWS[i]])}</b></div>
+          ))}
         </div>
         <div style={{ display: "grid", gap: "1rem", alignContent: "start" }}>
           <Dropzone />
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
-            <span className="muted" style={{ display: "flex", gap: ".5rem", alignItems: "center", fontSize: ".92rem" }}><Globe size={18} /> Iz inostranstva? Pišite nam na engleskom, ruskom ili nemačkom.</span>
-            <Link href="/mohs-hirurgija" className="btn btn-i btn-sm">Sve o Mohs hirurgiji <ArrowRight size={16} className="arr" /></Link>
+            <span className="muted" style={{ display: "flex", gap: ".5rem", alignItems: "center", fontSize: ".92rem" }}><Globe size={18} /> {L.mohs.abroad}</span>
+            <Link href="/mohs-hirurgija" className="btn btn-i btn-sm">{L.mohs.moreLink} <ArrowRight size={16} className="arr" /></Link>
           </div>
         </div>
       </div>

@@ -177,7 +177,7 @@ export default function MohsPage() {
       <section className="sec wrap" aria-labelledby="map-h">
         <div className="sh"><h2 id="map-h" className="h h2 mp-h">Mapa uzorka, <em>kvadrant po kvadrant.</em></h2><p className="lead">Lekar deli uzorak na kvadrante i beleži tačno gde su ćelije tumora. Sledeći sloj se uzima samo sa tog mesta.</p></div>
         <div className="mohs-pin" style={{ minHeight: 0, padding: 0 }}>
-          <div className="mapwrap lmap"><MohsMap id="lm" /></div>
+          <div className="mapwrap lmap"><MohsMap id="lm" aria={L.mohs.mapAria} /></div>
           <div>
             <div className="btabs" role="tablist" aria-label="Sloji uzorka" onKeyDown={tabKeys(LAYERS.length, layer, setLayer)}>
               {LAYERS.map((l, i) => <button key={l.t} role="tab" id={`ml-tab-${i}`} aria-selected={i === layer} aria-controls="ml-panel" tabIndex={i === layer ? 0 : -1} className={i === layer ? "on" : ""} onClick={() => setLayer(i)}>{l.t}</button>)}

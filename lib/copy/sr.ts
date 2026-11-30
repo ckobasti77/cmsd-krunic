@@ -42,7 +42,7 @@ export const sr = {
     noResults: (q: string, phone: string) => `Nema rezultata za „${q}”. Pišite nam na Viber ili pozovite ${phone}.`,
     close: "Zatvori",
   },
-  toasts: { bigOn: "Veća slova su uključena.", bigOff: "Veća slova su isključena." },
+  toasts: { bigOn: "Veća slova su uključena.", bigOff: "Veća slova su isključena.", reminder: "Podsetnik za godišnju kontrolu je uključen (prototip)." },
   band: {
     aria: "Sertifikati i činjenice",
     items: [
@@ -56,6 +56,7 @@ export const sr = {
   },
   alt: {
     hero: "Prof. dr Krunić analizira uzorak pod mikroskopom",
+    moles: "Ilustrativna fotografija mladeža na leđima",
   },
   // data-side copy (A5): lifted byte-for-byte from lib/data.ts
   team: {
@@ -273,12 +274,62 @@ export const sr = {
     },
   },
   zdrava: {
+    h2a: "Promena na koži?",
+    h2em: "Ne odlažite pregled.",
+    lead: "Odgovorite na šest pitanja. Ako je potreban pregled, odmah vidite slobodne termine. Bez formulara i bez čekanja na poziv.",
+    rows: [
+      { h: "Pregled i dermoskopija", p: "Pregled cele kože i mladeža dermoskopom. Preporuka: jednom godišnje." },
+      { h: "Pregled profesora", p: "Dermatovenerološki pregled kod Prof. dr Aleksandra Krunića." },
+      { h: "Krioterapija", p: "Uklanjanje bradavica i keratoza zamrzavanjem, do 5 promena." },
+      { h: "Diskretan pregled", p: "Polno prenosive bolesti, uz punu diskreciju i mogućnost pseudonima." },
+    ],
+    title: "Test promene na koži",
+    done: "Završeno",
+    back: "Prethodno pitanje",
+    disclaimer: "Test ne zamenjuje pregled, ali vam pomaže da ne odlažete.",
+    result: "Rezultat",
+    riskHigh: "Preporuka je da zakažete preventivni pregled kod dermatologa.",
+    riskLow: "Vaša koža je trenutno u dobrom stanju, ali pratite eventualne promene.",
+    riskHighBody: (price: string) => `Promenu treba da pogleda lekar, dermoskopom. Pregled i dermoskopija traju oko 30 minuta i koštaju ${price}.`,
+    riskLowBody: "Za kontrolu mladeža najčešće je dovoljno jednom godišnje. Možemo da vas podsetimo.",
+    freeSlots: "Prvi slobodni termini",
+    photoHint: "Dodajte fotografiju promene (opciono). Lekar je vidi pre pregleda.",
+    photoAttached: (name: string) => `${name} · priloženo`,
+    otherTime: "Drugi termin",
+    retry: "Ponovi test",
+    remindBtn: "Podseti me za 12 meseci",
+    bookAnyway: "Ipak zakaži pregled",
+    noRisk: "bez rizičnih odgovora",
+    moreLine: "Pored ovoga: kondilomi, bolesti kose i noktiju, uklanjanje keratoza i fibroma, biopsija sa patohistologijom i kućna poseta.",
+    moreLink: "Ceo cenovnik",
     quiz: {
       questions: ["Da li imate novu promenu na koži?", "Da li se ta promena vremenom menja?", "Da li krvari?", "Da li od te promene imate osećaj bola ili svraba?", "Da li ste takve promene imali i ranije?", "Da li neko u porodici ima ili je imao sličnu promenu na koži?"],
       tags: ["nova", "menja se", "krvari", "bol ili svrab", "ranije promene", "porodica"],
+      yes: "Da",
+      no: "Ne",
     },
   },
   mohs: {
+    h2a: "Tumor se uklanja sloj po sloj, dok mikroskop ne potvrdi",
+    h2em: "da je čisto.",
+    lead: "Mohs hirurgija za bazocelularni i planocelularni karcinom, naročito na licu, nosu, ušima i kapcima. Lekar koji operiše sam pregleda uzorak, pa se zdrava koža čuva, a ožiljak ostaje što manji.",
+    caps: [
+      ["Sloj 1 · ćelije tumora u kvadrantima II i III", "Lekar ih označava na mapi uzorka."],
+      ["Sloj 2 · uklanja se samo kvadrant II", "Ostatak kože ostaje netaknut."],
+      ["Sloj 3 · ivice su čiste", "Rana se zatvara istog dana."],
+    ],
+    ptable: ["Mohs hirurgija, I stadijum tumora", "Svaki sledeći stadijum", "Primarno zatvaranje", "Flap/graft zatvaranje"],
+    abroad: "Iz inostranstva? Pišite nam na engleskom, ruskom ili nemačkom.",
+    moreLink: "Sve o Mohs hirurgiji",
+    mapAria: "Mapa uzorka po kvadrantima",
+    drop: {
+      q: "Imate nalaz biopsije?",
+      ready: "Nalaz je spreman. U prototipu fajl ostaje na vašem uređaju — ništa se ne šalje. Izaberite termin za konsultaciju kod profesora.",
+      short: "Prevucite PDF ili sliku ovde.",
+      long: "Prevucite PDF ili sliku ovde. Javljamo se sa predlogom termina za konsultaciju kod profesora.",
+      pickBtn: "Izaberi termin",
+      pickFile: "Izaberi fajl",
+    },
     steps: [
         {
           t: "Priprema",
@@ -338,6 +389,12 @@ export const sr = {
       ],
   },
   abcde: {
+    h2a: "Melanom se otkriva",
+    h2em: "na vreme.",
+    lead: "Dermoskopski pregled mladeža i praćenje promena služe ranom otkrivanju melanoma. Pravilo ABCDE vam pomaže da znate šta da pokažete lekaru.",
+    lensFree: "Dermoskop · uveličanje 2,6×",
+    note: "Melanom može biti i manji od 6 mm. Ako primetite novu promenu ili promenu postojećeg mladeža, pokažite je dermatologu.",
+    btnQuiz: "Uradite test od 6 pitanja",
     items: [
         {
           l: "A",

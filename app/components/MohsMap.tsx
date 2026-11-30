@@ -5,9 +5,9 @@ const Q = [
   "M120 120 L120 224 A104 104 0 0 1 16 120 Z",
   "M120 120 L16 120 A104 104 0 0 1 120 16 Z",
 ];
-export default function MohsMap({ id = "mm" }: { id?: string }) {
+export default function MohsMap({ id = "mm", aria }: { id?: string; aria: string }) {
   return (
-    <svg viewBox="0 0 240 240" role="img" aria-label="Mapa uzorka po kvadrantima">
+    <svg viewBox="0 0 240 240" role="img" aria-label={aria}>
       <defs>
         <pattern id={`${id}-h`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <line x1="0" y1="0" x2="0" y2="6" stroke="#C2386A" strokeWidth="1.6" strokeOpacity=".8" />
