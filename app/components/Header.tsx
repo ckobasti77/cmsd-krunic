@@ -52,7 +52,7 @@ export default function Header() {
         <div className="r">
           <button className="tg" onClick={toggleBig} aria-pressed={big}><TextAa size={15} /> {L.common.big}</button>
           <span className="lang"><Translate size={15} />
-            {(["sr", "en"] as const).map((l) => <button key={l} className={lang === l ? "on" : ""} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}
+            {(["sr", "en", "ru", "de"] as const).map((l) => <button key={l} className={lang === l ? "on" : ""} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}
           </span>
         </div>
       </div></div>

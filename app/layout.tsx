@@ -1,14 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
+import { Hanken_Grotesk, IBM_Plex_Mono, Instrument_Serif, PT_Sans, PT_Serif } from "next/font/google";
 import "./globals.css";
 import UIProvider from "./components/UIProvider";
 import Header from "./components/Header";
+import LangView from "./components/LangView";
 import Motion from "./components/Motion";
 import { CLINIC } from "@/lib/data";
 
 const serif = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin", "latin-ext"], weight: "400", style: ["normal", "italic"] });
 const sans = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700"] });
-const mono = IBM_Plex_Mono({ variable: "--font-plex", subsets: ["latin", "latin-ext"], weight: ["400", "500"] });
+const mono = IBM_Plex_Mono({ variable: "--font-plex", subsets: ["latin", "latin-ext", "cyrillic"], weight: ["400", "500"] });
+// RU display/body fallback pair — Instrument Serif and Hanken Grotesk have NO cyrillic subset (verified against Google Fonts).
+const ptserif = PT_Serif({ variable: "--font-pt-serif", subsets: ["cyrillic", "latin"], weight: ["400"], style: ["normal", "italic"] });
+const ptsans = PT_Sans({ variable: "--font-pt-sans", subsets: ["cyrillic", "latin"], weight: ["400", "700"] });
 
 // TODO(owner): confirm the canonical production domain before launch (also used in robots.ts/sitemap.ts).
 const SITE_URL = "https://www.cmsd.rs";
@@ -59,13 +63,13 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="sr" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="sr" className={`${serif.variable} ${sans.variable} ${mono.variable} ${ptserif.variable} ${ptsans.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <UIProvider>
           <Motion />
           <Header />
-          <main>{children}</main>
+          <main><LangView>{children}</LangView></main>
         </UIProvider>
       </body>
     </html>
