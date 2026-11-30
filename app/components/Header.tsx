@@ -39,10 +39,6 @@ export default function Header() {
     document.documentElement.classList.toggle("big", v);
     toast(v ? "Veća slova su uključena." : "Veća slova su isključena.");
   };
-  const langBtn = (l: "sr" | "en" | "ru" | "de") => () => {
-    if (l === "ru" || l === "de") return toast("U prototipu je preveden samo engleski. Pravi sajt ima i ruski i nemački.");
-    setLang(l);
-  };
 
   return (
     <>
@@ -56,7 +52,7 @@ export default function Header() {
         <div className="r">
           <button className="tg" onClick={toggleBig} aria-pressed={big}><TextAa size={15} /> {L.big}</button>
           <span className="lang"><Translate size={15} />
-            {(["sr", "en", "ru", "de"] as const).map((l) => <button key={l} className={lang === l ? "on" : ""} onClick={langBtn(l)}>{l.toUpperCase()}</button>)}
+            {(["sr", "en"] as const).map((l) => <button key={l} className={lang === l ? "on" : ""} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}
           </span>
         </div>
       </div></div>

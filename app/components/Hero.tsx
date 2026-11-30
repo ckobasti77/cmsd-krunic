@@ -57,6 +57,11 @@ export default function Hero() {
               <span className="ri"><I size={21} /></span><span><b>{b}</b><small>{s}</small></span><ArrowRight size={18} className="ra" />
             </button>); })}
         </div>
+        {lang === "en" && (
+          <p className="mono muted" style={{ marginTop: ".9rem", fontSize: ".78rem", textTransform: "none", letterSpacing: ".02em" }}>
+            Više sadržaja na engleskom uskoro · More English content coming soon
+          </p>
+        )}
       </div>
       <div className="lens-col" style={{ position: "relative" }}>
         <div className="lens">

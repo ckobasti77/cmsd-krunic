@@ -19,7 +19,8 @@ export default function UIProvider({ children }: { children: React.ReactNode }) 
   const [show, setShow] = useState(false);
   const t = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [lang, setLangS] = useState<Lang>("sr");
-  const setLang = useCallback((l: Lang) => { setLangS(l); document.documentElement.lang = l; }, []);
+  // NB: documentElement.lang stays "sr" on purpose — EN covers only header/hero/booking keys.
+  const setLang = useCallback((l: Lang) => { setLangS(l); }, []);
   const [req, setReq] = useState<{ svc: string | Service | null; opts: BookingOpts; n: number } | null>(null);
 
   const toast = useCallback((m: string) => {
