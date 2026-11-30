@@ -20,7 +20,7 @@ export default function Contact() {
     return () => split.revert();
   }, { scope: root });
 
-  const msg = (app: string) => () => toast(`U pravom sajtu se otvara ${app} razgovor sa Centrom.`);
+  const msg = (app: string) => () => toast(L.contact.toastApp(app));
   const dirs = `https://www.google.com/maps/dir/?api=1&destination=${CLINIC.lat},${CLINIC.lng}`;
 
   return (
@@ -28,36 +28,36 @@ export default function Contact() {
       <div className="wrap">
         <div className="cgd">
           <div>
-            <h2 id="kontakt-h" className="h h2">Vračar, <em>Požarevačka 32.</em></h2>
-            <p className="muted" style={{ marginTop: "1.2rem", maxWidth: "30rem", fontSize: "1.05rem" }}>Najbrže je da termin zakažete online. Ako više volite razgovor, pozovite ili nam pišite na Viber, WhatsApp ili Telegram.</p>
+            <h2 id="kontakt-h" className="h h2">{L.contact.h2a} <em>{L.contact.h2em}</em></h2>
+            <p className="muted" style={{ marginTop: "1.2rem", maxWidth: "30rem", fontSize: "1.05rem" }}>{L.contact.lead}</p>
             <div className="cl">
               <div><Phone size={22} /><span><b className="num"><a href="tel:+381641330150" style={{ textDecoration: "none" }}>{CLINIC.phoneMobile}</a> · <a href="tel:+381117644179" style={{ textDecoration: "none" }}>{CLINIC.phoneLand}</a></b><small>{L.common.hours}</small></span></div>
-              <div><EnvelopeSimple size={22} /><span><b><a href={`mailto:${CLINIC.email}`} style={{ textDecoration: "none" }}>{CLINIC.email}</a></b><small>Za nalaze, pitanja i saradnju</small></span></div>
-              <div><Car size={22} /><span><b>Parking zone i javne garaže u okolini</b><small>U Centru: čekaonica, osveženje i Wi-Fi za pratnju</small></span></div>
-              <div><CreditCard size={22} /><span><b>Gotovina, Visa, Mastercard, DinaCard, transfer</b><small>Iz inostranstva u EUR ili USD, uz broj predračuna</small></span></div>
+              <div><EnvelopeSimple size={22} /><span><b><a href={`mailto:${CLINIC.email}`} style={{ textDecoration: "none" }}>{CLINIC.email}</a></b><small>{L.contact.emailNote}</small></span></div>
+              <div><Car size={22} /><span><b>{L.contact.parkB}</b><small>{L.contact.parkS}</small></span></div>
+              <div><CreditCard size={22} /><span><b>{L.contact.payB}</b><small>{L.contact.payS}</small></span></div>
             </div>
             <div style={{ display: "flex", gap: ".5rem", marginTop: "1.6rem", flexWrap: "wrap" }}>
-              <button className="btn btn-g btn-sm" onClick={msg("Viber")}><ChatCircleText size={17} /> Viber</button>
-              <button className="btn btn-g btn-sm" onClick={msg("WhatsApp")}><WhatsappLogo size={17} /> WhatsApp</button>
-              <button className="btn btn-g btn-sm" onClick={msg("Telegram")}><TelegramLogo size={17} /> Telegram</button>
-              <button className="btn btn-a btn-sm" onClick={() => book()}><CalendarBlank size={17} /> Zakaži online</button>
+              <button className="btn btn-g btn-sm" onClick={msg(L.contact.bViber)}><ChatCircleText size={17} /> {L.contact.bViber}</button>
+              <button className="btn btn-g btn-sm" onClick={msg(L.contact.bWhatsapp)}><WhatsappLogo size={17} /> {L.contact.bWhatsapp}</button>
+              <button className="btn btn-g btn-sm" onClick={msg(L.contact.bTelegram)}><TelegramLogo size={17} /> {L.contact.bTelegram}</button>
+              <button className="btn btn-a btn-sm" onClick={() => book()}><CalendarBlank size={17} /> {L.contact.bookOnline}</button>
             </div>
-            <div className="ins-h mono">Polise dobrovoljnog osiguranja</div>
+            <div className="ins-h mono">{L.contact.insHeading}</div>
             <div className="ins">{CLINIC.insurers.map((i) => <span key={i}>{i}</span>)}</div>
           </div>
           <div className="mapbox">
             <ClinicMap />
             <div className="lab"><span><b>CMSD · {CLINIC.address}</b><small>{CLINIC.area}</small></span>
-              <a className="btn btn-i btn-sm" href={dirs} target="_blank" rel="noopener noreferrer"><NavigationArrow size={16} /> Kako do nas</a></div>
+              <a className="btn btn-i btn-sm" href={dirs} target="_blank" rel="noopener noreferrer"><NavigationArrow size={16} /> {L.contact.howTo}</a></div>
           </div>
         </div>
-        <div className="giant" aria-hidden>Sloj po sloj.</div>
+        <div className="giant" aria-hidden>{L.contact.giant}</div>
         <footer className="footer">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/cmsd_word_white.png" alt="CMSD" />
-          <span>© 2026 {CLINIC.name}, Beograd</span>
-          <span>Prototip dizajna: Enigma IT</span>
-          <a href="/privatnost">Privatnost podataka</a>
+          <span>{L.contact.footCopy(CLINIC.name)}</span>
+          <span>{L.contact.footProto}</span>
+          <a href="/privatnost">{L.contact.footPrivacy}</a>
         </footer>
       </div>
     </section>
