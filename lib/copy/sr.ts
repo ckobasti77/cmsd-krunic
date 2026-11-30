@@ -71,6 +71,7 @@ export const sr = {
     play: "Pusti",
     pause: "Pauza",
     allLink: "Pogledaj sve recenzije na Google-u",
+    srNote: "Recenzije su na srpskom",
   },
   contact: {
     h2a: "Vračar,",

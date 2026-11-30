@@ -72,6 +72,7 @@ export default function Reviews() {
           <div className="rv-sum">
             <div className="rv-score"><GoogleLogo size={30} weight="bold" /><span className="serif num">5,0</span><span className="st">{[0, 1, 2, 3, 4].map((i) => <Star key={i} size={18} weight="fill" />)}</span></div>
             <p className="lead">{L.reviews.sum}</p>
+            {lang !== "sr" && <p className="mono muted">{L.reviews.srNote}</p>}
             <button className="btn btn-o btn-sm" style={{ alignSelf: "start" }} onClick={togglePause} aria-pressed={paused} aria-label={paused ? L.reviews.playAria : L.reviews.pauseAria}>{paused ? L.reviews.play : L.reviews.pause}</button>
             <a className="lnk" href={GOOGLE_REVIEWS_URL} style={{ alignSelf: "start", fontWeight: 600 }}>{L.reviews.allLink}</a>
           </div>

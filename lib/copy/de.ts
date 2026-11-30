@@ -98,6 +98,7 @@ const de: Sr = {
     play: "Abspielen",
     pause: "Pause",
     allLink: "Alle Bewertungen auf Google ansehen",
+    srNote: "Bewertungen sind auf Serbisch",
   },
   contact: {
     h2a: "Vračar,",

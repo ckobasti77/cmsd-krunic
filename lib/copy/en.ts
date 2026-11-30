@@ -83,6 +83,7 @@ const en: Sr = {
     play: "Play",
     pause: "Pause",
     allLink: "See all reviews on Google",
+    srNote: "Reviews are in Serbian",
   },
   contact: {
     h2a: "Vračar,",
