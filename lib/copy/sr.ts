@@ -31,9 +31,318 @@ export const sr = {
     close: "Zatvori",
   },
   toasts: { bigOn: "Veća slova su uključena.", bigOff: "Veća slova su isključena." },
-  // band, zdrava, abcde, mohs, beauty, prices, services, team, reviews, knowledge,
-  // contact, booking, mohsPage, legal, alt — added with their extraction group
-  // commits (A5–A11), each lifted byte-for-byte from the live UI at wiring time.
+  // data-side copy (A5): lifted byte-for-byte from lib/data.ts
+  team: {
+    docs: {
+      ak: {
+        n: "Prof. dr Aleksandar Krunić",
+        short: "Prof. dr Krunić",
+        r: "Osnivač centra · dermatovenerologija · Mohs mikrografska hirurgija",
+      },
+      ma: {
+        n: "Spec. dr med. Mohammed Alaaraj",
+        short: "Dr Alaaraj",
+        r: "Dermatovenerolog",
+      },
+      md: {
+        n: "Dr Marko Demenj",
+        short: "Dr Demenj",
+        r: "Specijalista dermatovenerologije",
+      },
+      zz: {
+        n: "Prim. mr sci. med. Zoran Žikić",
+        short: "Prim. dr Žikić",
+        r: "Oftalmolog · okuloplastični i rekonstruktivni hirurg",
+      },
+    },
+  },
+  services: {
+    items: {
+      dermo: {
+        g: "Pregledi",
+        n: "Pregled i dermoskopija",
+        d: "30 min",
+      },
+      spec: {
+        g: "Pregledi",
+        n: "Specijalistički dermatovenerološki pregled",
+        d: "30 min",
+      },
+      prof: {
+        g: "Pregledi",
+        n: "Dermatovenerološki pregled profesora",
+        d: "40 min",
+      },
+      krio: {
+        g: "Pregledi",
+        n: "Krioterapija (do 5 lezija)",
+        d: "15 min",
+      },
+      diskretno: {
+        g: "Diskretno",
+        n: "Pregled za polno prenosive bolesti",
+        d: "30 min",
+      },
+      mohs: {
+        g: "Mohs hirurgija",
+        n: "Konsultacija za Mohs hirurgiju",
+        d: "40 min",
+        note: "po ceni pregleda profesora",
+      },
+      botox2: {
+        g: "Lepa koža",
+        n: "Botoks lica, 2 regije",
+        d: "15 min",
+      },
+      filer: {
+        g: "Lepa koža",
+        n: "Hijaluronski fileri 1 mL",
+        d: "30 min",
+      },
+      piling: {
+        g: "Lepa koža",
+        n: "Hemijski piling TCA 20%/30%",
+        d: "30 min",
+      },
+      blefg: {
+        g: "Kapci",
+        n: "Blefaroplastika (gornji kapci)",
+        d: "po dogovoru",
+      },
+      blef: {
+        g: "Kapci",
+        n: "Konsultacija za blefaroplastiku",
+        d: "30 min",
+        note: "cenu potvrđujemo telefonom",
+      },
+    },
+  },
+  prices: {
+    allLabel: "Sve",
+    groups: {
+      mohs: {
+        name: "Mohs hirurgija",
+        items: ["Mohs hirurgija, I stadijum tumora", "Svaki sledeći stadijum tumora", "Cena po bloku", "Primarno zatvaranje", "Flap/graft zatvaranje", "Ekscizija BCC/SCC", "Ekscizija BCC/SCC sa flap/graft zatvaranjem"],
+      },
+      pregledi: {
+        name: "Pregledi",
+        items: ["Specijalistički dermatovenerološki pregled", "Kontrolni specijalistički pregled", "Dermoskopija", "Pregled i dermoskopija", "Dermatovenerološki pregled profesora", "Kontrolni pregled profesora", "Kućna poseta"],
+      },
+      benigne: {
+        name: "Benigne promene",
+        items: ["Aplikacija kenaloga intraleziono", "Infiltracija lezije bleomicinom", "Krioterapija (do 5 lezija)", "Krioterapija (10 i više lezija)", "Uklanjanje keratoza radiotalasima do 0,5 cm", "Uklanjanje keratoza radiotalasima 0,5–1 cm", "Uklanjanje keratoza radiotalasima preko 1 cm", "Uklanjanje mekih fibroma (po regiji)", "Uklanjanje kondiloma (anogenitalna regija)", "Anoskopija", "Terapija podofilinom", "Uklanjanje bradavica krioterapijom", "Uklanjanje molluscum contagiosum", "Ekscizija benignih lezija (telo)", "Ekscizija benignih lezija (lice)", "Reparacija ectropiona"],
+      },
+      estetska: {
+        name: "Estetska dermatologija",
+        items: ["Multivitaminska mezoterapija", "Mezoterapija kapilicijuma", "Redermalizacija polinukleotidima (po tretmanu)", "Redermalizacija polinukleotidima (4 tretmana)", "Hijaluronski fileri 1 mL", "Botoks lica, 1 regija", "Botoks lica, 2 regije", "Botoks lica, 3 regije", "Botoks kod prekomernog znojenja (dlanovi/tabani)", "Aplikacija botoksa kod prekomernog znojenja", "Hemijski piling salicilnom kiselinom", "Hemijski piling TCA 20%/30%", "Piling tečnim azotom", "Uklanjanje kapilara, lice, manja regija", "Uklanjanje kapilara, lice, veća regija", "PRP tretman"],
+      },
+      blef: {
+        name: "Blefaroplastika",
+        items: ["Blefaroplastika (gornji kapci)", "Blefaroplastika (donji kapci)", "Blefaroplastika (oba kapka)"],
+      },
+      intervencije: {
+        name: "Intervencije i biopsija",
+        items: ["Biopsija", "Patohistološki pregled", "Punch ekscizija", "Shave ekscizija", "Mala hirurška intervencija", "Velika hirurška intervencija", "Sklerozacija (1 noga)", "Sklerozacija (obe noge)", "Incizija", "Punch biopsija"],
+      },
+      nokti: {
+        name: "Nokti i ostalo",
+        items: ["Uklanjanje uraslog nokta", "Ekscizija nokta i nokatnog matriksa", "Uklanjanje klavusa/žulja sa lokalnom anestezijom", "Supkutana/intramuskularna injekcija", "Infuzija", "Intravenska injekcija", "Previjanje rane", "Vađenje krpelja"],
+      },
+    },
+  },
+  beauty: {
+    botoks: {
+      k: "Botoks",
+      h: "Mimične bore, bez operacije.",
+      p: "Botoks opušta mišiće koji prave bore na čelu, između obrva i oko očiju. Tretman radi lekar dermatolog, u ordinaciji.",
+      f: [
+          ["Trajanje", "10–15 min"],
+          ["Efekat", "do 3 meseca"]
+        ],
+      doc: "Spec. dr Alaaraj",
+      o: [
+          ["1 regija", "npr. čelo"],
+          ["2 regije", "čelo i između obrva"],
+          ["3 regije", "čelo, između obrva, oko očiju"],
+          ["Prekomerno znojenje", "dlanovi ili tabani"]
+        ],
+    },
+    fileri: {
+      k: "Fileri",
+      h: "Volumen i kontura, prirodno.",
+      p: "Hijaluronska kiselina vraća volumen usnama i obrazima i ublažava dublje bore.",
+      f: [
+          ["Količina", "po 1 mL"]
+        ],
+      doc: "Spec. dr Alaaraj",
+      o: [
+          ["Hijaluronski fileri", "1 mL"]
+        ],
+    },
+    mezoterapija: {
+      k: "Mezoterapija",
+      h: "Vitamini tamo gde koži trebaju.",
+      p: "Mikroinjekcije vitamina i minerala za svežinu kože lica ili jačanje kose.",
+      f: [
+          ["Za", "lice ili kosu"]
+        ],
+      doc: "Spec. dr Alaaraj",
+      o: [
+          ["Multivitaminska mezoterapija", "lice"],
+          ["Mezoterapija kapilicijuma", "kosa"]
+        ],
+    },
+    piling: {
+      k: "Hemijski piling",
+      h: "Ujednačen ten, manje fleka.",
+      p: "Kontrolisano uklanjanje površinskog sloja kože za ujednačen ten, akne i fleke.",
+      f: [
+          ["Vrste", "salicilni, TCA, tečni azot"]
+        ],
+      doc: "Spec. dr Alaaraj",
+      o: [
+          ["Piling salicilnom kiselinom", "blaži"],
+          ["Hemijski piling TCA 20%/30%", "dublji"],
+          ["Piling tečnim azotom", "lokalno"]
+        ],
+    },
+    prp: {
+      k: "PRP",
+      h: "Sopstvena plazma za kožu i kosu.",
+      p: "Plazma bogata trombocitima, za lice, vrat, dekolte ili kosu, sa ili bez dodatka vitamina i hijaluronske kiseline.",
+      f: [
+          ["Za", "lice, vrat, dekolte, kosu"]
+        ],
+      doc: "Spec. dr Alaaraj",
+      o: [
+          ["PRP tretman", "zavisno od regije"]
+        ],
+    },
+    redermalizacija: {
+      k: "Redermalizacija",
+      h: "Obnova kože iznutra.",
+      p: "Polinukleotidi podstiču obnovu i elastičnost kože. Najbolji rezultat daje serija tretmana.",
+      f: [
+          ["Serija", "4 tretmana"]
+        ],
+      doc: "Spec. dr Alaaraj",
+      o: [
+          ["Po tretmanu", "1 tretman"],
+          ["Paket", "4 tretmana"]
+        ],
+    },
+    blefaroplastika: {
+      k: "Blefaroplastika",
+      h: "Odmoran pogled, bez viška kože.",
+      p: "Hirurška korekcija gornjih i donjih kapaka. Radi je okuloplastični hirurg, posle pregleda i dogovora o očekivanjima.",
+      f: [
+          ["Kapci", "gornji, donji ili oba"]
+        ],
+      doc: "Prim. dr Žikić",
+      o: [
+          ["Gornji kapci", "blefaroplastika"],
+          ["Donji kapci", "blefaroplastika"],
+          ["Oba kapka", "gornji i donji"]
+        ],
+    },
+  },
+  zdrava: {
+    quiz: {
+      questions: ["Da li imate novu promenu na koži?", "Da li se ta promena vremenom menja?", "Da li krvari?", "Da li od te promene imate osećaj bola ili svraba?", "Da li ste takve promene imali i ranije?", "Da li neko u porodici ima ili je imao sličnu promenu na koži?"],
+      tags: ["nova", "menja se", "krvari", "bol ili svrab", "ranije promene", "porodica"],
+    },
+  },
+  mohs: {
+    steps: [
+        {
+          t: "Priprema",
+          d: "Lekar obeleži promenu i daje lokalnu anesteziju. Budni ste i bez bola.",
+          time: "dolazak",
+        },
+        {
+          t: "Prvi sloj",
+          d: "Uklanja se vidljivi deo tumora sa tankim slojem kože oko njega.",
+          time: "uklanjanje",
+        },
+        {
+          t: "Mikroskop",
+          d: "Uzorak se zamrzava i odmah pregleda u Centru. Vi udobno čekate.",
+          time: "analiza",
+        },
+        {
+          t: "Samo gde treba",
+          d: "Ako ostane ćelija tumora, uklanja se sloj samo sa tog mesta na mapi.",
+          time: "ponavlja se",
+        },
+        {
+          t: "Zatvaranje",
+          d: "Rana se zatvara šavom ili rekonstrukcijom. Kontrola po dogovoru.",
+          time: "isti dan",
+        }
+      ],
+  },
+  knowledge: {
+    faq: [
+        ["Da li radite subotom?", "Da, od 10 do 14 h. Subotom se mogu dogovoriti pregledi, tretmani, previjanje i primena terapije. Radnim danima radimo od 10 do 20 h."],
+        ["Mogu li da koristim privatno zdravstveno osiguranje?", "CMSD sarađuje sa osiguravačima Uniqa, Wiener Städtische, DDOR, Triglav, Milenijum, Globos i Sava. Pre zakazivanja proverite pokriće i odobrenje kod svog osiguravača."],
+        ["Kako mogu da platim uslugu?", "Gotovinom, karticama Visa, Mastercard i DinaCard, bankarskim transferom, polisom osiguranja ili uplatom iz inostranstva u EUR ili USD."],
+        ["Da li su moguće kućne posete?", "Da. Vrsta usluge, datum i vreme dogovaraju se unapred sa dermatovenerologom. Kućna poseta košta 15.000 RSD."],
+        ["Koliko često se planiraju pregledi?", "Godišnji pregled je prilika za redovnu kontrolu kože. Učestalost prilagođavamo vašem riziku, a nove tegobe su razlog za raniju posetu."],
+        ["Da li radite biopsiju kože?", "Da. Uzorak se uzima u lokalnoj anesteziji i analizira radi preciznije dijagnoze i izbora terapije."],
+        ["Mogu li se akne javiti i posle puberteta?", "Da. Tokom pregleda razmatraju se hormonski faktori, stres, navike i preparati za negu. Ožiljci od akni se takođe mogu tretirati, između ostalog mezoterapijom."],
+        ["Može li osoba u pratnji da sačeka u centru?", "Da, na raspolaganju su čekaonica, osveženje i Wi-Fi."],
+        ["Postoji li parking u blizini?", "U okolini su uređene parking zone i javna parkirališta ili garaže."]
+      ],
+    articles: [
+        {
+          c: "Lepa koža",
+          k: "Anti-age",
+          t: "5 tretmana za podmlađivanje bez hirurških zahvata",
+        },
+        {
+          c: "Zdrava koža",
+          k: "Prevencija",
+          t: "Kako izabrati najbolju zaštitnu kremu od Sunca za vaš tip kože",
+        },
+        {
+          c: "Zdrava koža",
+          k: "Nega",
+          t: "Najbolje navike za negu osetljive kože, preporuka dermatologa",
+        }
+      ],
+  },
+  abcde: {
+    items: [
+        {
+          l: "A",
+          t: "Asimetrija",
+          d: "Polovine promene nisu jednake.",
+        },
+        {
+          l: "B",
+          t: "Ivice",
+          d: "Nepravilne, nazubljene ili nejasne ivice.",
+        },
+        {
+          l: "C",
+          t: "Boja",
+          d: "Više nijansi u istoj promeni: braon, crna, crvena.",
+        },
+        {
+          l: "D",
+          t: "Prečnik",
+          d: "Često veći od 6 mm, ali melanom može biti i manji.",
+        },
+        {
+          l: "E",
+          t: "Evolucija",
+          d: "Promena veličine, oblika ili boje tokom vremena.",
+        }
+      ],
+  },
+  // band, reviews, contact, booking, mohsPage, legal, alt + the chrome keys of
+  // zdrava/abcde/mohs/beauty/prices/team/knowledge — added with their extraction
+  // group commits (A6–A11), lifted byte-for-byte from the live UI at wiring time.
 };
 export type Sr = typeof sr;
 export default sr;

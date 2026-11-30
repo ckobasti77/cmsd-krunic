@@ -4,11 +4,12 @@ import { ArrowLeft, ArrowRight, ArrowCounterClockwise, Bell, Camera, CheckCircle
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import Rings from "./Rings";
-import { QUIZ, QUIZ_TAGS, SERVICES, fmt } from "@/lib/data";
+import { SERVICE_META, type SvcKey } from "@/lib/data";
+import { t, fmtPrice } from "@/lib/i18n";
 import { firstFree, useDays } from "@/lib/slots";
 import { dayLong } from "@/lib/locale";
 
-const ROWS: { k: string; h: string; p: string; img: string }[] = [
+const ROWS: { k: SvcKey; h: string; p: string; img: string }[] = [
   { k: "dermo", h: "Pregled i dermoskopija", p: "Pregled cele kože i mladeža dermoskopom. Preporuka: jednom godišnje.", img: "/img/skin_check.webp" },
   { k: "prof", h: "Pregled profesora", p: "Dermatovenerološki pregled kod Prof. dr Aleksandra Krunića.", img: "/img/mohs_microscope.webp" },
   { k: "krio", h: "Krioterapija", p: "Uklanjanje bradavica i keratoza zamrzavanjem, do 5 promena.", img: "/img/cryo.webp" },
@@ -17,15 +18,16 @@ const ROWS: { k: string; h: string; p: string; img: string }[] = [
 
 function SkinCheck() {
   const { book, toast, lang } = useUI();
+  const L = t(lang), Q = L.zdrava.quiz.questions, QT = L.zdrava.quiz.tags;
   const days = useDays();
   const [a, setA] = useState<string[]>([]);
   const [photo, setPhoto] = useState<string | null>(null);
   const card = useRef<HTMLDivElement>(null);
-  const i = a.length, done = i >= QUIZ.length;
+  const i = a.length, done = i >= Q.length;
   const risk = a.slice(0, 4).includes("Da") || (a[0] === "Da" && a[5] === "Da");
   const free = days.length ? firstFree(days, "ma", 6) : [];
   const same = free.length ? free.filter((x) => x.d === free[0].d).slice(0, 4) : [];
-  const extra = a.map((v, k) => (v === "Da" ? QUIZ_TAGS[k] : null)).filter(Boolean).join(", ") || "bez rizičnih odgovora";
+  const extra = a.map((v, k) => (v === "Da" ? QT[k] : null)).filter(Boolean).join(", ") || "bez rizičnih odgovora";
 
   useEffect(() => {
     const f = () => setTimeout(() => card.current?.querySelector<HTMLButtonElement>(".yn button")?.focus({ preventScroll: true }), 700);
@@ -39,18 +41,18 @@ function SkinCheck() {
   return (
     <div ref={card} className="check" aria-live="polite">
       <Rings className="rings" stroke="#fff" count={6} />
-      <div className="top"><span className="mono">Test promene na koži</span><span className="mono num">{done ? "Završeno" : `${i + 1} / ${QUIZ.length}`}</span></div>
-      <div className="progress"><span style={{ transform: `scaleX(${i / QUIZ.length})` }} /></div>
+      <div className="top"><span className="mono">Test promene na koži</span><span className="mono num">{done ? "Završeno" : `${i + 1} / ${Q.length}`}</span></div>
+      <div className="progress"><span style={{ transform: `scaleX(${i / Q.length})` }} /></div>
       {!done ? (<>
-        <div className="qq serif qanim">{QUIZ[i]}</div>
-        <div className="qhist qanim">{a.map((v, k) => <span key={k} className={v === "Da" ? "y" : ""}>{QUIZ_TAGS[k]}: {v}</span>)}</div>
+        <div className="qq serif qanim">{Q[i]}</div>
+        <div className="qhist qanim">{a.map((v, k) => <span key={k} className={v === "Da" ? "y" : ""}>{QT[k]}: {v}</span>)}</div>
         <div className="yn qanim">{["Da", "Ne"].map((v) => <button key={v} onClick={() => setA([...a, v])}>{v}</button>)}</div>
         {i > 0 ? <button className="back qanim" onClick={() => setA(a.slice(0, -1))}><ArrowLeft size={15} /> Prethodno pitanje</button>
                : <p className="qanim" style={{ color: "var(--on-ink-dim)", fontSize: ".85rem", marginTop: "1rem", position: "relative" }}>Test ne zamenjuje pregled, ali vam pomaže da ne odlažete.</p>}
       </>) : (<>
         <div className="mono qanim" style={{ display: "flex", gap: ".5rem", alignItems: "center", color: "var(--accent-on-ink)", marginTop: "1.4rem", position: "relative" }}><CheckCircle size={16} weight="fill" /> Rezultat</div>
         <div className="res-q serif qanim" style={{ position: "relative" }}>{risk ? "Preporuka je da zakažete preventivni pregled kod dermatologa." : "Vaša koža je trenutno u dobrom stanju, ali pratite eventualne promene."}</div>
-        <p className="qanim" style={{ color: "var(--on-ink)", position: "relative", maxWidth: "32rem" }}>{risk ? `Promenu treba da pogleda lekar, dermoskopom. Pregled i dermoskopija traju oko 30 minuta i koštaju ${fmt(SERVICES.dermo.p)}.` : "Za kontrolu mladeža najčešće je dovoljno jednom godišnje. Možemo da vas podsetimo."}</p>
+        <p className="qanim" style={{ color: "var(--on-ink)", position: "relative", maxWidth: "32rem" }}>{risk ? `Promenu treba da pogleda lekar, dermoskopom. Pregled i dermoskopija traju oko 30 minuta i koštaju ${fmtPrice(L, SERVICE_META.dermo.p)}.` : "Za kontrolu mladeža najčešće je dovoljno jednom godišnje. Možemo da vas podsetimo."}</p>
         {risk ? (<>
           {free[0] && <div className="mono qanim" style={{ color: "var(--on-ink-dim)", marginTop: "1.3rem", position: "relative" }}>Prvi slobodni termini · {dayLong(free[0].d, lang)}</div>}
           <div className="slots qanim">{same.map((x) => <button key={x.t} className="num" onClick={() => book("dermo", { doc: "ma", day: x.d, time: x.t, extra, file: photo })}>{x.t}</button>)}</div>
@@ -72,7 +74,8 @@ function SkinCheck() {
 
 export default function Zdrava() {
   const root = useRef<HTMLElement>(null);
-  const { book } = useUI();
+  const { book, lang } = useUI();
+  const L = t(lang);
   const peek = useRef<HTMLDivElement>(null);
   const [img, setImg] = useState(ROWS[0].img);
 
@@ -105,10 +108,10 @@ export default function Zdrava() {
       <div className="zg">
         <SkinCheck />
         <div className="svc-list">
-          {ROWS.map((r) => { const s = SERVICES[r.k]; return (
+          {ROWS.map((r) => { return (
             <div key={r.k} className="svc" onMouseEnter={() => setImg(r.img)}>
               <div><h3>{r.h}</h3><p>{r.p}</p></div>
-              <div style={{ textAlign: "right" }}><div className="p num">{fmt(s.p)}</div><div className="d mono">{s.d}</div></div>
+              <div style={{ textAlign: "right" }}><div className="p num">{fmtPrice(L, SERVICE_META[r.k].p)}</div><div className="d mono">{L.services.items[r.k].d}</div></div>
               <button className="btn btn-o btn-sm" onClick={() => book(r.k)}>Zakaži</button>
             </div>); })}
           <p className="muted" style={{ fontSize: ".9rem", marginTop: "1.2rem" }}>Pored ovoga: kondilomi, bolesti kose i noktiju, uklanjanje keratoza i fibroma, biopsija sa patohistologijom i kućna poseta. <a href="#cene" style={{ color: "var(--accent-ink)", fontWeight: 600 }}>Ceo cenovnik</a></p>

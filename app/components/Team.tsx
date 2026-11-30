@@ -4,6 +4,7 @@ import { ArrowRight, GraduationCap, Microscope, SealCheck, UsersThree } from "@p
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import { DOCS } from "@/lib/data";
+import { t } from "@/lib/i18n";
 
 const OTHERS = [
   { key: "ma" as const, p: "Specijalizacija na Klinici za dermatovenerologiju Medicinskog fakulteta u Beogradu. Estetika i laseri; u CMSD usavršava Mohs hirurgiju uz Prof. Krunića.", k: "dermo" },
@@ -19,7 +20,8 @@ const STATS: [string, string, string][] = [
 
 export default function Team() {
   const root = useRef<HTMLElement>(null);
-  const { book } = useUI();
+  const { book, lang } = useUI();
+  const L = t(lang);
   useGSAP(() => {
     const split = SplitText.create("#tim .h2", { type: "lines", mask: "lines" });
     gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: root.current, start: "top 78%" } });
@@ -65,11 +67,11 @@ export default function Team() {
           </div>
         </article>
         <div className="docs">
-          {OTHERS.map((d) => { const D = DOCS[d.key]; return (
+          {OTHERS.map((d) => { const D = DOCS[d.key], C = L.team.docs[d.key]; return (
             <article key={d.key} className="card doc tilt">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <div className="ph"><img src={D.img} alt={D.n} loading="lazy" /></div>
-              <div><div className="mono muted">{D.r}</div><div className="dn">{D.n}</div><p>{d.p}</p>
+              <div className="ph"><img src={D.img} alt={C.n} loading="lazy" /></div>
+              <div><div className="mono muted">{C.r}</div><div className="dn">{C.n}</div><p>{d.p}</p>
                 <button className="lnk" onClick={() => book(d.k)}>Slobodni termini <ArrowRight size={15} /></button></div>
             </article>); })}
         </div>

@@ -5,7 +5,7 @@ import { ArrowRight, Check, FileArrowUp, Globe } from "@phosphor-icons/react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import MohsMap from "./MohsMap";
-import { MOHS_STEPS } from "@/lib/data";
+import { t } from "@/lib/i18n";
 
 const CAPS = [
   ["Sloj 1 · ćelije tumora u kvadrantima II i III", "Lekar ih označava na mapi uzorka."],
@@ -32,6 +32,8 @@ export function Dropzone({ compact = false }: { compact?: boolean }) {
 }
 
 export default function Mohs() {
+  const { lang } = useUI();
+  const L = t(lang);
   const root = useRef<HTMLElement>(null);
   const [step, setStep] = useState(0);
   const [layer, setLayer] = useState(0);
@@ -85,7 +87,7 @@ export default function Mohs() {
           <h2 id="mohs-h" className="h">Tumor se uklanja sloj po sloj, dok mikroskop ne potvrdi <em>da je čisto.</em></h2>
           <p className="lead" style={{ marginTop: "1.2rem" }}>Mohs hirurgija za bazocelularni i planocelularni karcinom, naročito na licu, nosu, ušima i kapcima. Lekar koji operiše sam pregleda uzorak, pa se zdrava koža čuva, a ožiljak ostaje što manji.</p>
           <div className="steps-v">
-            {MOHS_STEPS.map((s, i) => (
+            {L.mohs.steps.map((s, i) => (
               <div key={s.t} className={`stepv ${i <= step ? "on" : ""}`}>
                 <b>{s.t} <span className="mono">{s.time}</span></b>
                 <p>{s.d}</p>

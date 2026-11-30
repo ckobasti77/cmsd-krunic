@@ -4,7 +4,8 @@ import { ArrowUpRight, InstagramLogo, Play, Plus } from "@phosphor-icons/react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import Rings from "./Rings";
-import { ARTICLES, FAQ } from "@/lib/data";
+import { ARTICLES_META } from "@/lib/data";
+import { t } from "@/lib/i18n";
 import { firstFree, useDays } from "@/lib/slots";
 import { dayLong } from "@/lib/locale";
 
@@ -13,10 +14,11 @@ const REELS: [string, string, string][] = [["Predrasude", "#15", "0:48"], ["Kako
 export default function Knowledge() {
   const root = useRef<HTMLElement>(null);
   const { toast, lang } = useUI();
+  const L = t(lang);
   const days = useDays();
   const [op, setOp] = useState(0);
   const f = days.length ? firstFree(days, "ma", 1)[0] : null;
-  const faq: [string, string][] = [["Kada je slobodan prvi termin?", f ? `Trenutno: ${dayLong(f.d, lang).toLowerCase()} u ${f.t}. Slobodne termine za svaku uslugu i lekara vidite pri zakazivanju i odmah rezervišete.` : "Slobodne termine vidite pri zakazivanju."], ...FAQ];
+  const faq: [string, string][] = [["Kada je slobodan prvi termin?", f ? `Trenutno: ${dayLong(f.d, lang).toLowerCase()} u ${f.t}. Slobodne termine za svaku uslugu i lekara vidite pri zakazivanju i odmah rezervišete.` : "Slobodne termine vidite pri zakazivanju."], ...(L.knowledge.faq as [string, string][])];
 
   useGSAP(() => {
     const split = SplitText.create("#znanje .h2", { type: "lines", mask: "lines" });
@@ -43,10 +45,10 @@ export default function Knowledge() {
             ))}
           </div>
           <div className="arts">
-            {ARTICLES.map((x) => (
+            {L.knowledge.articles.map((x, i) => (
               <button key={x.t} className="art" onClick={() => toast("Članak se otvara na posebnoj strani bloga.")}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <span className="ath"><img src={x.img} alt="" loading="lazy" /></span>
+                <span className="ath"><img src={ARTICLES_META[i].img} alt="" loading="lazy" /></span>
                 <span><small className="mono">{x.c} · {x.k}</small><b>{x.t}</b></span>
                 <span className="aar" aria-hidden><ArrowUpRight size={18} /></span>
               </button>

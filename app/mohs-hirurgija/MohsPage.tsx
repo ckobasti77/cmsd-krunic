@@ -8,7 +8,8 @@ import Rings from "../components/Rings";
 import MohsMap from "../components/MohsMap";
 import { Dropzone } from "../components/Mohs";
 import { tabKeys } from "@/lib/tabkeys";
-import { MOHS_STEPS, PRICES } from "@/lib/data";
+import { PRICE_META } from "@/lib/data";
+import { t, fmtPrice } from "@/lib/i18n";
 
 const LAYERS = [
   { q: [1, 2], t: "Sloj 1", c: "Ćelije tumora u kvadrantima II i III. Lekar ih označava na mapi uzorka." },
@@ -49,7 +50,8 @@ const FAQ: [string, string][] = [
 
 export default function MohsPage() {
   const root = useRef<HTMLDivElement>(null);
-  const { book } = useUI();
+  const { book, lang } = useUI();
+  const L = t(lang);
   const [layer, setLayer] = useState(0);
   const [op, setOp] = useState(0);
 
@@ -132,7 +134,7 @@ export default function MohsPage() {
             <h2 id="dan-h" className="h" style={{ fontSize: "clamp(2.8rem,5vw,4.8rem)" }}>Vaš dan <em style={{ color: "var(--accent-on-ink)" }}>u Centru.</em></h2>
             <p style={{ color: "var(--on-ink)", marginTop: "1rem", fontSize: "1.05rem" }}>Od dolaska do zatvaranja rane, najčešće u toku jednog dana. Skrolujte kroz korake.</p>
           </div>
-          {MOHS_STEPS.map((s, i) => (
+          {L.mohs.steps.map((s, i) => (
             <article key={s.t} className={`hs-card ${i === 2 ? "hl" : ""}`}>
               <span className="tm mono">{s.time}</span>
               <span className="n num">{i + 1}</span>
@@ -211,7 +213,7 @@ export default function MohsPage() {
       <section id="nalaz" className="sec wrap" aria-labelledby="cena-h">
         <div className="sh"><h2 id="cena-h" className="h h2 mp-h">Cena pre <em>prvog poziva.</em></h2><p className="lead">Konačna cena zavisi od broja stadijuma i načina zatvaranja rane. Prihvatamo kartice i polise osiguranja.</p></div>
         <div className="mohs-foot" style={{ paddingBottom: 0 }}>
-          <div className="card ptable">{PRICES["Mohs hirurgija"].map(([n, p]) => <div key={n} className="pr2"><span>{n}</span><b className="num">{(p as number).toLocaleString("de-DE")} RSD</b></div>)}</div>
+          <div className="card ptable">{L.prices.groups.mohs.items.map((n, i) => <div key={n} className="pr2"><span>{n}</span><b className="num">{fmtPrice(L, PRICE_META.mohs[i])}</b></div>)}</div>
           <div style={{ display: "grid", gap: "1rem", alignContent: "start" }}>
             <Dropzone />
             <div className="card" style={{ padding: "1.3rem 1.5rem", display: "flex", gap: "1rem", alignItems: "flex-start" }}>

@@ -5,10 +5,12 @@ import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import ClinicMap from "./ClinicMap";
 import { CLINIC } from "@/lib/data";
+import { t } from "@/lib/i18n";
 
 export default function Contact() {
   const root = useRef<HTMLElement>(null);
-  const { book, toast } = useUI();
+  const { book, toast, lang } = useUI();
+  const L = t(lang);
   useGSAP(() => {
     const split = SplitText.create(".contact .h2", { type: "lines", mask: "lines" });
     gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: root.current, start: "top 75%" } });
@@ -29,7 +31,7 @@ export default function Contact() {
             <h2 id="kontakt-h" className="h h2">Vračar, <em>Požarevačka 32.</em></h2>
             <p className="muted" style={{ marginTop: "1.2rem", maxWidth: "30rem", fontSize: "1.05rem" }}>Najbrže je da termin zakažete online. Ako više volite razgovor, pozovite ili nam pišite na Viber, WhatsApp ili Telegram.</p>
             <div className="cl">
-              <div><Phone size={22} /><span><b className="num"><a href="tel:+381641330150" style={{ textDecoration: "none" }}>{CLINIC.phoneMobile}</a> · <a href="tel:+381117644179" style={{ textDecoration: "none" }}>{CLINIC.phoneLand}</a></b><small>{CLINIC.hours}</small></span></div>
+              <div><Phone size={22} /><span><b className="num"><a href="tel:+381641330150" style={{ textDecoration: "none" }}>{CLINIC.phoneMobile}</a> · <a href="tel:+381117644179" style={{ textDecoration: "none" }}>{CLINIC.phoneLand}</a></b><small>{L.common.hours}</small></span></div>
               <div><EnvelopeSimple size={22} /><span><b><a href={`mailto:${CLINIC.email}`} style={{ textDecoration: "none" }}>{CLINIC.email}</a></b><small>Za nalaze, pitanja i saradnju</small></span></div>
               <div><Car size={22} /><span><b>Parking zone i javne garaže u okolini</b><small>U Centru: čekaonica, osveženje i Wi-Fi za pratnju</small></span></div>
               <div><CreditCard size={22} /><span><b>Gotovina, Visa, Mastercard, DinaCard, transfer</b><small>Iz inostranstva u EUR ili USD, uz broj predračuna</small></span></div>

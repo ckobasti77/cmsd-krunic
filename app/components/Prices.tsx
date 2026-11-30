@@ -3,21 +3,23 @@ import { useMemo, useRef, useState } from "react";
 import { MagnifyingGlass, X } from "@phosphor-icons/react";
 import { Flip, gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
-import { CLINIC, PRICES, type DocKey } from "@/lib/data";
+import { CAT_KEYS, CLINIC, PRICE_META, type CatKey, type DocKey } from "@/lib/data";
+import { t, fmtPrice } from "@/lib/i18n";
 import { tabKeys } from "@/lib/tabkeys";
 
-const ALL = Object.entries(PRICES).flatMap(([c, arr]) => arr.map(([n, p]) => ({ c, n, p })));
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "dj").replace(/botox/g, "botoks");
 
 export default function Prices() {
   const root = useRef<HTMLElement>(null);
   const list = useRef<HTMLDivElement>(null);
-  const { book } = useUI();
+  const { book, lang } = useUI();
+  const L = t(lang);
   const [q, setQ] = useState("");
-  const [cat, setCat] = useState("Sve");
+  const [cat, setCat] = useState(0); // 0 = all, else CAT_KEYS[cat-1]
   const flip = useRef<Flip.FlipState | null>(null);
   const nq = norm(q.trim());
-  const items = useMemo(() => ALL.filter((x) => (cat === "Sve" || x.c === cat) && (!nq || norm(x.n + " " + x.c).includes(nq))), [cat, nq]);
+  const ALL = useMemo(() => CAT_KEYS.flatMap((ck) => L.prices.groups[ck].items.map((n, i) => ({ ck, c: L.prices.groups[ck].name, n, p: PRICE_META[ck][i] }))), [L]);
+  const items = useMemo(() => ALL.filter((x) => (cat === 0 || x.ck === CAT_KEYS[cat - 1]) && (!nq || norm(x.n + " " + x.c).includes(nq))), [cat, nq, ALL]);
 
   const capture = () => { if (list.current) flip.current = Flip.getState(list.current.querySelectorAll(".pr3")); };
   useGSAP(() => {
@@ -36,10 +38,9 @@ export default function Prices() {
     const i = norm(n).indexOf(nq);
     return i < 0 ? n : <>{n.slice(0, i)}<mark>{n.slice(i, i + nq.length)}</mark>{n.slice(i + nq.length)}</>;
   };
-  const price = (p: (typeof ALL)[number]["p"]) => (p == null ? "na upit" : Array.isArray(p) ? `od ${p[0].toLocaleString("de-DE")}` : p.toLocaleString("de-DE")) + " RSD";
-  const docsFor = (c: string): DocKey[] => (c === "Mohs hirurgija" ? ["ak"] : c === "Blefaroplastika" ? ["zz"] : ["ma", "md", "ak"]);
+  const docsFor = (ck: CatKey): DocKey[] => (ck === "mohs" ? ["ak"] : ck === "blef" ? ["zz"] : ["ma", "md", "ak"]);
 
-  const cats = ["Sve", ...Object.keys(PRICES)];
+  const cats = [L.prices.allLabel, ...CAT_KEYS.map((k) => L.prices.groups[k].name)];
 
   return (
     <section ref={root} id="cene" className="sec wrap" aria-labelledby="cene-h">
@@ -48,20 +49,20 @@ export default function Prices() {
         <p className="lead">Sve cene su u dinarima, važe od 1. decembra 2024. Plaćanje gotovinom, karticama Visa, Mastercard i DinaCard, ili polisom: {CLINIC.insurers.join(", ")}.</p>
       </div>
       <div className="cg">
-        <div className="cats" role="tablist" aria-label="Oblasti" onKeyDown={tabKeys(cats.length, cats.indexOf(cat), (i) => { capture(); setCat(cats[i]); })}>
+        <div className="cats" role="tablist" aria-label="Oblasti" onKeyDown={tabKeys(cats.length, cat, (i) => { capture(); setCat(i); })}>
           {cats.map((c, i) => (
-            <button key={c} role="tab" id={`pc-tab-${i}`} aria-selected={c === cat} aria-controls="pc-panel" tabIndex={c === cat ? 0 : -1} className={c === cat ? "on" : ""} onClick={() => { capture(); setCat(c); }}>{c}<span className="num">{c === "Sve" ? ALL.length : PRICES[c].length}</span></button>
+            <button key={c} role="tab" id={`pc-tab-${i}`} aria-selected={i === cat} aria-controls="pc-panel" tabIndex={i === cat ? 0 : -1} className={i === cat ? "on" : ""} onClick={() => { capture(); setCat(i); }}>{c}<span className="num">{i === 0 ? ALL.length : PRICE_META[CAT_KEYS[i - 1]].length}</span></button>
           ))}
         </div>
         <div>
           <label className="search"><MagnifyingGlass size={22} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pretražite: botoks, mladež, nokat, biopsija…" aria-label="Pretraga cenovnika" />
             {q && <><span className="mono muted num" style={{ whiteSpace: "nowrap" }}>{items.length} rez.</span><button onClick={() => setQ("")} aria-label="Obriši pretragu" className="x" style={{ width: "2rem", height: "2rem", marginLeft: 0 }}><X size={14} /></button></>}</label>
-          <div ref={list} id="pc-panel" role="tabpanel" aria-labelledby={`pc-tab-${cats.indexOf(cat)}`} tabIndex={0} className="plist">
+          <div ref={list} id="pc-panel" role="tabpanel" aria-labelledby={`pc-tab-${cat}`} tabIndex={0} className="plist">
             {items.length ? items.map((x) => (
               <div key={x.c + x.n} className="pr3" data-flip-id={x.c + x.n}>
                 <div className="nm">{hl(x.n)}<small>{x.c}</small></div>
-                <div className="p num">{price(x.p)}</div>
-                <button className="btn btn-o" onClick={() => book({ g: x.c, n: x.n, p: x.p, d: "", docs: docsFor(x.c), note: Array.isArray(x.p) ? "cena od" : undefined })}>Zakaži</button>
+                <div className="p num">{fmtPrice(L, x.p, true)}</div>
+                <button className="btn btn-o" onClick={() => book({ g: x.c, n: x.n, p: x.p, d: "", docs: docsFor(x.ck), note: Array.isArray(x.p) ? "cena od" : undefined })}>Zakaži</button>
               </div>
             )) : <div style={{ padding: "3rem 0", textAlign: "center" }} className="muted">Nema rezultata za „{q}”. Pišite nam na Viber ili pozovite {CLINIC.phoneLand}.</div>}
           </div>

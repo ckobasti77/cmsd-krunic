@@ -3,7 +3,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, MagnifyingGlass } from "@phosphor-icons/react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
-import { ABCDE, MOLES } from "@/lib/data";
+import { ABCDE_META, MOLES } from "@/lib/data";
+import { t } from "@/lib/i18n";
 
 const Z = 2.6; // dermoscope magnification
 
@@ -15,7 +16,8 @@ export default function Abcde() {
   const movers = useRef<{ lx: gsap.QuickToFunc; ly: gsap.QuickToFunc; ix: gsap.QuickToFunc; iy: gsap.QuickToFunc } | null>(null);
   const [act, setAct] = useState(0);
   const [free, setFree] = useState(false);
-  const { book } = useUI();
+  const { book, lang } = useUI();
+  const L = t(lang);
 
   const place = useCallback((x: number, y: number) => {
     const m = movers.current, el = lens.current; if (!m || !el) return;
@@ -24,7 +26,7 @@ export default function Abcde() {
   }, []);
   const toMole = useCallback((i: number) => {
     const box = ph.current; if (!box) return;
-    const [px, py] = MOLES[ABCDE[i].m];
+    const [px, py] = MOLES[ABCDE_META[i]];
     place((px / 100) * box.offsetWidth, (py / 100) * box.offsetHeight);
   }, [place]);
 
@@ -69,17 +71,17 @@ export default function Abcde() {
         <div ref={ph} className="ab-ph" style={{ position: "relative", aspectRatio: "4 / 3", overflow: "hidden" }} onPointerMove={move} onPointerLeave={leave}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/moles.webp" alt="Ilustrativna fotografija mladeža na leđima" loading="lazy" />
-          {MOLES.map(([x, y], i) => <span key={i} className={`mk ${ABCDE[act].m === i ? "on" : ""}`} style={{ left: `${x}%`, top: `${y}%` }} aria-hidden />)}
+          {MOLES.map(([x, y], i) => <span key={i} className={`mk ${ABCDE_META[act] === i ? "on" : ""}`} style={{ left: `${x}%`, top: `${y}%` }} aria-hidden />)}
           <div ref={lens} className="dlens" style={{ position: "absolute", overflow: "hidden" }} aria-hidden>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img ref={zimg} src="/img/moles.webp" alt="" style={{ position: "absolute", left: 0, top: 0, maxWidth: "none" }} />
             <svg viewBox="0 0 100 100" className="dl-ret"><circle cx="50" cy="50" r="49" fill="none" stroke="#fff" strokeWidth="1" opacity=".9" /><path d="M50 8v10M50 82v10M8 50h10M82 50h10" stroke="#fff" strokeWidth="1" /><circle cx="50" cy="50" r="13" fill="none" stroke="#fff" strokeWidth=".8" strokeDasharray="2 3" /></svg>
           </div>
-          <div className="ab-tag mono"><MagnifyingGlass size={14} /> {free ? "Dermoskop · uveličanje 2,6×" : `${ABCDE[act].l} · ${ABCDE[act].t}`}</div>
+          <div className="ab-tag mono"><MagnifyingGlass size={14} /> {free ? "Dermoskop · uveličanje 2,6×" : `${L.abcde.items[act].l} · ${L.abcde.items[act].t}`}</div>
         </div>
         <div>
           <div className="ab-list" role="list">
-            {ABCDE.map((x, i) => (
+            {L.abcde.items.map((x, i) => (
               <button key={x.l} role="listitem" className={`ab-row ${i === act ? "on" : ""}`} onMouseEnter={() => setAct(i)} onFocus={() => setAct(i)} onClick={() => setAct(i)}>
                 <span className="L serif">{x.l}</span><span><b>{x.t}</b><small>{x.d}</small></span>
               </button>

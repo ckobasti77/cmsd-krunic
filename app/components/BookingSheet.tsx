@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useDialog } from "@/lib/useDialog";
 import { ArrowLeft, ArrowRight, CalendarBlank, CalendarPlus, Check, CreditCard, FileArrowUp, LockSimple, MapPin, Scan, Stethoscope, User, X } from "@phosphor-icons/react";
-import { DOCS, SERVICES, CLINIC, fmt, type DocKey, type Service } from "@/lib/data";
+import { DOCS, SVC_KEYS, SERVICE_META, CLINIC, type DocKey, type Service, type SvcKey } from "@/lib/data";
+import { t, fmtPrice } from "@/lib/i18n";
 import { buildDays, firstFree, slotsFor } from "@/lib/slots";
 import { dayBtn, dayLong, weekdayWord } from "@/lib/locale";
 import { useUI } from "./UIProvider";
@@ -13,6 +14,8 @@ const STEPS = ["Usluga", "Lekar", "Termin", "Vaši podaci"];
 
 export default function BookingSheet({ request, onClose }: { request: Req; onClose: () => void }) {
   const { lang } = useUI();
+  const L = t(lang);
+  const svcOf = (k: SvcKey): Service => ({ ...L.services.items[k], ...SERVICE_META[k] });
   const open = !!request;
   const [days, setDays] = useState<Date[]>([]);
   const [svc, setSvc] = useState<Service | null>(null);
@@ -33,7 +36,7 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
   useEffect(() => {
     if (!request) return;
     const ds = buildDays();
-    const s = typeof request.svc === "string" ? SERVICES[request.svc] ?? null : request.svc;
+    const s = typeof request.svc === "string" ? ((SVC_KEYS as string[]).includes(request.svc) ? svcOf(request.svc as SvcKey) : null) : request.svc;
     const d = request.opts.doc ?? (s && s.docs.length === 1 ? s.docs[0] : null);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reset the flow each time a booking is requested
     setDays(ds); setSvc(s); setSvcKey(typeof request.svc === "string" ? request.svc : null); setDoc(d);
@@ -41,15 +44,19 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
     setPseudo(!!s?.pseudo); setFile(request.opts.file ?? null); setExtra(request.opts.extra ?? null);
     setForm({ name: "", phone: "", email: "", ins: "" }); setTried(false); setRemind("viber");
     setStep(!s ? 0 : !d ? 1 : !request.opts.time ? 2 : 3);
+    // svcOf is a pure function of L; re-running on locale change must not reset an open booking
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [request]);
 
   useDialog(panel, open, onClose);
 
   const groups = useMemo(() => {
-    const g: Record<string, [string, Service][]> = {};
-    Object.entries(SERVICES).forEach(([k, v]) => (g[v.g] ||= []).push([k, v]));
+    const g: Record<string, [SvcKey, Service][]> = {};
+    SVC_KEYS.forEach((k) => { const v = svcOf(k); (g[v.g] ||= []).push([k, v]); });
     return g;
-  }, []);
+    // svcOf is derived from L, already in deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [L]);
   const singleDoc = svc ? svc.docs.length === 1 : false;
   const errName = form.name.trim().length < 2, errPhone = form.phone.replace(/\D/g, "").length < 8;
   const can = (step === 0 && svc) || (step === 1 && doc) || (step === 2 && time) || step === 3;
@@ -72,7 +79,7 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
     const [h, m] = time.split(":").map(Number); const d = new Date(day); d.setHours(h, m);
     const e = new Date(d.getTime() + 30 * 60000);
     const f = (x: Date) => `${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, "0")}${String(x.getDate()).padStart(2, "0")}T${String(x.getHours()).padStart(2, "0")}${String(x.getMinutes()).padStart(2, "0")}00`;
-    const body = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//CMSD prototip//SR\r\nBEGIN:VEVENT\r\nUID:${code}@cmsd-prototip\r\nDTSTART:${f(d)}\r\nDTEND:${f(e)}\r\nSUMMARY:CMSD – ${svc.n}\r\nLOCATION:${CLINIC.address}, Beograd\r\nDESCRIPTION:${DOCS[doc].n}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+    const body = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//CMSD prototip//SR\r\nBEGIN:VEVENT\r\nUID:${code}@cmsd-prototip\r\nDTSTART:${f(d)}\r\nDTEND:${f(e)}\r\nSUMMARY:CMSD – ${svc.n}\r\nLOCATION:${CLINIC.address}, Beograd\r\nDESCRIPTION:${L.team.docs[doc].n}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([body], { type: "text/calendar" })); a.download = "CMSD-termin.ics"; a.click();
   };
 
@@ -104,10 +111,10 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
                 <div className="th mono"><span>CMSD · Vračar</span><span>#{code}</span></div>
                 <div className="big">{dayLong(day, lang)}</div>
                 <div style={{ color: "var(--accent-ink)", fontWeight: 600, marginBottom: ".6rem" }}>u {time}</div>
-                <div className="li"><Stethoscope size={18} /><span><b>{svc.n}</b><br /><small className="muted">{DOCS[doc].n}</small></span></div>
+                <div className="li"><Stethoscope size={18} /><span><b>{svc.n}</b><br /><small className="muted">{L.team.docs[doc].n}</small></span></div>
                 <div className="li"><MapPin size={18} /><span><b>{CLINIC.address}, Vračar</b></span></div>
                 {pseudo && <div className="li"><LockSimple size={18} /><span><b>Pod pseudonimom „{form.name}”</b></span></div>}
-                <div className="li"><CreditCard size={18} /><span><b>{fmt(svc.p, true)}</b><br /><small className="muted">{form.ins ? "Polisa: " + form.ins : "Plaćanje u Centru, gotovinom ili karticom"}</small></span></div>
+                <div className="li"><CreditCard size={18} /><span><b>{fmtPrice(L, svc.p, true)}</b><br /><small className="muted">{form.ins ? "Polisa: " + form.ins : "Plaćanje u Centru, gotovinom ili karticom"}</small></span></div>
               </div>
               <p className="muted" style={{ fontSize: ".83rem", marginTop: "1.1rem" }}>Prototip: Ovo je demonstracija interfejsa. Termin nije rezervisan, podaci nisu poslati i nijedan zapis nije sačuvan.</p>
               <div style={{ display: "flex", gap: ".6rem", justifyContent: "center", marginTop: "1.4rem", flexWrap: "wrap" }}>
@@ -126,7 +133,7 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
                       <div className="opts" style={{ margin: 0 }}>
                         {arr.map(([k, v]) => (
                           <button key={k} className={`opt ${svcKey === k ? "on" : ""}`} onClick={() => { setSvc(v); setSvcKey(k); setDoc(v.docs.length === 1 ? v.docs[0] : null); setTime(null); setPseudo(!!v.pseudo); }}>
-                            <span className="rad" /><span><b>{v.n}</b><small>{v.d}{v.note ? " · " + v.note : ""}</small></span><em>{fmt(v.p, true)}</em>
+                            <span className="rad" /><span><b>{v.n}</b><small>{v.d}{v.note ? " · " + v.note : ""}</small></span><em>{fmtPrice(L, v.p, true)}</em>
                           </button>
                         ))}
                       </div>
@@ -141,7 +148,7 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
                         <span className="rad" />
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={DOCS[d].img} alt="" style={{ width: "3.1rem", height: "3.1rem", borderRadius: 10, objectFit: "cover", objectPosition: "50% 20%" }} />
-                        <span><b>{DOCS[d].n}</b><small>{DOCS[d].r}{f ? ` · prvi termin ${dayBtn(f.d, lang)} ${f.d.getDate()}. u ${f.t}` : ""}</small></span>
+                        <span><b>{L.team.docs[d].n}</b><small>{L.team.docs[d].r}{f ? ` · prvi termin ${dayBtn(f.d, lang)} ${f.d.getDate()}. u ${f.t}` : ""}</small></span>
                       </button>); })}
                   </div>
                 </>)}
@@ -187,12 +194,12 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
               <aside className="sum">
                 <div className="mono muted" style={{ marginBottom: ".4rem" }}>Vaš termin</div>
                 <div className={`li ${svc ? "" : "empty"}`}><Stethoscope size={18} /><span><b>{svc ? svc.n : "Usluga"}</b><small>{svc ? svc.d || "trajanje po dogovoru" : "nije izabrana"}</small></span></div>
-                <div className={`li ${doc ? "" : "empty"}`}><User size={18} /><span><b>{doc ? DOCS[doc].n : "Lekar"}</b><small>{doc ? DOCS[doc].r : "nije izabran"}</small></span></div>
+                <div className={`li ${doc ? "" : "empty"}`}><User size={18} /><span><b>{doc ? L.team.docs[doc].n : "Lekar"}</b><small>{doc ? L.team.docs[doc].r : "nije izabran"}</small></span></div>
                 <div className={`li ${time ? "" : "empty"}`}><CalendarBlank size={18} /><span><b>{time && day ? dayLong(day, lang) : "Datum"}</b><small>{time ? "u " + time : "nije izabran"}</small></span></div>
                 <div className="li"><MapPin size={18} /><span><b>{CLINIC.address}</b><small>Vračar, Beograd</small></span></div>
                 {extra && <div className="li"><Scan size={18} /><span><b>Odgovori iz testa</b><small>{extra}</small></span></div>}
                 {file && <div className="li"><FileArrowUp size={18} /><span><b>Prilog</b><small>{file}</small></span></div>}
-                <div className="tot"><span>Cena</span><span className="num">{svc ? fmt(svc.p, true) : "—"}</span></div>
+                <div className="tot"><span>Cena</span><span className="num">{svc ? fmtPrice(L, svc.p, true) : "—"}</span></div>
               </aside>
             </>
           )}
