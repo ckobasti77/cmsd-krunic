@@ -50,7 +50,7 @@ export default function Header() {
         <span><Clock size={14} /> Pon–pet <b>10–20</b> · Sub <b>10–14</b></span>
         <span><MapPin size={14} /> {CLINIC.address}, Vračar</span>
         <div className="r">
-          <button className="tg" onClick={toggleBig} aria-pressed={big}><TextAa size={15} /> {L.big}</button>
+          <button className="tg" onClick={toggleBig} aria-pressed={big}><TextAa size={15} /> {L.common.big}</button>
           <span className="lang"><Translate size={15} />
             {(["sr", "en"] as const).map((l) => <button key={l} className={lang === l ? "on" : ""} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}
           </span>
@@ -71,7 +71,7 @@ export default function Header() {
           </nav>
           <div className="r">
             <a className="tel" href="tel:+381117644179"><Phone size={18} /> {CLINIC.phoneLand}</a>
-            <button className="btn btn-a btn-sm" onClick={() => book()}><CalendarBlank size={17} /> {L.book}</button>
+            <button className="btn btn-a btn-sm" onClick={() => book()}><CalendarBlank size={17} /> {L.common.book}</button>
             <a className="ib" href="tel:+381641330150" aria-label="Pozovi"><Phone size={19} /></a>
             <button className="ib" onClick={() => setDrawer(true)} aria-label="Otvori meni"><List size={20} /></button>
           </div>
@@ -85,13 +85,13 @@ export default function Header() {
         </div>
         <nav>{L.nav.map((n, i) => <Link key={n} href={HREF[i]} onClick={() => setDrawer(false)}>{n}<ArrowUpRight size={22} /></Link>)}</nav>
         <div className="db">
-          <button className="btn btn-o" onClick={toggleBig}><TextAa size={18} /> {L.big}</button>
-          <button className="btn btn-a" onClick={() => { setDrawer(false); book(); }}><CalendarBlank size={18} /> {L.book}</button>
+          <button className="btn btn-o" onClick={toggleBig}><TextAa size={18} /> {L.common.big}</button>
+          <button className="btn btn-a" onClick={() => { setDrawer(false); book(); }}><CalendarBlank size={18} /> {L.common.book}</button>
         </div>
       </div>
       <div className="mbar">
         <a className="btn btn-o" href="tel:+381641330150"><Phone size={18} /> Pozovi</a>
-        <button className="btn btn-a" onClick={() => book()}><CalendarBlank size={18} /> {L.book}</button>
+        <button className="btn btn-a" onClick={() => book()}><CalendarBlank size={18} /> {L.common.book}</button>
       </div>
     </>
   );

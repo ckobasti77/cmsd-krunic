@@ -48,10 +48,10 @@ export default function Hero() {
   return (
     <section ref={root} className="wrap hero" aria-label="Uvod">
       <div>
-        <h1 className="h" aria-label={`${L.h1a} ${L.h1b}`}><span className="ln" style={{ display: "block" }} aria-hidden="true">{L.h1a}</span><span className="ln" style={{ display: "block" }} aria-hidden="true"><em>{L.h1b}</em></span></h1>
-        <p className="lead">{L.lead}</p>
+        <h1 className="h" aria-label={`${L.hero.h1a} ${L.hero.h1b}`}><span className="ln" style={{ display: "block" }} aria-hidden="true">{L.hero.h1a}</span><span className="ln" style={{ display: "block" }} aria-hidden="true"><em>{L.hero.h1b}</em></span></h1>
+        <p className="lead">{L.hero.lead}</p>
         <div className="concerns" role="list">
-          {L.c.map(([b, s], i) => { const I = ICONS[i]; return (
+          {L.hero.c.map(([b, s], i) => { const I = ICONS[i]; return (
             <button key={b} className="row" onClick={go(i)} role="listitem">
               <span className="ri"><I size={21} /></span><span><b>{b}</b><small>{s}</small></span><ArrowRight size={18} className="ra" />
             </button>); })}
@@ -74,13 +74,13 @@ export default function Hero() {
           <div className="seal"><SealCheck size={28} weight="fill" /><span><b>American Board of Dermatology</b><br />Mikrografska (Mohs) hirurgija</span></div>
         </div>
         <div className="slot card lift">
-          <div className="mono muted" style={{ display: "flex", alignItems: "center", gap: ".55rem" }}><span className="pulse" /> {L.first}</div>
+          <div className="mono muted" style={{ display: "flex", alignItems: "center", gap: ".55rem" }}><span className="pulse" /> {L.hero.first}</div>
           {f0 ? <div className="when serif num">{dayMid(f0.d, lang)} · {f0.t}</div>
               : <div className="when"><span className="sk">Ponedeljak, 00. nov · 00:00</span></div>}
           <div className="muted" style={{ fontSize: ".88rem" }}>Pregled i dermoskopija · 9.000 RSD</div>
           <div style={{ display: "flex", gap: ".45rem", alignItems: "center", marginTop: ".9rem", flexWrap: "wrap" }}>
             {same.map((x) => <button key={x.t} className="chip num" onClick={() => book("dermo", { doc: "ma", day: x.d, time: x.t })} aria-label={`Rezerviši ${dayBtn(x.d, lang)} ${x.t}`}>{x.t}</button>)}
-            <button className="btn btn-i btn-sm" style={{ marginLeft: "auto" }} onClick={() => f0 && book("dermo", { doc: "ma", day: f0.d, time: f0.t })}>{L.reserve} <ArrowRight size={16} className="arr" /></button>
+            <button className="btn btn-i btn-sm" style={{ marginLeft: "auto" }} onClick={() => f0 && book("dermo", { doc: "ma", day: f0.d, time: f0.t })}>{L.hero.reserve} <ArrowRight size={16} className="arr" /></button>
           </div>
         </div>
       </div>
