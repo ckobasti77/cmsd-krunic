@@ -56,7 +56,7 @@ export default function MohsPage() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const h = SplitText.create(".mh-hero h1", { type: "chars,lines", mask: "lines" });
+      const h = SplitText.create(".mh-hero h1", { type: "chars,lines", mask: "lines", aria: "none" });
       gsap.from(h.chars, { yPercent: 110, stagger: 0.025, duration: 1.4, ease: "expo.out", delay: 0.1 });
       gsap.from(".mh-hero .rings-bg .ring", { drawSVG: "0%", duration: 2.4, stagger: 0.08, ease: "power2.inOut" });
       gsap.from(".mh-hero .eye", { scale: 0, duration: 1.6, ease: "expo.out", delay: 0.5 });
@@ -111,7 +111,7 @@ export default function MohsPage() {
         <div className="rings-wrap"><Rings className="rings-bg" stroke="#203888" count={7} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <div className="eye"><img src="/img/krunic_op.jpg" alt="Prof. dr Krunić tokom Mohs hirurgije" /></div></div>
-        <h1 id="mh-h" className="h">Sloj<br />po <em>sloj.</em></h1>
+        <h1 id="mh-h" className="h" aria-label="Sloj po sloj."><span aria-hidden="true">Sloj<br />po <em>sloj.</em></span></h1>
         <div className="mh-intro">
           <p className="lead" style={{ fontSize: "1.2rem", maxWidth: "38rem" }}>Mohs mikrografska hirurgija uklanja rak kože u tankim slojevima. Svaki sloj se odmah pregleda pod mikroskopom u Centru, i uklanja se dalje samo tamo gde je potrebno. Zdrava koža ostaje, ožiljak je što manji.</p>
           <div>
@@ -220,7 +220,7 @@ export default function MohsPage() {
             </div>
             <div className="card faq">
               {FAQ.map(([q, a], i) => (
-                <div key={q} className={`fq ${op === i ? "op" : ""}`}><button onClick={() => setOp(op === i ? -1 : i)} aria-expanded={op === i}>{q}<Plus size={18} /></button><div className="a"><div><p>{a}</p></div></div></div>
+                <div key={q} className={`fq ${op === i ? "op" : ""}`}><button id={`faq-m-q-${i}`} aria-expanded={op === i} aria-controls={`faq-m-a-${i}`} onClick={() => setOp(op === i ? -1 : i)}>{q}<Plus size={18} /></button><div className="a" id={`faq-m-a-${i}`} role="region" aria-labelledby={`faq-m-q-${i}`}><div><p>{a}</p></div></div></div>
               ))}
             </div>
           </div>

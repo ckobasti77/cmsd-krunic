@@ -56,8 +56,8 @@ export default function Knowledge() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: ".5rem" }}><span className="serif" style={{ fontSize: "1.8rem" }}>Česta pitanja</span><span className="mono muted">32 odgovora</span></div>
           {faq.map(([q, a], i) => (
             <div key={q} className={`fq ${op === i ? "op" : ""}`}>
-              <button onClick={() => setOp(op === i ? -1 : i)} aria-expanded={op === i}>{q}<Plus size={18} /></button>
-              <div className="a"><div><p>{a}</p></div></div>
+              <button id={`faq-h-q-${i}`} aria-expanded={op === i} aria-controls={`faq-h-a-${i}`} onClick={() => setOp(op === i ? -1 : i)}>{q}<Plus size={18} /></button>
+              <div className="a" id={`faq-h-a-${i}`} role="region" aria-labelledby={`faq-h-q-${i}`}><div><p>{a}</p></div></div>
             </div>
           ))}
         </div>
