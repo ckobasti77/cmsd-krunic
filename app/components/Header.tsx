@@ -37,17 +37,17 @@ export default function Header() {
   const toggleBig = () => {
     const v = !big; setBig(v);
     document.documentElement.classList.toggle("big", v);
-    toast(v ? "Veća slova su uključena." : "Veća slova su isključena.");
+    toast(v ? L.toasts.bigOn : L.toasts.bigOff);
   };
 
   return (
     <>
       {ribbon && (
-        <div className="ribbon"><b>Prototip novog sajta</b> · Enigma IT · Zakazivanje je ovde samo prikaz i ne šalje podatke
-          <button onClick={() => setRibbon(false)} aria-label="Zatvori obaveštenje"><X size={14} /></button></div>
+        <div className="ribbon"><b>{L.header.ribbonB}</b> · {L.header.ribbonRest}
+          <button onClick={() => setRibbon(false)} aria-label={L.header.ribbonCloseAria}><X size={14} /></button></div>
       )}
       <div className="util"><div className="wrap">
-        <span><Clock size={14} /> Pon–pet <b>10–20</b> · Sub <b>10–14</b></span>
+        <span><Clock size={14} /> {L.common.hoursUtil.weekdays} <b>{L.common.hoursUtil.wh1}</b> · {L.common.hoursUtil.sat} <b>{L.common.hoursUtil.wh2}</b></span>
         <span><MapPin size={14} /> {CLINIC.address}, Vračar</span>
         <div className="r">
           <button className="tg" onClick={toggleBig} aria-pressed={big}><TextAa size={15} /> {L.common.big}</button>
@@ -58,11 +58,11 @@ export default function Header() {
       </div></div>
       <header className={`hdr ${scrolled ? "scrolled" : ""}`}>
         <div className="wrap">
-          <Link href="/" aria-label="CMSD početna">
+          <Link href="/" aria-label={L.header.homeAria}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="logo" src="/img/cmsd_word.png" alt="CMSD" />
           </Link>
-          <nav className="nav" aria-label="Glavni meni">
+          <nav className="nav" aria-label={L.header.menuAria}>
             {L.nav.map((n, i) => {
               const id = HREF[i].split("#")[1] ?? "mohs";
               const on = HREF[i] === "/mohs-hirurgija" ? path === "/mohs-hirurgija" : path === "/" && active === id;
@@ -72,16 +72,16 @@ export default function Header() {
           <div className="r">
             <a className="tel" href="tel:+381117644179"><Phone size={18} /> {CLINIC.phoneLand}</a>
             <button className="btn btn-a btn-sm" onClick={() => book()}><CalendarBlank size={17} /> {L.common.book}</button>
-            <a className="ib" href="tel:+381641330150" aria-label="Pozovi"><Phone size={19} /></a>
-            <button className="ib" onClick={() => setDrawer(true)} aria-label="Otvori meni"><List size={20} /></button>
+            <a className="ib" href="tel:+381641330150" aria-label={L.common.call}><Phone size={19} /></a>
+            <button className="ib" onClick={() => setDrawer(true)} aria-label={L.header.openMenuAria}><List size={20} /></button>
           </div>
         </div>
       </header>
-      <div ref={drawerRef} className={`drawer ${drawer ? "open" : ""}`} role="dialog" aria-modal="true" aria-label="Meni" aria-hidden={!drawer} inert={!drawer}>
+      <div ref={drawerRef} className={`drawer ${drawer ? "open" : ""}`} role="dialog" aria-modal="true" aria-label={L.header.drawerAria} aria-hidden={!drawer} inert={!drawer}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: "2.6rem" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="logo" src="/img/cmsd_word.png" alt="CMSD" />
-          <button className="ib" style={{ display: "grid" }} onClick={() => setDrawer(false)} aria-label="Zatvori meni"><X size={20} /></button>
+          <button className="ib" style={{ display: "grid" }} onClick={() => setDrawer(false)} aria-label={L.header.closeMenuAria}><X size={20} /></button>
         </div>
         <nav>{L.nav.map((n, i) => <Link key={n} href={HREF[i]} onClick={() => setDrawer(false)}>{n}<ArrowUpRight size={22} /></Link>)}</nav>
         <div className="db">
@@ -90,7 +90,7 @@ export default function Header() {
         </div>
       </div>
       <div className="mbar">
-        <a className="btn btn-o" href="tel:+381641330150"><Phone size={18} /> Pozovi</a>
+        <a className="btn btn-o" href="tel:+381641330150"><Phone size={18} /> {L.common.call}</a>
         <button className="btn btn-a" onClick={() => book()}><CalendarBlank size={18} /> {L.common.book}</button>
       </div>
     </>

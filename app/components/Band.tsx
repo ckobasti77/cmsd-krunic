@@ -2,18 +2,13 @@
 import { useRef } from "react";
 import { Asterisk } from "@phosphor-icons/react";
 import { gsap, useGSAP } from "@/lib/gsap";
-
-const ITEMS: [string, string][] = [
-  ["American Board of Dermatology", "Mohs hirurgija"],
-  ["ICDP", "dermatopatologija"],
-  ["Northwestern University", "Chicago"],
-  ["American College", "of Mohs Surgery"],
-  ["3.804+", "pacijenata od 2024."],
-  ["7 osiguravajućih", "kuća"],
-];
+import { useUI } from "./UIProvider";
+import { t } from "@/lib/i18n";
 
 export default function Band() {
   const root = useRef<HTMLDivElement>(null);
+  const { lang } = useUI();
+  const L = t(lang);
   useGSAP(() => {
     const track = root.current!.querySelector<HTMLElement>(".band-track")!;
     gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
@@ -24,10 +19,10 @@ export default function Band() {
     });
   }, { scope: root });
   return (
-    <div ref={root} className="band" aria-label="Sertifikati i činjenice">
+    <div ref={root} className="band" aria-label={L.band.aria}>
       <div className="band-track">
-        {[...ITEMS, ...ITEMS].map(([a, b], i) => (
-          <span key={i} className="band-item" aria-hidden={i >= ITEMS.length}>{a} <i>{b}</i> <Asterisk size={26} weight="bold" /></span>
+        {[...L.band.items, ...L.band.items].map(([a, b], i) => (
+          <span key={i} className="band-item" aria-hidden={i >= L.band.items.length}>{a} <i>{b}</i> <Asterisk size={26} weight="bold" /></span>
         ))}
       </div>
     </div>

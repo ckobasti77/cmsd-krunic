@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { ArrowRight, LockSimple, Microscope, Scan, SealCheck, Sparkle } from "@phosphor-icons/react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
-import { t } from "@/lib/i18n";
+import { t, fmtPrice } from "@/lib/i18n";
 import { firstFree, useDays } from "@/lib/slots";
 import { dayBtn, dayMid } from "@/lib/locale";
 
@@ -46,7 +46,7 @@ export default function Hero() {
   }, { scope: root });
 
   return (
-    <section ref={root} className="wrap hero" aria-label="Uvod">
+    <section ref={root} className="wrap hero" aria-label={L.hero.ariaIntro}>
       <div>
         <h1 className="h" aria-label={`${L.hero.h1a} ${L.hero.h1b}`}><span className="ln" style={{ display: "block" }} aria-hidden="true">{L.hero.h1a}</span><span className="ln" style={{ display: "block" }} aria-hidden="true"><em>{L.hero.h1b}</em></span></h1>
         <p className="lead">{L.hero.lead}</p>
@@ -58,28 +58,28 @@ export default function Hero() {
         </div>
         {lang === "en" && (
           <p className="mono muted" style={{ marginTop: ".9rem", fontSize: ".78rem", textTransform: "none", letterSpacing: ".02em" }}>
-            Više sadržaja na engleskom uskoro · More English content coming soon
+            {L.hero.enNote}
           </p>
         )}
       </div>
       <div className="lens-col" style={{ position: "relative" }}>
         <div className="lens">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/hero_microscope.jpg" alt="Prof. dr Krunić analizira uzorak pod mikroskopom" fetchPriority="high" />
+          <img src="/img/hero_microscope.jpg" alt={L.alt.hero} fetchPriority="high" />
           <svg className="reticle" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
             {[...Array(9)].map((_, i) => <line key={"h" + i} className="tk" x1={10 + i * 10} y1="2" x2={10 + i * 10} y2={i % 2 ? 4 : 6} stroke="#fff" strokeWidth=".25" />)}
             {[...Array(9)].map((_, i) => <line key={"v" + i} className="tk" x1="2" y1={10 + i * 10} x2={i % 2 ? 4 : 6} y2={10 + i * 10} stroke="#fff" strokeWidth=".25" />)}
             <line className="tk" x1="62" y1="38" x2="62" y2="54" stroke="#fff" strokeWidth=".2" /><line className="tk" x1="54" y1="46" x2="70" y2="46" stroke="#fff" strokeWidth=".2" />
           </svg>
-          <div className="seal"><SealCheck size={28} weight="fill" /><span><b>American Board of Dermatology</b><br />Mikrografska (Mohs) hirurgija</span></div>
+          <div className="seal"><SealCheck size={28} weight="fill" /><span><b>American Board of Dermatology</b><br />{L.hero.seal}</span></div>
         </div>
         <div className="slot card lift">
           <div className="mono muted" style={{ display: "flex", alignItems: "center", gap: ".55rem" }}><span className="pulse" /> {L.hero.first}</div>
           {f0 ? <div className="when serif num">{dayMid(f0.d, lang)} · {f0.t}</div>
-              : <div className="when"><span className="sk">Ponedeljak, 00. nov · 00:00</span></div>}
-          <div className="muted" style={{ fontSize: ".88rem" }}>Pregled i dermoskopija · 9.000 RSD</div>
+              : <div className="when"><span className="sk">{L.hero.skeletonSlot}</span></div>}
+          <div className="muted" style={{ fontSize: ".88rem" }}>{L.hero.slotService} {fmtPrice(L, 9000)}</div>
           <div style={{ display: "flex", gap: ".45rem", alignItems: "center", marginTop: ".9rem", flexWrap: "wrap" }}>
-            {same.map((x) => <button key={x.t} className="chip num" onClick={() => book("dermo", { doc: "ma", day: x.d, time: x.t })} aria-label={`Rezerviši ${dayBtn(x.d, lang)} ${x.t}`}>{x.t}</button>)}
+            {same.map((x) => <button key={x.t} className="chip num" onClick={() => book("dermo", { doc: "ma", day: x.d, time: x.t })} aria-label={`${L.hero.reserve} ${dayBtn(x.d, lang)} ${x.t}`}>{x.t}</button>)}
             <button className="btn btn-i btn-sm" style={{ marginLeft: "auto" }} onClick={() => f0 && book("dermo", { doc: "ma", day: f0.d, time: f0.t })}>{L.hero.reserve} <ArrowRight size={16} className="arr" /></button>
           </div>
         </div>

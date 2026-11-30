@@ -17,6 +17,17 @@ export const sr = {
     slotService: "Pregled i dermoskopija ·", // price appended via fmtPrice
     skeletonSlot: "Ponedeljak, 00. nov · 00:00",
     ariaIntro: "Uvod",
+    enNote: "Više sadržaja na engleskom uskoro · More English content coming soon", // removed together with its JSX in B5
+  },
+  header: {
+    ribbonB: "Prototip novog sajta",
+    ribbonRest: "Enigma IT · Zakazivanje je ovde samo prikaz i ne šalje podatke",
+    ribbonCloseAria: "Zatvori obaveštenje",
+    homeAria: "CMSD početna",
+    menuAria: "Glavni meni",
+    openMenuAria: "Otvori meni",
+    drawerAria: "Meni",
+    closeMenuAria: "Zatvori meni",
   },
   common: {
     book: "Zakaži termin", bookShort: "Zakaži", big: "Veća slova",
@@ -26,11 +37,26 @@ export const sr = {
     call: "Pozovi", back: "Nazad", nextStep: "Dalje",
     layerIx: (i: number, n: number) => `Sloj ${i} / ${n}`,
     mapAria: "Mapa: CMSD, Požarevačka 32, Vračar",
+    mapPin: "CMSD, Požarevačka 32",
     resultsSuffix: "rez.", clearSearch: "Obriši pretragu",
     noResults: (q: string, phone: string) => `Nema rezultata za „${q}”. Pišite nam na Viber ili pozovite ${phone}.`,
     close: "Zatvori",
   },
   toasts: { bigOn: "Veća slova su uključena.", bigOff: "Veća slova su isključena." },
+  band: {
+    aria: "Sertifikati i činjenice",
+    items: [
+      ["American Board of Dermatology", "Mohs hirurgija"],
+      ["ICDP", "dermatopatologija"],
+      ["Northwestern University", "Chicago"],
+      ["American College", "of Mohs Surgery"],
+      ["3.804+", "pacijenata od 2024."],
+      ["7 osiguravajućih", "kuća"],
+    ],
+  },
+  alt: {
+    hero: "Prof. dr Krunić analizira uzorak pod mikroskopom",
+  },
   // data-side copy (A5): lifted byte-for-byte from lib/data.ts
   team: {
     docs: {

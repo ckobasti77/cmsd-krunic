@@ -2,10 +2,14 @@
 import { useEffect, useRef } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { CLINIC } from "@/lib/data";
+import { useUI } from "./UIProvider";
+import { t } from "@/lib/i18n";
 
 /** Real vector map (OpenStreetMap data via OpenFreeMap, no API key) recoloured into the site's navy palette. */
 export default function ClinicMap() {
   const el = useRef<HTMLDivElement>(null);
+  const { lang } = useUI();
+  const L = t(lang);
   useEffect(() => {
     let map: import("maplibre-gl").Map | undefined;
     let io: IntersectionObserver | undefined;
@@ -48,7 +52,7 @@ export default function ClinicMap() {
         }
       });
       const pin = document.createElement("div");
-      pin.className = "pin"; pin.innerHTML = "<span></span>"; pin.setAttribute("aria-label", "CMSD, Požarevačka 32");
+      pin.className = "pin"; pin.innerHTML = "<span></span>"; pin.setAttribute("aria-label", L.common.mapPin);
       new ml.Marker({ element: pin }).setLngLat([CLINIC.lng, CLINIC.lat]).addTo(mp);
       io = new IntersectionObserver(([e]) => {
         if (e.isIntersecting) { map?.flyTo({ center: [CLINIC.lng, CLINIC.lat], zoom: 16.3, pitch: 52, bearing: -18, duration: 4200, essential: true }); io?.disconnect(); }
@@ -56,6 +60,8 @@ export default function ClinicMap() {
       io.observe(el.current);
     })();
     return () => { dead = true; io?.disconnect(); map?.remove(); };
+    // map is built once on mount; locale switch does not rebuild it
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  return <div ref={el} className="ml" role="region" aria-label="Mapa: CMSD, Požarevačka 32, Vračar" />;
+  return <div ref={el} className="ml" role="region" aria-label={L.common.mapAria} />;
 }
