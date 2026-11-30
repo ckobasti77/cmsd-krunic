@@ -254,6 +254,22 @@ export const sr = {
     confirm: "Potvrdi termin",
     icsSummary: (n: string) => `CMSD – ${n}`,
   },
+  legal: {
+    privacy: {
+      title: "Privatnost podataka",
+      lead: "Kratko i iskreno: šta ovaj prototip sajta radi sa podacima — i šta ne radi.",
+      blocks: [
+        ["Šta obrazac za zakazivanje traži.", " Ime i prezime (ili pseudonim), broj telefona, opciono e-mail i naziv osiguranja, i opciono PDF ili fotografiju nalaza."],
+        ["Šta se dešava sa tim podacima u prototipu.", " Ništa. Ovaj prototip ništa ne šalje i ništa ne čuva: podaci ostaju u vašem pregledaču dok ne zatvorite stranicu, izabrani fajl ostaje na vašem uređaju i ne otprema se, a prikazani termini su demonstracija, ne stvarni raspored."],
+        // TODO(owner): ubaciti naziv ustanove, PIB i matični broj pri pokretanju pravog sajta; ne izmišljati.
+        ["Pravi sajt.", " Pre pokretanja objavićemo punu politiku privatnosti sa svim podacima rukovaoca — sedelište, PIB i matični broj — i pravni osnov za obradu podataka o zdravlju."],
+      ],
+      askLabel: "Zahtevi za podatke i pitanja.",
+      askA: " Pišite na ",
+      askB: " ili pozovite ",
+      askC: " — odgovaramo kao za bilo koji zahtev u vezi sa ličnim podacima.",
+    },
+  },
   alt: {
     hero: "Prof. dr Krunić analizira uzorak pod mikroskopom",
     moles: "Ilustrativna fotografija mladeža na leđima",
