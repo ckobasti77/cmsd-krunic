@@ -797,3 +797,6 @@ html.big .mq { font-size: clamp(30px, 3.4vw, 54px); }
 }
 
 /* refresh */
+
+/* ================= a11y: dialogs, keyboard, hit areas ================= */
+.sheet, .sh-b, .drawer { overscroll-behavior: contain; }

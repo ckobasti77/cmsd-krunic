@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CalendarBlank, Clock, List, MapPin, Phone, TextAa, Translate, X } from "@phosphor-icons/react";
 import { useUI } from "./UIProvider";
+import { useDialog } from "@/lib/useDialog";
 import { t } from "@/lib/i18n";
 import { CLINIC } from "@/lib/data";
 
@@ -18,6 +19,7 @@ export default function Header() {
   const [big, setBig] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [active, setActive] = useState("");
+  const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
@@ -30,7 +32,7 @@ export default function Header() {
     ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
     return () => io.disconnect();
   }, [path]);
-  useEffect(() => { document.documentElement.style.overflow = drawer ? "hidden" : ""; }, [drawer]);
+  useDialog(drawerRef, drawer, () => setDrawer(false));
 
   const toggleBig = () => {
     const v = !big; setBig(v);
@@ -79,7 +81,7 @@ export default function Header() {
           </div>
         </div>
       </header>
-      <div className={`drawer ${drawer ? "open" : ""}`} aria-hidden={!drawer}>
+      <div ref={drawerRef} className={`drawer ${drawer ? "open" : ""}`} role="dialog" aria-modal="true" aria-label="Meni" aria-hidden={!drawer} inert={!drawer}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: "2.6rem" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="logo" src="/img/cmsd_word.png" alt="CMSD" />

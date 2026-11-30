@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useDialog } from "@/lib/useDialog";
 import { ArrowLeft, ArrowRight, CalendarBlank, CalendarPlus, Check, CreditCard, FileArrowUp, LockSimple, MapPin, Scan, Stethoscope, User, X } from "@phosphor-icons/react";
 import { DOCS, SERVICES, CLINIC, fmt, type DocKey, type Service } from "@/lib/data";
 import { DN, buildDays, dayLong, firstFree, slotsFor } from "@/lib/slots";
@@ -24,6 +25,7 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
   const [extra, setExtra] = useState<string | null>(null);
   const [tried, setTried] = useState(false);
   const [code, setCode] = useState("");
+  const panel = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!request) return;
@@ -38,13 +40,7 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
     setStep(!s ? 0 : !d ? 1 : !request.opts.time ? 2 : 3);
   }, [request]);
 
-  useEffect(() => {
-    if (!open) return;
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    document.documentElement.style.overflow = "hidden";
-    window.addEventListener("keydown", k);
-    return () => { window.removeEventListener("keydown", k); document.documentElement.style.overflow = ""; };
-  }, [open, onClose]);
+  useDialog(panel, open, onClose);
 
   const groups = useMemo(() => {
     const g: Record<string, [string, Service][]> = {};
@@ -82,7 +78,7 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
   return (
     <>
       <div className={`ov ${open ? "open" : ""}`} onClick={onClose} aria-hidden />
-      <aside className={`sheet ${open ? "open" : ""}`} role="dialog" aria-modal="true" aria-label="Zakazivanje termina" aria-hidden={!open}>
+      <aside ref={panel} className={`sheet ${open ? "open" : ""}`} role="dialog" aria-modal="true" aria-label="Zakazivanje termina" aria-hidden={!open} inert={!open}>
         <div className="sh-h">
           {step < 4 ? (
             <div className="steps">
