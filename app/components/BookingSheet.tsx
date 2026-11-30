@@ -206,7 +206,7 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
 
         {step < 4 && (
           <div className="sh-f">
-            <button className="btn btn-sm" onClick={back} style={{ visibility: step === 0 ? "hidden" : "visible", color: "var(--muted)" }}><ArrowLeft size={16} /> {L.booking.back}</button>
+            <button className="btn btn-sm" onClick={back} style={{ visibility: step === 0 ? "hidden" : "visible", color: "var(--muted)" }}><ArrowLeft size={16} className="arr" /> {L.booking.back}</button>
             <button className="btn btn-a" onClick={next} disabled={!can}>{step === 3 ? L.booking.confirm : L.booking.next} <ArrowRight size={18} className="arr" /></button>
           </div>
         )}

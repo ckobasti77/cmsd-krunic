@@ -47,6 +47,59 @@ body {
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
+/* ================= RTL (html[dir="rtl"]) ================= */
+/* Bidi hygiene: keep Latin/digit runs intact inside RTL paragraphs (phones, prices, dates, slots) */
+html[dir="rtl"] .num, html[dir="rtl"] .mono, html[dir="rtl"] .tel, html[dir="rtl"] .chip,
+html[dir="rtl"] .slt, html[dir="rtl"] .dy, html[dir="rtl"] .pr3 .p, html[dir="rtl"] .pr2 b,
+html[dir="rtl"] .opt em, html[dir="rtl"] .ticket .th span, html[dir="rtl"] .util span,
+html[dir="rtl"] .ribbon, html[dir="rtl"] .band-item { unicode-bidi: plaintext; }
+
+/* Booking sheet: anchored via inset-inline-end (T3.1); slide in from the inline-end edge.
+   NOTE: the .open twin is mandatory — html[dir=rtl] .sheet (0-2-1) outranks base .sheet.open
+   (0-2-0), so without it the closed transform would win and the sheet would never open. */
+html[dir="rtl"] .sheet { transform: translateX(calc(-100% - 2rem)); }
+html[dir="rtl"] .sheet.open { transform: none; }
+@media (max-width: 820px) {
+  html[dir="rtl"] .sheet { transform: translateY(calc(100% + 2rem)); }
+  html[dir="rtl"] .sheet.open { transform: none; }
+}
+
+/* Drawer reveal must center on the hamburger, which lands top-left in RTL */
+html[dir="rtl"] .drawer { clip-path: circle(0% at 2.6rem 2rem); }
+html[dir="rtl"] .drawer.open { clip-path: circle(150% at 2.6rem 2rem); }
+
+/* Directional icons mirror (CSS transform on the existing svgs — no new assets).
+   .arr now covers both ArrowRight CTAs and the Back ArrowLeft (className added in T3.3). */
+html[dir="rtl"] .btn svg.arr, html[dir="rtl"] .row .ra, html[dir="rtl"] .drawer nav a svg,
+html[dir="rtl"] .lnk svg { transform: scaleX(-1); }
+/* hover nudges compose with the mirror (base rules use positive translateX; mirrored
+   +X visually moves left, which is the correct 'onward' direction in RTL) */
+html[dir="rtl"] .btn:hover svg.arr { transform: scaleX(-1) translateX(3px); }
+html[dir="rtl"] .row:hover .ra { transform: scaleX(-1) translateX(4px); }
+html[dir="rtl"] .lnk:hover svg { transform: scaleX(-1) translateX(4px); }
+/* plain text nudges (not mirrored) simply flip sign */
+html[dir="rtl"] .svc:hover h3 { transform: translateX(-0.5rem); }
+html[dir="rtl"] .pr3:hover .nm { transform: translateX(-5px); }
+html[dir="rtl"] .pr2:hover span { transform: translateX(-4px); }
+html[dir="rtl"] .ind > div:hover b { transform: translateX(-4px); }
+html[dir="rtl"] .ab-row:hover .L { transform: translateX(-6px); }
+
+/* transform-origin / gradient anchors that don't auto-flip */
+html[dir="rtl"] .nav a::after, html[dir="rtl"] .svc::after, html[dir="rtl"] .ab-row::after,
+html[dir="rtl"] .cmp .c::after { transform-origin: right center; }
+html[dir="rtl"] .lnk { background-position: 100% 100%; }
+html[dir="rtl"] .progress span { transform-origin: right; }
+html[dir="rtl"] .sprog { left: auto; right: 0; transform-origin: right center; }
+html[dir="rtl"] .hist-line i { transform-origin: 100% 50%; }
+html[dir="rtl"] .sw.on::after { transform: translateX(-1.15rem); }
+
+/* Deliberate LTR islands (documented in the final report): */
+html[dir="rtl"] .hscroll { direction: ltr; }          /* pinned GSAP horizontal timeline */
+html[dir="rtl"] .hscroll .hs-card { direction: rtl; text-align: right; }
+html[dir="rtl"] .band { direction: ltr; }             /* scroll-scrubbed credential marquee */
+html[dir="rtl"] .rv-rows { direction: ltr; }          /* marquee content is verbatim Serbian */
+html[dir="rtl"] .giant { direction: ltr; }            /* Latin wordmark */
+
 ::selection { background: var(--accent); color: #fff; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 html { scrollbar-color: var(--line-2) var(--paper); }
