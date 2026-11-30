@@ -114,7 +114,7 @@ export default function MohsPage() {
         <h1 id="mh-h" className="h" aria-label="Sloj po sloj."><span aria-hidden="true">Sloj<br />po <em>sloj.</em></span></h1>
         <div className="mh-intro">
           <p className="lead" style={{ fontSize: "1.2rem", maxWidth: "38rem" }}>Mohs mikrografska hirurgija uklanja rak kože u tankim slojevima. Svaki sloj se odmah pregleda pod mikroskopom u Centru, i uklanja se dalje samo tamo gde je potrebno. Zdrava koža ostaje, ožiljak je što manji.</p>
-          <div>
+          <div style={{ maxWidth: "21rem" }}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: ".5rem" }}>
               {["Jedna poseta", "Lokalna anestezija", "Analiza istog dana", "Hirurg je i patolog"].map((x) => <span key={x} className="chip" style={{ background: "var(--white)", borderColor: "var(--line)" }}><Check size={14} weight="bold" color="var(--accent)" /> {x}</span>)}
             </div>
