@@ -1,0 +1,27 @@
+{
+  "name": "CMSD – Prof. dr Krunić · Layer by layer",
+  "design_system": {
+    "color": { "ink": "#141E4F", "brand": "#203888", "paper": "#F5F5F8", "white": "#FFFFFF", "tint": "#ECEEF6", "line": "#DADDE9", "muted": "#5A6182", "accent": "#C2386A", "accent_ink": "#9E2752", "accent_on_ink": "#E3729B", "rule": "one accent (rose) on navy + porcelain neutrals; no gradients on text" },
+    "typography": { "display": "Instrument Serif 400 / italic for the emphasised half of a headline", "body": "Hanken Grotesk 400–700", "data": "IBM Plex Mono for times, prices, step labels, counts", "scale": "display clamp(3.2rem, 6.6vw, 6rem); h2 clamp(2.6rem, 5.4vw, 5.4rem); body 16px (18.5px with 'Veća slova')" },
+    "spacing": { "section_gap": "8rem desktop / 5rem mobile", "container": "1380px, 2.5rem gutters" },
+    "shape": { "radius": "14px cards, 22–26px hero/media, pill buttons", "lines": "1px hairlines #DADDE9" },
+    "elevation": { "card": "0 30px 70px -40px rgba(20,30,79,.45)" },
+    "motion": { "ease": "expo.out / cubic-bezier(0.16,1,0.3,1)", "micro": "200–450ms", "reveals": "0.9–1.6s, masked line reveals", "reduced_motion": "all GSAP behind matchMedia(prefers-reduced-motion: no-preference)" }
+  },
+  "design_style": {
+    "mood": "clinical precision with editorial warmth; calm, expert, unhurried",
+    "composition": "asymmetric split heroes, oversized serif headlines, hairline structure, generous negative space",
+    "signature_motif": "concentric rings + crosshair (the CMSD emblem and the Mohs sample map): 'sloj po sloj'",
+    "voice": "Serbian (latin), second person plural, concrete, no medical promises"
+  },
+  "visual_effects": {
+    "hero_iris": "clip-path circle iris opens on the microscope photo, reticle ticks drawn with DrawSVG",
+    "split_text": "SplitText masked line reveals on every section heading",
+    "credentials_band": "scroll-scrubbed horizontal band",
+    "mohs_pin": "pinned ScrollTrigger scrub: rings draw, radar sweep, quadrants clear layer 1→3, steps light up",
+    "hover_peek": "image follows cursor over service rows (gsap.quickTo)",
+    "flip": "price list re-orders with Flip on category change",
+    "horizontal_scroll": "/mohs-hirurgija 'Vaš dan u Centru' with containerAnimation",
+    "map": "MapLibre GL vector map (OpenFreeMap, OSM data) recoloured to navy, flyTo with pitch on enter"
+  }
+}
