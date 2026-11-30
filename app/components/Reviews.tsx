@@ -3,22 +3,28 @@ import { useRef, useState } from "react";
 import { GoogleLogo, Star } from "@phosphor-icons/react";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 import { REVIEWS } from "@/lib/data";
+import { useUI } from "./UIProvider";
+import { t } from "@/lib/i18n";
 
 // TODO(owner): paste the real CMSD Krunić Google reviews page URL here before launch.
 const GOOGLE_REVIEWS_URL = "#";
 
 function Card({ q, n }: { q: string; n: string }) {
+  const { lang } = useUI();
+  const L = t(lang);
   return (
     <figure className="rv">
-      <div className="st" aria-label="5 od 5 zvezdica">{[0, 1, 2, 3, 4].map((i) => <Star key={i} size={15} weight="fill" />)}</div>
+      <div className="st" aria-label={L.reviews.starsAria}>{[0, 1, 2, 3, 4].map((i) => <Star key={i} size={15} weight="fill" />)}</div>
       <blockquote>{q}</blockquote>
-      <figcaption><span className="av" aria-hidden>{n.split(" ").map((w) => w[0]).join("")}</span><span><b>{n}</b><small>Google recenzija</small></span></figcaption>
+      <figcaption><span className="av" aria-hidden>{n.split(" ").map((w) => w[0]).join("")}</span><span><b>{n}</b><small>{L.reviews.google}</small></span></figcaption>
     </figure>
   );
 }
 
 export default function Reviews() {
   const root = useRef<HTMLElement>(null);
+  const { lang } = useUI();
+  const L = t(lang);
   const a = REVIEWS.slice(0, 5), b = REVIEWS.slice(5);
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
@@ -62,12 +68,12 @@ export default function Reviews() {
     <section ref={root} id="utisci" className="sec" aria-labelledby="utisci-h">
       <div className="wrap">
         <div className="sh">
-          <h2 id="utisci-h" className="h h2">Šta kažu <em>naši pacijenti.</em></h2>
+          <h2 id="utisci-h" className="h h2">{L.reviews.h2a} <em>{L.reviews.h2em}</em></h2>
           <div className="rv-sum">
             <div className="rv-score"><GoogleLogo size={30} weight="bold" /><span className="serif num">5,0</span><span className="st">{[0, 1, 2, 3, 4].map((i) => <Star key={i} size={18} weight="fill" />)}</span></div>
-            <p className="lead">Odabrane Google recenzije sa pet zvezdica, iz istog izbora koji Centar prikazuje na svom sajtu. Zaustavite traku mišem da pročitate.</p>
-            <button className="btn btn-o btn-sm" style={{ alignSelf: "start" }} onClick={togglePause} aria-pressed={paused} aria-label={paused ? "Pokreni prikaz recenzija" : "Pauziraj prikaz recenzija"}>{paused ? "Pusti" : "Pauza"}</button>
-            <a className="lnk" href={GOOGLE_REVIEWS_URL} style={{ alignSelf: "start", fontWeight: 600 }}>Pogledaj sve recenzije na Google-u</a>
+            <p className="lead">{L.reviews.sum}</p>
+            <button className="btn btn-o btn-sm" style={{ alignSelf: "start" }} onClick={togglePause} aria-pressed={paused} aria-label={paused ? L.reviews.playAria : L.reviews.pauseAria}>{paused ? L.reviews.play : L.reviews.pause}</button>
+            <a className="lnk" href={GOOGLE_REVIEWS_URL} style={{ alignSelf: "start", fontWeight: 600 }}>{L.reviews.allLink}</a>
           </div>
         </div>
       </div>

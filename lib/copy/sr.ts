@@ -54,9 +54,23 @@ export const sr = {
       ["7 osiguravajućih", "kuća"],
     ],
   },
+  reviews: {
+    h2a: "Šta kažu",
+    h2em: "naši pacijenti.",
+    sum: "Odabrane Google recenzije sa pet zvezdica, iz istog izbora koji Centar prikazuje na svom sajtu. Zaustavite traku mišem da pročitate.",
+    starsAria: "5 od 5 zvezdica",
+    google: "Google recenzija",
+    playAria: "Pokreni prikaz recenzija",
+    pauseAria: "Pauziraj prikaz recenzija",
+    play: "Pusti",
+    pause: "Pauza",
+    allLink: "Pogledaj sve recenzije na Google-u",
+  },
   alt: {
     hero: "Prof. dr Krunić analizira uzorak pod mikroskopom",
     moles: "Ilustrativna fotografija mladeža na leđima",
+    beautyImg: (name: string) => `Ilustrativna fotografija: ${name}`,
+    profLab: "Prof. dr Aleksandar Krunić u laboratoriji",
   },
   // data-side copy (A5): lifted byte-for-byte from lib/data.ts
   team: {
@@ -82,6 +96,31 @@ export const sr = {
         r: "Oftalmolog · okuloplastični i rekonstruktivni hirurg",
       },
     },
+    h2a: "Ko vas",
+    h2em: "pregleda.",
+    lead: "Lekar koji operiše je i lekar koji gleda uzorak pod mikroskopom. Zato se kod Mohs hirurgije rezultat analize zna istog dana, dok ste još u Centru.",
+    others: {
+      ma: "Specijalizacija na Klinici za dermatovenerologiju Medicinskog fakulteta u Beogradu. Estetika i laseri; u CMSD usavršava Mohs hirurgiju uz Prof. Krunića.",
+      md: "Specijalista dermatovenerologije. Pregledi kože, kose i noktiju, dermoskopija mladeža i lečenje hroničnih bolesti kože.",
+      zz: "Blefaroplastika gornjih i donjih kapaka i rekonstrukcija posle uklanjanja tumora u predelu oka.",
+    },
+    stats: [
+      "godina Prof. Krunić radi Mohs hirurgiju, akreditovan od American College of Mohs Surgery",
+      "od kada se Mohs hirurgija, njegovim zalaganjem, primenjuje u Srbiji",
+      "leto u kom je osnovan Centar za Mohs hirurgiju i dermatovenerologiju",
+      "lekara: dermatovenerolozi, Mohs hirurg i okuloplastični hirurg",
+    ],
+    founder: "Osnivač centra · Mohs hirurg",
+    certs: [
+      ["American Board of Dermatology", "Sertifikat za mikrografsku (Mohs) hirurgiju, važi do 2033."],
+      ["American College of Mohs Surgery", "Akreditovani Mohs hirurg više od 20 godina; predavač na kongresima ESMS, EADV i SSDV"],
+      ["ICDP dermatopatologija", "Specijalna kvalifikacija Međunarodnog komiteta za dermatopatologiju"],
+      ["Northwestern University, Chicago", "Predavanja i praktična nastava; mentor programa Mohs obuke u CMSD"],
+    ],
+    profBtn: "Pregled profesora",
+    freeTerms: "Slobodni termini",
+    missionA: "Da svakom pacijentu pružimo pažnju, stručnost i kvalitet nege kakav bismo želeli",
+    missionEm: "za sopstvenu porodicu.",
   },
   services: {
     items: {
@@ -146,6 +185,13 @@ export const sr = {
   },
   prices: {
     allLabel: "Sve",
+    h2a: "Oko 70 usluga,",
+    h2em: "nađenih za sekundu.",
+    validFrom: (insurers: string) => `Sve cene su u dinarima, važe od 1. decembra 2024. Plaćanje gotovinom, karticama Visa, Mastercard i DinaCard, ili polisom: ${insurers}.`,
+    catsAria: "Oblasti",
+    searchPh: "Pretražite: botoks, mladež, nokat, biopsija…",
+    searchAria: "Pretraga cenovnika",
+    noResults: (q: string, phone: string) => `Nema rezultata za „${q}”. Pišite nam na Viber ili pozovite ${phone}.`,
     groups: {
       mohs: {
         name: "Mohs hirurgija",
@@ -178,6 +224,23 @@ export const sr = {
     },
   },
   beauty: {
+    h2a: "Jasna cena",
+    h2em: "pre nego što pitate.",
+    lead: "Hidratacija, tekstura, volumen i korekcija kapaka, posle stručne procene. Izaberite tretman i odmah vidite cenu i prvi slobodan termin.",
+    tabsAria: "Tretmani",
+    fRadi: "Radi",
+    fPrvi: "Prvi termin",
+    chooseOpt: "Izaberite opciju",
+    cena: "Cena",
+    remB: "Podseti me za sledeći tretman",
+    remS: "Javljamo se Viberom kad se približi vreme.",
+    pick: {
+      botoks: "Botoks lica, ",
+      redermalizacija: "Redermalizacija, ",
+      blef: "Blefaroplastika, ",
+      dMid: "30–45 min",
+      blefNote: "pre zahvata je obavezan pregled",
+    },
     botoks: {
       k: "Botoks",
       h: "Mimične bore, bez operacije.",

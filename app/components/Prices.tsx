@@ -45,26 +45,26 @@ export default function Prices() {
   return (
     <section ref={root} id="cene" className="sec wrap" aria-labelledby="cene-h">
       <div className="sh">
-        <h2 id="cene-h" className="h h2">Oko 70 usluga, <em>nađenih za sekundu.</em></h2>
-        <p className="lead">Sve cene su u dinarima, važe od 1. decembra 2024. Plaćanje gotovinom, karticama Visa, Mastercard i DinaCard, ili polisom: {CLINIC.insurers.join(", ")}.</p>
+        <h2 id="cene-h" className="h h2">{L.prices.h2a} <em>{L.prices.h2em}</em></h2>
+        <p className="lead">{L.prices.validFrom(CLINIC.insurers.join(", "))}</p>
       </div>
       <div className="cg">
-        <div className="cats" role="tablist" aria-label="Oblasti" onKeyDown={tabKeys(cats.length, cat, (i) => { capture(); setCat(i); })}>
+        <div className="cats" role="tablist" aria-label={L.prices.catsAria} onKeyDown={tabKeys(cats.length, cat, (i) => { capture(); setCat(i); })}>
           {cats.map((c, i) => (
             <button key={c} role="tab" id={`pc-tab-${i}`} aria-selected={i === cat} aria-controls="pc-panel" tabIndex={i === cat ? 0 : -1} className={i === cat ? "on" : ""} onClick={() => { capture(); setCat(i); }}>{c}<span className="num">{i === 0 ? ALL.length : PRICE_META[CAT_KEYS[i - 1]].length}</span></button>
           ))}
         </div>
         <div>
-          <label className="search"><MagnifyingGlass size={22} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pretražite: botoks, mladež, nokat, biopsija…" aria-label="Pretraga cenovnika" />
-            {q && <><span className="mono muted num" style={{ whiteSpace: "nowrap" }}>{items.length} rez.</span><button onClick={() => setQ("")} aria-label="Obriši pretragu" className="x" style={{ width: "2rem", height: "2rem", marginLeft: 0 }}><X size={14} /></button></>}</label>
+          <label className="search"><MagnifyingGlass size={22} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder={L.prices.searchPh} aria-label={L.prices.searchAria} />
+            {q && <><span className="mono muted num" style={{ whiteSpace: "nowrap" }}>{items.length} {L.common.resultsSuffix}</span><button onClick={() => setQ("")} aria-label={L.common.clearSearch} className="x" style={{ width: "2rem", height: "2rem", marginLeft: 0 }}><X size={14} /></button></>}</label>
           <div ref={list} id="pc-panel" role="tabpanel" aria-labelledby={`pc-tab-${cat}`} tabIndex={0} className="plist">
             {items.length ? items.map((x) => (
               <div key={x.c + x.n} className="pr3" data-flip-id={x.c + x.n}>
                 <div className="nm">{hl(x.n)}<small>{x.c}</small></div>
                 <div className="p num">{fmtPrice(L, x.p, true)}</div>
-                <button className="btn btn-o" onClick={() => book({ g: x.c, n: x.n, p: x.p, d: "", docs: docsFor(x.ck), note: Array.isArray(x.p) ? "cena od" : undefined })}>Zakaži</button>
+                <button className="btn btn-o" onClick={() => book({ g: x.c, n: x.n, p: x.p, d: "", docs: docsFor(x.ck), note: Array.isArray(x.p) ? L.common.cenaOd : undefined })}>{L.common.bookShort}</button>
               </div>
-            )) : <div style={{ padding: "3rem 0", textAlign: "center" }} className="muted">Nema rezultata za „{q}”. Pišite nam na Viber ili pozovite {CLINIC.phoneLand}.</div>}
+            )) : <div style={{ padding: "3rem 0", textAlign: "center" }} className="muted">{L.prices.noResults(q, CLINIC.phoneLand)}</div>}
           </div>
         </div>
       </div>

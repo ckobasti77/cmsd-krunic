@@ -63,19 +63,20 @@ export default function Beauty() {
   const oA = T.o[bo][0], oP = TM.o[bo];
   const pick = () => {
     const blef = bk === "blefaroplastika";
-    const n = bk === "botoks" ? "Botoks lica, " + oA : bk === "redermalizacija" ? "Redermalizacija, " + oA.toLowerCase() : bk === "fileri" ? "Hijaluronski fileri 1 mL" : blef ? "Blefaroplastika, " + oA.toLowerCase() : oA;
-    book({ g: blef ? "Kapci" : "Lepa koža", n, p: oP, d: bk === "botoks" ? "15 min" : blef ? "po dogovoru" : "30–45 min", docs: blef ? ["zz"] : ["ma"], note: Array.isArray(oP) ? "cena od" : blef ? "pre zahvata je obavezan pregled" : undefined });
+    const P = L.beauty.pick;
+    const n = bk === "botoks" ? P.botoks + oA : bk === "redermalizacija" ? P.redermalizacija + oA.toLowerCase() : bk === "fileri" ? L.beauty.fileri.o[0][0] + " " + L.beauty.fileri.o[0][1] : blef ? P.blef + oA.toLowerCase() : oA;
+    book({ g: blef ? L.services.items.blefg.g : L.services.items.botox2.g, n, p: oP, d: bk === "botoks" ? L.services.items.botox2.d : blef ? L.services.items.blefg.d : P.dMid, docs: blef ? ["zz"] : ["ma"], note: Array.isArray(oP) ? L.common.cenaOd : blef ? P.blefNote : undefined });
   };
 
   return (
     <section ref={root} id="lepa" className="sec wrap" aria-labelledby="lepa-h">
       <div className="sh">
-        <h2 id="lepa-h" className="h h2">Jasna cena <em>pre nego što pitate.</em></h2>
-        <p className="lead">Hidratacija, tekstura, volumen i korekcija kapaka, posle stručne procene. Izaberite tretman i odmah vidite cenu i prvi slobodan termin.</p>
+        <h2 id="lepa-h" className="h h2">{L.beauty.h2a} <em>{L.beauty.h2em}</em></h2>
+        <p className="lead">{L.beauty.lead}</p>
       </div>
       <div className="bg">
         <div>
-          <div className="btabs" role="tablist" aria-label="Tretmani" onKeyDown={tabKeys(BEAUTY_KEYS.length, bi, (i) => { setBi(i); setBo(0); })}>
+          <div className="btabs" role="tablist" aria-label={L.beauty.tabsAria} onKeyDown={tabKeys(BEAUTY_KEYS.length, bi, (i) => { setBi(i); setBo(0); })}>
             {BEAUTY_KEYS.map((k, i) => <button key={k} role="tab" id={`bt-tab-${i}`} aria-selected={i === bi} aria-controls="bt-panel" tabIndex={i === bi ? 0 : -1} className={i === bi ? "on" : ""} onClick={() => { setBi(i); setBo(0); }}>{L.beauty[k].k}</button>)}
           </div>
           <div className="bstage">
@@ -85,8 +86,8 @@ export default function Beauty() {
               <p>{T.p}</p>
               <div className="bfacts">
                 {T.f.map(([a, b]) => <div key={a}><small>{a}</small><b>{b}</b></div>)}
-                <div><small>Radi</small><b>{T.doc}</b></div>
-                <div><small>Prvi termin</small><b className="num">{f ? `${dayShort(f.d, lang)}, ${f.t}` : "…"}</b></div>
+                <div><small>{L.beauty.fRadi}</small><b>{T.doc}</b></div>
+                <div><small>{L.beauty.fPrvi}</small><b className="num">{f ? `${dayShort(f.d, lang)}, ${f.t}` : "…"}</b></div>
               </div>
             </div>
           </div>
@@ -94,17 +95,17 @@ export default function Beauty() {
         <div className="card bk lift">
           <div className="bk-ph">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {BEAUTY_KEYS.map((k, i) => <img key={k} src={BEAUTY_META[i].img} alt={i === bi ? `Ilustrativna fotografija: ${L.beauty[k].k.toLowerCase()}` : ""} aria-hidden={i !== bi} loading="lazy" />)}
+            {BEAUTY_KEYS.map((k, i) => <img key={k} src={BEAUTY_META[i].img} alt={i === bi ? L.alt.beautyImg(L.beauty[k].k.toLowerCase()) : ""} aria-hidden={i !== bi} loading="lazy" />)}
             <span className="bk-cap mono">{T.k}</span>
           </div>
-          <div className="mono muted">{T.o.length > 1 ? "Izaberite opciju" : "Cena"}</div>
+          <div className="mono muted">{T.o.length > 1 ? L.beauty.chooseOpt : L.beauty.cena}</div>
           <div className="opts">
             {T.o.map(([a, b], i) => (
               <button key={a} className={`opt ${i === bo ? "on" : ""}`} onClick={() => setBo(i)}><span className="rad" /><span><b>{a}</b><small>{b}</small></span><em className="num">{fmtPrice(L, TM.o[i])}</em></button>
             ))}
           </div>
-          <button className="tgl" onClick={() => setRem(!rem)} aria-pressed={rem}><span className={`sw ${rem ? "on" : ""}`} /><span><b>Podseti me za sledeći tretman</b><small>Javljamo se Viberom kad se približi vreme.</small></span></button>
-          <button className="btn btn-a" style={{ width: "100%" }} onClick={pick}>Zakaži: {oA.toLowerCase()} <ArrowRight size={18} className="arr" /></button>
+          <button className="tgl" onClick={() => setRem(!rem)} aria-pressed={rem}><span className={`sw ${rem ? "on" : ""}`} /><span><b>{L.beauty.remB}</b><small>{L.beauty.remS}</small></span></button>
+          <button className="btn btn-a" style={{ width: "100%" }} onClick={pick}>{L.common.bookShort}: {oA.toLowerCase()} <ArrowRight size={18} className="arr" /></button>
         </div>
       </div>
     </section>
