@@ -39,6 +39,20 @@ html[lang="ru"] {
   --font-hanken: var(--font-pt-sans), system-ui, sans-serif;
 }
 
+/* Arabic locales: Amiri replaces the Instrument Serif display face; IBM Plex Sans Arabic
+   carries body + the .mono label role (letter-spacing stripped — it breaks kashida joining). */
+html[lang="ar"] {
+  --font-instrument: var(--font-amiri), "Times New Roman", serif;
+  --font-hanken: var(--font-plex-arabic), system-ui, sans-serif;
+  --font-plex: var(--font-plex-arabic), ui-monospace, monospace;
+}
+html[lang="ar"] body { line-height: 1.7; }        /* ~+10% for Arabic diacritic clearance */
+html[lang="ar"] .h, html[lang="ar"] .h1, html[lang="ar"] .h2, html[lang="ar"] .h3,
+html[lang="ar"] .h4, html[lang="ar"] .h5 { line-height: 1.2; }
+html[lang="ar"] .hero h1, html[lang="ar"] .mh-hero h1 { line-height: 1.15; }
+html[lang="ar"] .mono, html[lang="ar"] .grp, html[lang="ar"] .pr3 .nm small,
+html[lang="ar"] .art small.mono, html[lang="ar"] .hp .mono { letter-spacing: normal; }
+
 html { font-size: 16px; scroll-padding-top: 110px; -webkit-text-size-adjust: 100%; }
 html.big { font-size: 18.5px; }
 body {

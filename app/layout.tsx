@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, IBM_Plex_Mono, Instrument_Serif, PT_Sans, PT_Serif } from "next/font/google";
+import { Hanken_Grotesk, IBM_Plex_Mono, Instrument_Serif, PT_Sans, PT_Serif, Amiri, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import UIProvider from "./components/UIProvider";
 import Header from "./components/Header";
@@ -13,6 +13,9 @@ const mono = IBM_Plex_Mono({ variable: "--font-plex", subsets: ["latin", "latin-
 // RU display/body fallback pair — Instrument Serif and Hanken Grotesk have NO cyrillic subset (verified against Google Fonts).
 const ptserif = PT_Serif({ variable: "--font-pt-serif", subsets: ["cyrillic", "latin"], weight: ["400"], style: ["normal", "italic"] });
 const ptsans = PT_Sans({ variable: "--font-pt-sans", subsets: ["cyrillic", "latin"], weight: ["400", "700"] });
+// Arabic pair: Amiri carries the display role, IBM Plex Sans Arabic the body + .mono label role.
+const amiri = Amiri({ subsets: ["arabic", "latin"], weight: ["400", "700"], style: ["normal", "italic"], variable: "--font-amiri", display: "swap" });
+const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex-arabic", display: "swap" });
 
 // TODO(owner): confirm the canonical production domain before launch (also used in robots.ts/sitemap.ts).
 const SITE_URL = "https://www.cmsd.rs";
@@ -63,7 +66,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="sr" dir="ltr" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${mono.variable} ${ptserif.variable} ${ptsans.variable}`}>
+    <html lang="sr" dir="ltr" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${mono.variable} ${ptserif.variable} ${ptsans.variable} ${amiri.variable} ${plexArabic.variable}`}>
       <head>
         {/* No-flash RTL bootstrap: restore dir/lang from localStorage before first paint.
             Only the ar branch is needed — every other value keeps the SSR dir="ltr". */}
