@@ -17,4 +17,7 @@ const D = {
     first: "First available slot", reserve: "Reserve",
   },
 };
-export const t = (l: Lang) => D[l];
+// Temporary: Lang widened to 4 values ahead of A3 (lib/locale.ts needs the full
+// Record<Lang,…>); the switcher can still only produce "sr"/"en" until A3 rewires
+// this module to dictFor().
+export const t = (l: Lang) => D[l as "sr" | "en"];

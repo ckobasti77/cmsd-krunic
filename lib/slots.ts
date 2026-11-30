@@ -2,16 +2,6 @@
 import { useEffect, useState } from "react";
 import type { DocKey } from "./data";
 
-export const DN = ["Ned", "Pon", "Uto", "Sre", "Čet", "Pet", "Sub"];
-const DL = ["nedelja", "ponedeljak", "utorak", "sreda", "četvrtak", "petak", "subota"];
-const MN = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "avg", "sep", "okt", "nov", "dec"];
-const MF = ["januar", "februar", "mart", "april", "maj", "jun", "jul", "avgust", "septembar", "oktobar", "novembar", "decembar"];
-const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
-
-export const dayShort = (d: Date) => `${DN[d.getDay()]} ${d.getDate()}. ${MN[d.getMonth()]}`;
-export const dayLong = (d: Date) => `${cap(DL[d.getDay()])}, ${d.getDate()}. ${MF[d.getMonth()]}`;
-export const dayMid = (d: Date) => `${cap(DL[d.getDay()])}, ${d.getDate()}. ${MN[d.getMonth()]}`;
-
 export function buildDays(n = 8): Date[] {
   const out: Date[] = [];
   const d = new Date();

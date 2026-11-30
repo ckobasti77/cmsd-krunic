@@ -4,7 +4,8 @@ import { ArrowRight } from "@phosphor-icons/react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import { BEAUTY, fmt } from "@/lib/data";
-import { dayShort, firstFree, useDays } from "@/lib/slots";
+import { firstFree, useDays } from "@/lib/slots";
+import { dayShort } from "@/lib/locale";
 import { tabKeys } from "@/lib/tabkeys";
 
 function Face({ zones }: { zones: number[] }) {
@@ -30,7 +31,7 @@ function Face({ zones }: { zones: number[] }) {
 
 export default function Beauty() {
   const root = useRef<HTMLElement>(null);
-  const { book } = useUI();
+  const { book, lang } = useUI();
   const days = useDays();
   const [bi, setBi] = useState(0);
   const [bo, setBo] = useState(0);
@@ -83,7 +84,7 @@ export default function Beauty() {
               <div className="bfacts">
                 {T.f.map(([a, b]) => <div key={a}><small>{a}</small><b>{b}</b></div>)}
                 <div><small>Radi</small><b>{T.doc}</b></div>
-                <div><small>Prvi termin</small><b className="num">{f ? `${dayShort(f.d)}, ${f.t}` : "…"}</b></div>
+                <div><small>Prvi termin</small><b className="num">{f ? `${dayShort(f.d, lang)}, ${f.t}` : "…"}</b></div>
               </div>
             </div>
           </div>

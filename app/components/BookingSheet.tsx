@@ -3,13 +3,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useDialog } from "@/lib/useDialog";
 import { ArrowLeft, ArrowRight, CalendarBlank, CalendarPlus, Check, CreditCard, FileArrowUp, LockSimple, MapPin, Scan, Stethoscope, User, X } from "@phosphor-icons/react";
 import { DOCS, SERVICES, CLINIC, fmt, type DocKey, type Service } from "@/lib/data";
-import { DN, buildDays, dayLong, firstFree, slotsFor } from "@/lib/slots";
+import { buildDays, firstFree, slotsFor } from "@/lib/slots";
+import { dayBtn, dayLong, weekdayWord } from "@/lib/locale";
+import { useUI } from "./UIProvider";
 
 export type BookingOpts = { doc?: DocKey; day?: Date; time?: string; file?: string | null; extra?: string | null };
 type Req = { svc: string | Service | null; opts: BookingOpts; n: number } | null;
 const STEPS = ["Usluga", "Lekar", "Termin", "Vaši podaci"];
 
 export default function BookingSheet({ request, onClose }: { request: Req; onClose: () => void }) {
+  const { lang } = useUI();
   const open = !!request;
   const [days, setDays] = useState<Date[]>([]);
   const [svc, setSvc] = useState<Service | null>(null);
@@ -94,12 +97,12 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
           {step === 4 && svc && doc && day && time ? (
             <div className="done">
               <div className="tick"><Check size={30} weight="bold" /></div>
-              <h3 className="h" style={{ fontSize: "2.6rem", marginTop: "1rem" }}>Vidimo se {dayLong(day).split(",")[0].toLowerCase()}.</h3>
+              <h3 className="h" style={{ fontSize: "2.6rem", marginTop: "1rem" }}>Vidimo se {weekdayWord(day, lang)}.</h3>
               <p className="muted" style={{ fontSize: ".85rem", marginTop: ".35rem" }}>Rezervacija je prikaz prototipa — termin nije stvarno zakazan i ništa nije poslato Centru.</p>
               <p className="muted">Potvrda stiže na {remind === "viber" ? "Viber" : remind === "sms" ? "SMS" : "mejl"}. Dan pre termina šaljemo podsetnik sa dugmetom „Potvrđujem”.</p>
               <div className="ticket">
                 <div className="th mono"><span>CMSD · Vračar</span><span>#{code}</span></div>
-                <div className="big">{dayLong(day)}</div>
+                <div className="big">{dayLong(day, lang)}</div>
                 <div style={{ color: "var(--accent-ink)", fontWeight: 600, marginBottom: ".6rem" }}>u {time}</div>
                 <div className="li"><Stethoscope size={18} /><span><b>{svc.n}</b><br /><small className="muted">{DOCS[doc].n}</small></span></div>
                 <div className="li"><MapPin size={18} /><span><b>{CLINIC.address}, Vračar</b></span></div>
@@ -138,7 +141,7 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
                         <span className="rad" />
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={DOCS[d].img} alt="" style={{ width: "3.1rem", height: "3.1rem", borderRadius: 10, objectFit: "cover", objectPosition: "50% 20%" }} />
-                        <span><b>{DOCS[d].n}</b><small>{DOCS[d].r}{f ? ` · prvi termin ${DN[f.d.getDay()]} ${f.d.getDate()}. u ${f.t}` : ""}</small></span>
+                        <span><b>{DOCS[d].n}</b><small>{DOCS[d].r}{f ? ` · prvi termin ${dayBtn(f.d, lang)} ${f.d.getDate()}. u ${f.t}` : ""}</small></span>
                       </button>); })}
                   </div>
                 </>)}
@@ -147,7 +150,7 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
                   <div className="days">
                     {days.map((d) => (
                       <button key={d.toDateString()} className={`dy ${day?.toDateString() === d.toDateString() ? "on" : ""}`} onClick={() => { setDay(d); setTime(null); }}>
-                        <small>{DN[d.getDay()]}</small><b>{d.getDate()}</b>
+                        <small>{dayBtn(d, lang)}</small><b>{d.getDate()}</b>
                       </button>
                     ))}
                   </div>
@@ -185,7 +188,7 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
                 <div className="mono muted" style={{ marginBottom: ".4rem" }}>Vaš termin</div>
                 <div className={`li ${svc ? "" : "empty"}`}><Stethoscope size={18} /><span><b>{svc ? svc.n : "Usluga"}</b><small>{svc ? svc.d || "trajanje po dogovoru" : "nije izabrana"}</small></span></div>
                 <div className={`li ${doc ? "" : "empty"}`}><User size={18} /><span><b>{doc ? DOCS[doc].n : "Lekar"}</b><small>{doc ? DOCS[doc].r : "nije izabran"}</small></span></div>
-                <div className={`li ${time ? "" : "empty"}`}><CalendarBlank size={18} /><span><b>{time && day ? dayLong(day) : "Datum"}</b><small>{time ? "u " + time : "nije izabran"}</small></span></div>
+                <div className={`li ${time ? "" : "empty"}`}><CalendarBlank size={18} /><span><b>{time && day ? dayLong(day, lang) : "Datum"}</b><small>{time ? "u " + time : "nije izabran"}</small></span></div>
                 <div className="li"><MapPin size={18} /><span><b>{CLINIC.address}</b><small>Vračar, Beograd</small></span></div>
                 {extra && <div className="li"><Scan size={18} /><span><b>Odgovori iz testa</b><small>{extra}</small></span></div>}
                 {file && <div className="li"><FileArrowUp size={18} /><span><b>Prilog</b><small>{file}</small></span></div>}

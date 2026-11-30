@@ -5,17 +5,18 @@ import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import Rings from "./Rings";
 import { ARTICLES, FAQ } from "@/lib/data";
-import { dayLong, firstFree, useDays } from "@/lib/slots";
+import { firstFree, useDays } from "@/lib/slots";
+import { dayLong } from "@/lib/locale";
 
 const REELS: [string, string, string][] = [["Predrasude", "#15", "0:48"], ["Kako da znate", "", "1:12"], ["Male promene", "", "0:56"], ["PRP", "", "1:05"]];
 
 export default function Knowledge() {
   const root = useRef<HTMLElement>(null);
-  const { toast } = useUI();
+  const { toast, lang } = useUI();
   const days = useDays();
   const [op, setOp] = useState(0);
   const f = days.length ? firstFree(days, "ma", 1)[0] : null;
-  const faq: [string, string][] = [["Kada je slobodan prvi termin?", f ? `Trenutno: ${dayLong(f.d).toLowerCase()} u ${f.t}. Slobodne termine za svaku uslugu i lekara vidite pri zakazivanju i odmah rezervišete.` : "Slobodne termine vidite pri zakazivanju."], ...FAQ];
+  const faq: [string, string][] = [["Kada je slobodan prvi termin?", f ? `Trenutno: ${dayLong(f.d, lang).toLowerCase()} u ${f.t}. Slobodne termine za svaku uslugu i lekara vidite pri zakazivanju i odmah rezervišete.` : "Slobodne termine vidite pri zakazivanju."], ...FAQ];
 
   useGSAP(() => {
     const split = SplitText.create("#znanje .h2", { type: "lines", mask: "lines" });

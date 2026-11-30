@@ -4,7 +4,7 @@ import { Info } from "@phosphor-icons/react";
 import type { Service } from "@/lib/data";
 import BookingSheet, { type BookingOpts } from "./BookingSheet";
 
-export type Lang = "sr" | "en";
+export type Lang = "sr" | "en" | "ru" | "de";
 type UI = {
   book: (svc?: string | Service | null, opts?: BookingOpts) => void;
   toast: (msg: string) => void;

@@ -4,10 +4,9 @@ import { ArrowRight, LockSimple, Microscope, Scan, SealCheck, Sparkle } from "@p
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import { t } from "@/lib/i18n";
-import { firstFree, useDays, DN } from "@/lib/slots";
+import { firstFree, useDays } from "@/lib/slots";
+import { dayBtn, dayMid } from "@/lib/locale";
 
-const MN = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "avg", "sep", "okt", "nov", "dec"];
-const DLONG = ["Nedelja", "Ponedeljak", "Utorak", "Sreda", "Četvrtak", "Petak", "Subota"];
 const ICONS = [Scan, Microscope, Sparkle, LockSimple];
 
 export default function Hero() {
@@ -76,11 +75,11 @@ export default function Hero() {
         </div>
         <div className="slot card lift">
           <div className="mono muted" style={{ display: "flex", alignItems: "center", gap: ".55rem" }}><span className="pulse" /> {L.first}</div>
-          {f0 ? <div className="when serif num">{DLONG[f0.d.getDay()]}, {f0.d.getDate()}. {MN[f0.d.getMonth()]} · {f0.t}</div>
+          {f0 ? <div className="when serif num">{dayMid(f0.d, lang)} · {f0.t}</div>
               : <div className="when"><span className="sk">Ponedeljak, 00. nov · 00:00</span></div>}
           <div className="muted" style={{ fontSize: ".88rem" }}>Pregled i dermoskopija · 9.000 RSD</div>
           <div style={{ display: "flex", gap: ".45rem", alignItems: "center", marginTop: ".9rem", flexWrap: "wrap" }}>
-            {same.map((x) => <button key={x.t} className="chip num" onClick={() => book("dermo", { doc: "ma", day: x.d, time: x.t })} aria-label={`Rezerviši ${DN[x.d.getDay()]} ${x.t}`}>{x.t}</button>)}
+            {same.map((x) => <button key={x.t} className="chip num" onClick={() => book("dermo", { doc: "ma", day: x.d, time: x.t })} aria-label={`Rezerviši ${dayBtn(x.d, lang)} ${x.t}`}>{x.t}</button>)}
             <button className="btn btn-i btn-sm" style={{ marginLeft: "auto" }} onClick={() => f0 && book("dermo", { doc: "ma", day: f0.d, time: f0.t })}>{L.reserve} <ArrowRight size={16} className="arr" /></button>
           </div>
         </div>

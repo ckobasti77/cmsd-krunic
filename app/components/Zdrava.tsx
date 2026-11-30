@@ -5,7 +5,8 @@ import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import Rings from "./Rings";
 import { QUIZ, QUIZ_TAGS, SERVICES, fmt } from "@/lib/data";
-import { dayLong, firstFree, useDays } from "@/lib/slots";
+import { firstFree, useDays } from "@/lib/slots";
+import { dayLong } from "@/lib/locale";
 
 const ROWS: { k: string; h: string; p: string; img: string }[] = [
   { k: "dermo", h: "Pregled i dermoskopija", p: "Pregled cele kože i mladeža dermoskopom. Preporuka: jednom godišnje.", img: "/img/skin_check.webp" },
@@ -15,7 +16,7 @@ const ROWS: { k: string; h: string; p: string; img: string }[] = [
 ];
 
 function SkinCheck() {
-  const { book, toast } = useUI();
+  const { book, toast, lang } = useUI();
   const days = useDays();
   const [a, setA] = useState<string[]>([]);
   const [photo, setPhoto] = useState<string | null>(null);
@@ -51,7 +52,7 @@ function SkinCheck() {
         <div className="res-q serif qanim" style={{ position: "relative" }}>{risk ? "Preporuka je da zakažete preventivni pregled kod dermatologa." : "Vaša koža je trenutno u dobrom stanju, ali pratite eventualne promene."}</div>
         <p className="qanim" style={{ color: "var(--on-ink)", position: "relative", maxWidth: "32rem" }}>{risk ? `Promenu treba da pogleda lekar, dermoskopom. Pregled i dermoskopija traju oko 30 minuta i koštaju ${fmt(SERVICES.dermo.p)}.` : "Za kontrolu mladeža najčešće je dovoljno jednom godišnje. Možemo da vas podsetimo."}</p>
         {risk ? (<>
-          {free[0] && <div className="mono qanim" style={{ color: "var(--on-ink-dim)", marginTop: "1.3rem", position: "relative" }}>Prvi slobodni termini · {dayLong(free[0].d)}</div>}
+          {free[0] && <div className="mono qanim" style={{ color: "var(--on-ink-dim)", marginTop: "1.3rem", position: "relative" }}>Prvi slobodni termini · {dayLong(free[0].d, lang)}</div>}
           <div className="slots qanim">{same.map((x) => <button key={x.t} className="num" onClick={() => book("dermo", { doc: "ma", day: x.d, time: x.t, extra, file: photo })}>{x.t}</button>)}</div>
           <label className="photo-up qanim"><input type="file" hidden accept="image/*" onChange={(e) => e.target.files?.[0] && setPhoto(e.target.files[0].name)} /><Camera size={20} /><span>{photo ? `${photo} · priloženo` : "Dodajte fotografiju promene (opciono). Lekar je vidi pre pregleda."}</span></label>
           <div className="qanim" style={{ display: "flex", gap: ".6rem", marginTop: "1.2rem", position: "relative", flexWrap: "wrap" }}>
