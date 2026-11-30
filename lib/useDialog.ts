@@ -21,7 +21,11 @@ export function useDialog(ref: React.RefObject<HTMLElement | null>, open: boolea
 
     const items = () =>
       Array.from(el.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
-        (x) => !x.closest("[inert]") && (x.getClientRects().length > 0 || x === document.activeElement),
+        (x) =>
+          !x.closest("[inert]") &&
+          (x.checkVisibility
+            ? x.checkVisibility({ visibilityProperty: true })
+            : x.getClientRects().length > 0 || x === document.activeElement),
       );
     const first = items()[0];
     if (first) first.focus();
@@ -32,11 +36,12 @@ export function useDialog(ref: React.RefObject<HTMLElement | null>, open: boolea
       if (e.key !== "Tab") return;
       const list = items();
       if (!list.length) { e.preventDefault(); el.focus(); return; }
-      const f = list[0], l = list[list.length - 1];
-      const a = document.activeElement;
-      if (!el.contains(a)) { e.preventDefault(); (e.shiftKey ? l : f).focus(); return; }
-      if (e.shiftKey && a === f) { e.preventDefault(); l.focus(); }
-      else if (!e.shiftKey && a === l) { e.preventDefault(); f.focus(); }
+      // Manual ring rotation: never trust the browser's native order (it skips
+      // hit-test-covered controls and would leak focus to BODY at document end).
+      e.preventDefault();
+      const i = list.indexOf(document.activeElement as HTMLElement);
+      if (i === -1) { (e.shiftKey ? list[list.length - 1] : list[0]).focus(); return; }
+      list[(i + (e.shiftKey ? -1 : 1) + list.length) % list.length].focus();
     };
     document.addEventListener("keydown", onKey, true);
 
