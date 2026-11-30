@@ -53,7 +53,7 @@ html[lang="ar"] .hero h1, html[lang="ar"] .mh-hero h1 { line-height: 1.15; }
 html[lang="ar"] .mono, html[lang="ar"] .grp, html[lang="ar"] .pr3 .nm small,
 html[lang="ar"] .art small.mono, html[lang="ar"] .hp .mono { letter-spacing: normal; }
 
-html { font-size: 16px; scroll-padding-top: 110px; -webkit-text-size-adjust: 100%; }
+html { font-size: 16px; scroll-padding-top: 110px; -webkit-text-size-adjust: 100%; overflow-x: clip; overflow-y: auto; }
 html.big { font-size: 18.5px; }
 body {
   background: var(--paper); color: var(--ink);
@@ -67,6 +67,8 @@ html[dir="rtl"] .num, html[dir="rtl"] .mono, html[dir="rtl"] .tel, html[dir="rtl
 html[dir="rtl"] .slt, html[dir="rtl"] .dy, html[dir="rtl"] .pr3 .p, html[dir="rtl"] .pr2 b,
 html[dir="rtl"] .opt em, html[dir="rtl"] .ticket .th span, html[dir="rtl"] .util span,
 html[dir="rtl"] .ribbon, html[dir="rtl"] .band-item { unicode-bidi: plaintext; }
+/* phone chip is a Latin LTR island: keep icon-then-number reading order */
+html[dir="rtl"] .tel { direction: ltr; }
 
 /* Booking sheet: anchored via inset-inline-end (T3.1); slide in from the inline-end edge.
    NOTE: the .open twin is mandatory — html[dir=rtl] .sheet (0-2-1) outranks base .sheet.open
@@ -828,6 +830,8 @@ html.big .mq { font-size: clamp(30px, 3.4vw, 54px); }
   .sec { padding-top: 5rem; }
   .sh { grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.8rem; }
   .zg, .bg, .cg, .tg, .kg, .cgd, .mohs-pin, .mohs-foot, .mh-intro, .cmp { grid-template-columns: 1fr; gap: 1.6rem; }
+  /* 1fr = minmax(auto,1fr): Arabic min-content (search input intrinsic) can pin the column wider than the viewport */
+  .cg { grid-template-columns: minmax(0, 1fr); }
   .check { padding: 1.5rem; min-height: 0; }
   .check .slots { grid-template-columns: repeat(3, 1fr); }
   .svc { grid-template-columns: minmax(0, 1fr) auto; }
