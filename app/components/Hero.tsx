@@ -49,7 +49,7 @@ export default function Hero() {
   return (
     <section ref={root} className="wrap hero" aria-label="Uvod">
       <div>
-        <h1 className="h"><span className="ln" style={{ display: "block" }}>{L.h1a}</span><span className="ln" style={{ display: "block" }}><em>{L.h1b}</em></span></h1>
+        <h1 className="h" aria-label={`${L.h1a} ${L.h1b}`}><span className="ln" style={{ display: "block" }} aria-hidden="true">{L.h1a}</span><span className="ln" style={{ display: "block" }} aria-hidden="true"><em>{L.h1b}</em></span></h1>
         <p className="lead">{L.lead}</p>
         <div className="concerns" role="list">
           {L.c.map(([b, s], i) => { const I = ICONS[i]; return (
