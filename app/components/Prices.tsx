@@ -27,7 +27,7 @@ export default function Prices() {
   }, { scope: list, dependencies: [cat] });
   useGSAP(() => {
     const split = SplitText.create("#cene .h2", { type: "lines", mask: "lines" });
-    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: "#cene", start: "top 78%" } });
+    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: root.current, start: "top 78%" } });
     return () => split.revert();
   }, { scope: root });
 

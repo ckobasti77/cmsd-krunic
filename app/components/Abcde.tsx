@@ -30,7 +30,7 @@ export default function Abcde() {
 
   useGSAP(() => {
     const split = SplitText.create("#melanom .h2", { type: "lines", mask: "lines" });
-    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: "#melanom", start: "top 78%" } });
+    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: root.current, start: "top 78%" } });
     gsap.from(".ab-ph", { clipPath: "inset(14% 10% 14% 10% round 24px)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: ".ab-ph", start: "top 85%" } });
     gsap.from(".ab-row", { autoAlpha: 0, x: 30, stagger: 0.08, duration: 1, scrollTrigger: { trigger: ".ab-list", start: "top 85%" } });
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

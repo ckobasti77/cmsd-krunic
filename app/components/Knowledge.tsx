@@ -19,7 +19,7 @@ export default function Knowledge() {
 
   useGSAP(() => {
     const split = SplitText.create("#znanje .h2", { type: "lines", mask: "lines" });
-    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: "#znanje", start: "top 78%" } });
+    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: root.current, start: "top 78%" } });
     gsap.from(".reel", { autoAlpha: 0, y: 60, rotate: 2, stagger: 0.1, duration: 1.2, scrollTrigger: { trigger: ".reels", start: "top 85%" } });
     return () => split.revert();
   }, { scope: root });

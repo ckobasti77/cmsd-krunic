@@ -40,7 +40,7 @@ export default function Beauty() {
 
   useGSAP(() => {
     const split = SplitText.create("#lepa .h2", { type: "lines", mask: "lines" });
-    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: "#lepa", start: "top 78%" } });
+    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: root.current, start: "top 78%" } });
     gsap.from(".face .fl", { drawSVG: "0%", duration: 2.2, stagger: 0.08, ease: "power2.inOut", scrollTrigger: { trigger: ".face", start: "top 80%" } });
     gsap.from(".bk", { autoAlpha: 0, y: 40, duration: 1.2, scrollTrigger: { trigger: ".bk", start: "top 88%" } });
     return () => split.revert();

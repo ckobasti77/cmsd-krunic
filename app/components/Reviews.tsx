@@ -31,7 +31,7 @@ export default function Reviews() {
 
   useGSAP(() => {
     const split = SplitText.create("#utisci .h2", { type: "lines", mask: "lines" });
-    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: "#utisci", start: "top 78%" } });
+    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: root.current, start: "top 78%" } });
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const offs: (() => void)[] = [];

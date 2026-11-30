@@ -41,7 +41,7 @@ export default function Hero() {
         .from(".seal", { autoAlpha: 0, y: -12, duration: 0.9 }, 1.5)
         .from(".slot", { autoAlpha: 0, x: -40, filter: "blur(8px)", duration: 1.2 }, 1.35);
       // gentle parallax of the photo as the hero leaves
-      gsap.to(".lens img", { yPercent: 8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+      gsap.to(".lens img", { yPercent: 8, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
       return () => split.revert();
     });
   }, { scope: root });
