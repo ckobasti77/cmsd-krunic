@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { ArrowRight, GraduationCap, Microscope, SealCheck, UsersThree } from "@phosphor-icons/react";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, SplitText, useGSAP, dirX } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import { DOCS, SERVICE_META } from "@/lib/data";
 import { t, fmtPrice } from "@/lib/i18n";
@@ -22,7 +22,7 @@ export default function Team() {
     gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: root.current, start: "top 78%" } });
     gsap.fromTo(".prof .pp img:not(.pp-face)", { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: ".prof", start: "top bottom", end: "bottom top", scrub: true } });
     gsap.from(".prof .pp", { clipPath: "inset(0 0 100% 0)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: ".prof", start: "top 80%" } });
-    gsap.from(".cr", { autoAlpha: 0, x: -16, stagger: 0.08, duration: 0.9, scrollTrigger: { trigger: ".prof", start: "top 70%" } });
+    gsap.from(".cr", { autoAlpha: 0, x: dirX(-16), stagger: 0.08, duration: 0.9, scrollTrigger: { trigger: ".prof", start: "top 70%" } });
     gsap.from(".docs > *", { autoAlpha: 0, y: 30, stagger: 0.12, duration: 1, scrollTrigger: { trigger: ".docs", start: "top 85%" } });
     // count-up stats
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

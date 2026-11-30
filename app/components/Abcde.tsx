@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, MagnifyingGlass } from "@phosphor-icons/react";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, SplitText, useGSAP, dirX } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import { ABCDE_META, MOLES, SERVICE_META } from "@/lib/data";
 import { t, fmtPrice } from "@/lib/i18n";
@@ -34,7 +34,7 @@ export default function Abcde() {
     const split = SplitText.create("#melanom .h2", { type: "lines", mask: "lines" });
     gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: root.current, start: "top 78%" } });
     gsap.from(".ab-ph", { clipPath: "inset(14% 10% 14% 10% round 24px)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: ".ab-ph", start: "top 85%" } });
-    gsap.from(".ab-row", { autoAlpha: 0, x: 30, stagger: 0.08, duration: 1, scrollTrigger: { trigger: ".ab-list", start: "top 85%" } });
+    gsap.from(".ab-row", { autoAlpha: 0, x: dirX(30), stagger: 0.08, duration: 1, scrollTrigger: { trigger: ".ab-list", start: "top 85%" } });
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const d = reduce ? 0.001 : 0.75, e = "power3";
     movers.current = {

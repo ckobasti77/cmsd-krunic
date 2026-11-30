@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { ArrowRight, LockSimple, Microscope, Scan, SealCheck, Sparkle } from "@phosphor-icons/react";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, SplitText, useGSAP, dirX } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import { t, fmtPrice } from "@/lib/i18n";
 import { firstFree, useDays } from "@/lib/slots";
@@ -38,7 +38,7 @@ export default function Hero() {
         .from(".hero .lead", { autoAlpha: 0, y: 18, filter: "blur(6px)", duration: 1.2 }, 0.75)
         .from(".hero .row", { autoAlpha: 0, y: 24, duration: 1, stagger: 0.07 }, 0.9)
         .from(".seal", { autoAlpha: 0, y: -12, duration: 0.9 }, 1.5)
-        .from(".slot", { autoAlpha: 0, x: -40, filter: "blur(8px)", duration: 1.2 }, 1.35);
+        .from(".slot", { autoAlpha: 0, x: dirX(-40), filter: "blur(8px)", duration: 1.2 }, 1.35);
       // gentle parallax of the photo as the hero leaves
       gsap.to(".lens img", { yPercent: 8, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
       return () => split.revert();

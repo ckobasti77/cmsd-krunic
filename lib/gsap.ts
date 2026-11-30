@@ -78,3 +78,7 @@ if (!g.__safeFrom) {
 }
 
 export { gsap, ScrollTrigger, SplitText, DrawSVGPlugin, Flip, useGSAP };
+
+// Entrance x-offsets must mirror in RTL. Safe to read here because setLang flips
+// documentElement.dir synchronously (T1.2) before LangView remounts the children.
+export const dirX = (v: number) => (typeof document !== "undefined" && document.documentElement.dir === "rtl" ? -v : v);
