@@ -30,7 +30,7 @@ export const sr = {
     closeMenuAria: "Zatvori meni",
   },
   common: {
-    book: "Zakaži termin", bookShort: "Zakaži", big: "Veća slova",
+    book: "Zakaži termin", bookShort: "Zakaži", big: "Veća slova", mid: " · ", ellipsis: "…", brand: "CMSD",
     hours: "Pon–pet 10–20 · Sub 10–14",
     hoursUtil: { weekdays: "Pon–pet", wh1: "10–20", sat: "Sub", wh2: "10–14" }, // Header ribbon strip fragments
     naUpit: "na upit", od: "od ", do: "–", cenaOd: "cena od",
@@ -249,6 +249,7 @@ export const sr = {
     quizLabel: "Odgovori iz testa",
     attachLabel: "Prilog",
     sumPrice: "Cena",
+    noPrice: "—",
     back: "Nazad",
     next: "Dalje",
     confirm: "Potvrdi termin",

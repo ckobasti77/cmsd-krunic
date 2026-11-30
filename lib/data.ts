@@ -78,14 +78,14 @@ export const ARTICLES_META: { img: string }[] = [
 ];
 
 export const REVIEWS: [string, string][] = [
-  ["Dr Krunić i dr Mohamed krajnje profesionalni, osoblje ljubazno i pristupačno! Sve pohvale i svaka preporuka!", "Ljubica Pavlović"],
-  ["Fantastično iskustvo! Sve preporuke za dr Al-Aaraj Mohammed! Stručnost, posvećenost i rešenje problema, u prijatnoj atmosferi!", "Bojana Lutovac"],
-  ["Imao sam godinama vrlo neprijatne probleme sa kožnim ekcemom. Sve je rešeno i izlečeno u kratkom periodu na moje veliko zadovoljstvo.", "Danilo Radulj"],
-  ["Imala sam nepravilnosti na gornjoj usni. Otišla sam na konsultaciju kod dr Krunića i u dogovoru sa njim filerima korigovala nepravilnosti. Sve preporuke.", "Zorica Disić"],
-  ["U kratkom roku izvedena je mini operacija tako da je ožiljak ostao nevidljiv. Preporuka.", "Saša Stanković"],
-  ["Vrlo profesionalan pristup i ljubazno osoblje, sve preporuke.", "Lea Molnar"],
-  ["Doktor je detaljno objasnio o čemu se radi. Sve pohvale! Preporuka.", "Matej Miković"],
-  ["Dočekali su me jako ljubazni ljudi, i jako sam zadovoljan kako terapija trenutno deluje.", "Cvetan Janković"],
-  ["Otišla sam doktoru, sve mi je jasno objašnjeno i dat odgovarajući lek. Topla preporuka!", "Emilija Šarčević"],
-  ["Divni zaposleni, sve preporuke.", "Stefan Milenković"],
+  ["Dr Krunić i dr Mohamed krajnje profesionalni, osoblje ljubazno i pristupačno! Sve pohvale i svaka preporuka!", "Ljubica Pavlović"], // REVIEWS
+  ["Fantastično iskustvo! Sve preporuke za dr Al-Aaraj Mohammed! Stručnost, posvećenost i rešenje problema, u prijatnoj atmosferi!", "Bojana Lutovac"], // REVIEWS
+  ["Imao sam godinama vrlo neprijatne probleme sa kožnim ekcemom. Sve je rešeno i izlečeno u kratkom periodu na moje veliko zadovoljstvo.", "Danilo Radulj"], // REVIEWS
+  ["Imala sam nepravilnosti na gornjoj usni. Otišla sam na konsultaciju kod dr Krunića i u dogovoru sa njim filerima korigovala nepravilnosti. Sve preporuke.", "Zorica Disić"], // REVIEWS
+  ["U kratkom roku izvedena je mini operacija tako da je ožiljak ostao nevidljiv. Preporuka.", "Saša Stanković"], // REVIEWS
+  ["Vrlo profesionalan pristup i ljubazno osoblje, sve preporuke.", "Lea Molnar"], // REVIEWS
+  ["Doktor je detaljno objasnio o čemu se radi. Sve pohvale! Preporuka.", "Matej Miković"], // REVIEWS
+  ["Dočekali su me jako ljubazni ljudi, i jako sam zadovoljan kako terapija trenutno deluje.", "Cvetan Janković"], // REVIEWS
+  ["Otišla sam doktoru, sve mi je jasno objašnjeno i dat odgovarajući lek. Topla preporuka!", "Emilija Šarčević"], // REVIEWS
+  ["Divni zaposleni, sve preporuke.", "Stefan Milenković"], // REVIEWS
 ];

@@ -87,7 +87,7 @@ export default function Beauty() {
               <div className="bfacts">
                 {T.f.map(([a, b]) => <div key={a}><small>{a}</small><b>{b}</b></div>)}
                 <div><small>{L.beauty.fRadi}</small><b>{T.doc}</b></div>
-                <div><small>{L.beauty.fPrvi}</small><b className="num">{f ? `${dayShort(f.d, lang)}, ${f.t}` : "…"}</b></div>
+                <div><small>{L.beauty.fPrvi}</small><b className="num">{f ? `${dayShort(f.d, lang)}, ${f.t}` : L.common.ellipsis}</b></div>
               </div>
             </div>
           </div>

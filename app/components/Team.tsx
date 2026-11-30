@@ -58,7 +58,7 @@ export default function Team() {
             <div className="cr"><UsersThree size={21} /><span><b>{L.team.certs[1][0]}</b><small>{L.team.certs[1][1]}</small></span></div>
             <div className="cr"><Microscope size={21} /><span><b>{L.team.certs[2][0]}</b><small>{L.team.certs[2][1]}</small></span></div>
             <div className="cr"><GraduationCap size={21} /><span><b>{L.team.certs[3][0]}</b><small>{L.team.certs[3][1]}</small></span></div>
-            <button className="btn btn-a btn-sm" style={{ marginTop: "1.1rem" }} onClick={() => book("prof")}>{L.team.profBtn} · {fmtPrice(L, SERVICE_META.prof.p)} <ArrowRight size={16} className="arr" /></button>
+            <button className="btn btn-a btn-sm" style={{ marginTop: "1.1rem" }} onClick={() => book("prof")}>{L.team.profBtn}{L.common.mid}{fmtPrice(L, SERVICE_META.prof.p)} <ArrowRight size={16} className="arr" /></button>
           </div>
         </article>
         <div className="docs">

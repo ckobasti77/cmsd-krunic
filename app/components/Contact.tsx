@@ -31,7 +31,7 @@ export default function Contact() {
             <h2 id="kontakt-h" className="h h2">{L.contact.h2a} <em>{L.contact.h2em}</em></h2>
             <p className="muted" style={{ marginTop: "1.2rem", maxWidth: "30rem", fontSize: "1.05rem" }}>{L.contact.lead}</p>
             <div className="cl">
-              <div><Phone size={22} /><span><b className="num"><a href="tel:+381641330150" style={{ textDecoration: "none" }}>{CLINIC.phoneMobile}</a> · <a href="tel:+381117644179" style={{ textDecoration: "none" }}>{CLINIC.phoneLand}</a></b><small>{L.common.hours}</small></span></div>
+              <div><Phone size={22} /><span><b className="num"><a href="tel:+381641330150" style={{ textDecoration: "none" }}>{CLINIC.phoneMobile}</a>{L.common.mid}<a href="tel:+381117644179" style={{ textDecoration: "none" }}>{CLINIC.phoneLand}</a></b><small>{L.common.hours}</small></span></div>
               <div><EnvelopeSimple size={22} /><span><b><a href={`mailto:${CLINIC.email}`} style={{ textDecoration: "none" }}>{CLINIC.email}</a></b><small>{L.contact.emailNote}</small></span></div>
               <div><Car size={22} /><span><b>{L.contact.parkB}</b><small>{L.contact.parkS}</small></span></div>
               <div><CreditCard size={22} /><span><b>{L.contact.payB}</b><small>{L.contact.payS}</small></span></div>
@@ -47,14 +47,14 @@ export default function Contact() {
           </div>
           <div className="mapbox">
             <ClinicMap />
-            <div className="lab"><span><b>CMSD · {CLINIC.address}</b><small>{CLINIC.area}</small></span>
+            <div className="lab"><span><b>CMSD{L.common.mid}{CLINIC.address}</b><small>{CLINIC.area}</small></span>
               <a className="btn btn-i btn-sm" href={dirs} target="_blank" rel="noopener noreferrer"><NavigationArrow size={16} /> {L.contact.howTo}</a></div>
           </div>
         </div>
         <div className="giant" aria-hidden>{L.contact.giant}</div>
         <footer className="footer">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/cmsd_word_white.png" alt="CMSD" />
+          <img src="/img/cmsd_word_white.png" alt={L.common.brand} />
           <span>{L.contact.footCopy(CLINIC.name)}</span>
           <span>{L.contact.footProto}</span>
           <a href="/privatnost">{L.contact.footPrivacy}</a>

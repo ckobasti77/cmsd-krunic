@@ -49,7 +49,7 @@ export default function Knowledge() {
               <button key={x.t} className="art" onClick={() => toast(L.toasts.article)}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <span className="ath"><img src={ARTICLES_META[i].img} alt="" loading="lazy" /></span>
-                <span><small className="mono">{x.c} · {x.k}</small><b>{x.t}</b></span>
+                <span><small className="mono">{x.c}{L.common.mid}{x.k}</small><b>{x.t}</b></span>
                 <span className="aar" aria-hidden><ArrowUpRight size={18} /></span>
               </button>
             ))}

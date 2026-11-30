@@ -198,7 +198,7 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
                 <div className="li"><MapPin size={18} /><span><b>{CLINIC.address}</b><small>{L.booking.locShort}</small></span></div>
                 {extra && <div className="li"><Scan size={18} /><span><b>{L.booking.quizLabel}</b><small>{extra}</small></span></div>}
                 {file && <div className="li"><FileArrowUp size={18} /><span><b>{L.booking.attachLabel}</b><small>{file}</small></span></div>}
-                <div className="tot"><span>{L.booking.sumPrice}</span><span className="num">{svc ? fmtPrice(L, svc.p, true) : "—"}</span></div>
+                <div className="tot"><span>{L.booking.sumPrice}</span><span className="num">{svc ? fmtPrice(L, svc.p, true) : L.booking.noPrice}</span></div>
               </aside>
             </>
           )}

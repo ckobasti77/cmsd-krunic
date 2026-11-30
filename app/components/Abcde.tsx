@@ -77,7 +77,7 @@ export default function Abcde() {
             <img ref={zimg} src="/img/moles.webp" alt="" style={{ position: "absolute", left: 0, top: 0, maxWidth: "none" }} />
             <svg viewBox="0 0 100 100" className="dl-ret"><circle cx="50" cy="50" r="49" fill="none" stroke="#fff" strokeWidth="1" opacity=".9" /><path d="M50 8v10M50 82v10M8 50h10M82 50h10" stroke="#fff" strokeWidth="1" /><circle cx="50" cy="50" r="13" fill="none" stroke="#fff" strokeWidth=".8" strokeDasharray="2 3" /></svg>
           </div>
-          <div className="ab-tag mono"><MagnifyingGlass size={14} /> {free ? L.abcde.lensFree : `${L.abcde.items[act].l} · ${L.abcde.items[act].t}`}</div>
+          <div className="ab-tag mono"><MagnifyingGlass size={14} /> {free ? L.abcde.lensFree : `${L.abcde.items[act].l}${L.common.mid}${L.abcde.items[act].t}`}</div>
         </div>
         <div>
           <div className="ab-list" role="list">
@@ -89,7 +89,7 @@ export default function Abcde() {
           </div>
           <p className="ab-note">{L.abcde.note}</p>
           <div style={{ display: "flex", gap: ".6rem", flexWrap: "wrap", marginTop: "1.3rem" }}>
-            <button className="btn btn-a" onClick={() => book("dermo")}>{L.services.items.dermo.n} · {fmtPrice(L, SERVICE_META.dermo.p)} <ArrowRight size={18} className="arr" /></button>
+            <button className="btn btn-a" onClick={() => book("dermo")}>{L.services.items.dermo.n}{L.common.mid}{fmtPrice(L, SERVICE_META.dermo.p)} <ArrowRight size={18} className="arr" /></button>
             <a className="btn btn-o" href="#zdrava" onClick={() => window.dispatchEvent(new Event("cmsd:quiz"))}>{L.abcde.btnQuiz}</a>
           </div>
         </div>

@@ -75,7 +75,7 @@ export default function Hero() {
         </div>
         <div className="slot card lift">
           <div className="mono muted" style={{ display: "flex", alignItems: "center", gap: ".55rem" }}><span className="pulse" /> {L.hero.first}</div>
-          {f0 ? <div className="when serif num">{dayMid(f0.d, lang)} · {f0.t}</div>
+          {f0 ? <div className="when serif num">{dayMid(f0.d, lang)}{L.common.mid}{f0.t}</div>
               : <div className="when"><span className="sk">{L.hero.skeletonSlot}</span></div>}
           <div className="muted" style={{ fontSize: ".88rem" }}>{L.hero.slotService} {fmtPrice(L, 9000)}</div>
           <div style={{ display: "flex", gap: ".45rem", alignItems: "center", marginTop: ".9rem", flexWrap: "wrap" }}>

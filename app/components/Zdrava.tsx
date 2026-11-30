@@ -54,7 +54,7 @@ function SkinCheck() {
         <div className="res-q serif qanim" style={{ position: "relative" }}>{risk ? L.zdrava.riskHigh : L.zdrava.riskLow}</div>
         <p className="qanim" style={{ color: "var(--on-ink)", position: "relative", maxWidth: "32rem" }}>{risk ? L.zdrava.riskHighBody(fmtPrice(L, SERVICE_META.dermo.p)) : L.zdrava.riskLowBody}</p>
         {risk ? (<>
-          {free[0] && <div className="mono qanim" style={{ color: "var(--on-ink-dim)", marginTop: "1.3rem", position: "relative" }}>{L.zdrava.freeSlots} · {dayLong(free[0].d, lang)}</div>}
+          {free[0] && <div className="mono qanim" style={{ color: "var(--on-ink-dim)", marginTop: "1.3rem", position: "relative" }}>{L.zdrava.freeSlots}{L.common.mid}{dayLong(free[0].d, lang)}</div>}
           <div className="slots qanim">{same.map((x) => <button key={x.t} className="num" onClick={() => book("dermo", { doc: "ma", day: x.d, time: x.t, extra, file: photo })}>{x.t}</button>)}</div>
           <label className="photo-up qanim"><input type="file" hidden accept="image/*" onChange={(e) => e.target.files?.[0] && setPhoto(e.target.files[0].name)} /><Camera size={20} /><span>{photo ? L.zdrava.photoAttached(photo) : L.zdrava.photoHint}</span></label>
           <div className="qanim" style={{ display: "flex", gap: ".6rem", marginTop: "1.2rem", position: "relative", flexWrap: "wrap" }}>
@@ -112,7 +112,7 @@ export default function Zdrava() {
             <div key={r.k} className="svc" onMouseEnter={() => setImg(r.img)}>
               <div><h3>{rc.h}</h3><p>{rc.p}</p></div>
               <div style={{ textAlign: "right" }}><div className="p num">{fmtPrice(L, SERVICE_META[r.k].p)}</div><div className="d mono">{L.services.items[r.k].d}</div></div>
-              <button className="btn btn-o btn-sm" onClick={() => book(r.k)}>Zakaži</button>
+              <button className="btn btn-o btn-sm" onClick={() => book(r.k)}>{L.common.bookShort}</button>
             </div>); })}
           <p className="muted" style={{ fontSize: ".9rem", marginTop: "1.2rem" }}>{L.zdrava.moreLine} <a href="#cene" style={{ color: "var(--accent-ink)", fontWeight: 600 }}>{L.zdrava.moreLink}</a></p>
         </div>

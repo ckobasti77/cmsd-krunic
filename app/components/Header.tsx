@@ -43,11 +43,11 @@ export default function Header() {
   return (
     <>
       {ribbon && (
-        <div className="ribbon"><b>{L.header.ribbonB}</b> · {L.header.ribbonRest}
+        <div className="ribbon"><b>{L.header.ribbonB}</b>{L.common.mid}{L.header.ribbonRest}
           <button onClick={() => setRibbon(false)} aria-label={L.header.ribbonCloseAria}><X size={14} /></button></div>
       )}
       <div className="util"><div className="wrap">
-        <span><Clock size={14} /> {L.common.hoursUtil.weekdays} <b>{L.common.hoursUtil.wh1}</b> · {L.common.hoursUtil.sat} <b>{L.common.hoursUtil.wh2}</b></span>
+        <span><Clock size={14} /> {L.common.hoursUtil.weekdays} <b>{L.common.hoursUtil.wh1}</b>{L.common.mid}{L.common.hoursUtil.sat} <b>{L.common.hoursUtil.wh2}</b></span>
         <span><MapPin size={14} /> {CLINIC.address}, Vračar</span>
         <div className="r">
           <button className="tg" onClick={toggleBig} aria-pressed={big}><TextAa size={15} /> {L.common.big}</button>
@@ -60,7 +60,7 @@ export default function Header() {
         <div className="wrap">
           <Link href="/" aria-label={L.header.homeAria}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="logo" src="/img/cmsd_word.png" alt="CMSD" />
+            <img className="logo" src="/img/cmsd_word.png" alt={L.common.brand} />
           </Link>
           <nav className="nav" aria-label={L.header.menuAria}>
             {L.nav.map((n, i) => {
@@ -80,7 +80,7 @@ export default function Header() {
       <div ref={drawerRef} className={`drawer ${drawer ? "open" : ""}`} role="dialog" aria-modal="true" aria-label={L.header.drawerAria} aria-hidden={!drawer} inert={!drawer}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: "2.6rem" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="logo" src="/img/cmsd_word.png" alt="CMSD" />
+          <img className="logo" src="/img/cmsd_word.png" alt={L.common.brand} />
           <button className="ib" style={{ display: "grid" }} onClick={() => setDrawer(false)} aria-label={L.header.closeMenuAria}><X size={20} /></button>
         </div>
         <nav>{L.nav.map((n, i) => <Link key={n} href={HREF[i]} onClick={() => setDrawer(false)}>{n}<ArrowUpRight size={22} /></Link>)}</nav>
