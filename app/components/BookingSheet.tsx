@@ -175,7 +175,7 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
                     <div className="fld w2"><label>Kako da vas podsetimo dan pre termina?</label>
                       <div style={{ display: "flex", gap: ".4rem" }}>{(["viber", "sms", "email"] as const).map((c) => <button key={c} className={`chip ${remind === c ? "on" : ""}`} onClick={() => setRemind(c)} style={{ height: "2.4rem", padding: "0 1rem" }}>{c === "viber" ? "Viber" : c === "sms" ? "SMS" : "Email"}</button>)}</div></div>
                     <button className="box w2" onClick={() => setPseudo(!pseudo)} aria-pressed={pseudo}><span className={`sw ${pseudo ? "on" : ""}`} /><span><b>Zakaži pod pseudonimom</b><small>Za preglede kod kojih želite punu diskreciju.</small></span></button>
-                    <label className="box w2"><input type="file" hidden accept=".pdf,image/*" onChange={(e) => e.target.files?.[0] && setFile(e.target.files[0].name)} /><FileArrowUp size={22} color="var(--brand)" /><span><b>{file ?? "Priložite nalaz ili fotografiju"}</b><small>{file ? "Priloženo. Lekar ga vidi pre pregleda." : "PDF ili slika, do 10 MB. Opciono."}</small></span></label>
+                    <label className="box w2"><input type="file" className="vh-file" accept=".pdf,image/*" onChange={(e) => e.target.files?.[0] && setFile(e.target.files[0].name)} /><FileArrowUp size={22} color="var(--brand)" /><span><b>{file ?? "Priložite nalaz ili fotografiju"}</b><small>{file ? "Priloženo. Lekar ga vidi pre pregleda." : "PDF ili slika, do 10 MB. Opciono."}</small></span></label>
                   </div>
                 </>)}
               </div>

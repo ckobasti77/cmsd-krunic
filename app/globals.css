@@ -800,3 +800,22 @@ html.big .mq { font-size: clamp(30px, 3.4vw, 54px); }
 
 /* ================= a11y: dialogs, keyboard, hit areas ================= */
 .sheet, .sh-b, .drawer { overscroll-behavior: contain; }
+
+.vh-file { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.drop, .box { position: relative; }
+.drop:has(input[type="file"]:focus-visible), .box:has(input[type="file"]:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--r); }
+
+/* hit-area expansion (visuals unchanged); ::before boxes are transparent and hit-testable */
+.ribbon button::before { content: ""; position: absolute; inset: -10px; border-radius: 99px; }
+.lang button, .util .tg { position: relative; }
+.lang button::before { content: ""; position: absolute; inset: -12px -2px; border-radius: 8px; }
+.util .tg::before { content: ""; position: absolute; inset: -12px -6px; border-radius: 8px; }
+.slot .chip { position: relative; }
+.slot .chip::before { content: ""; position: absolute; inset: -5.5px -4px; border-radius: 999px; }
+.ib { position: relative; }
+.ib::before { content: ""; position: absolute; inset: -2px; border-radius: 14px; }
+.hdr .wrap > a:first-child { position: relative; }
+.hdr .wrap > a:first-child::before { content: ""; position: absolute; inset: -12px -10px; }
+.search input { align-self: stretch; }
+@media (max-width: 820px) { .btn-sm { min-height: 2.75rem; } }
+@media (prefers-reduced-motion: reduce) { .hscroll { overflow-x: auto; } }

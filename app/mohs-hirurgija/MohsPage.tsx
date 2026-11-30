@@ -125,7 +125,7 @@ export default function MohsPage() {
         </div>
       </section>
 
-      <section className="hscroll" aria-labelledby="dan-h">
+      <section className="hscroll" aria-labelledby="dan-h" role="group" tabIndex={0} aria-label="Vremenska linija: vaš dan u Centru — listajte strelicama">
         <div className="hs-track">
           <div className="hs-intro">
             <h2 id="dan-h" className="h" style={{ fontSize: "clamp(2.8rem,5vw,4.8rem)" }}>Vaš dan <em style={{ color: "var(--accent-on-ink)" }}>u Centru.</em></h2>
