@@ -3,9 +3,10 @@ import sr from "./sr";
 import en from "./en";
 import ru from "./ru";
 import de from "./de";
+import ar from "./ar";
 
 export type Copy = typeof sr;
-const RAW: Record<Lang, unknown> = { sr, en, ru, de };
+const RAW: Record<Lang, unknown> = { sr, en, ru, de, ar };
 const warn = (p: string) => { if (process.env.NODE_ENV !== "production") console.warn(`[i18n] missing key: ${p}`); };
 
 function merge<F>(base: F, over: unknown, path: string): F {

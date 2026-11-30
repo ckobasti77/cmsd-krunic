@@ -2,7 +2,8 @@ import type { Lang } from "@/app/components/UIProvider";
 
 // NB: "sr-Latn-RS", not "sr-RS" — plain sr-RS resolves to the Cyrillic CLDR
 // default in full-ICU and would render Serbian dates in Cyrillic.
-export const LOCALE_TAG: Record<Lang, string> = { sr: "sr-Latn-RS", en: "en", ru: "ru-RU", de: "de-DE" };
+// ar-u-nu-latn: Arabic month/weekday names with LATIN digits (never ٠-٩ / ۰-۹) + Gregorian.
+export const LOCALE_TAG: Record<Lang, string> = { sr: "sr-Latn-RS", en: "en", ru: "ru-RU", de: "de-DE", ar: "ar-u-nu-latn" };
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1); // lang-agnostic display caps
 const f = (lang: Lang, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(LOCALE_TAG[lang], o);
 

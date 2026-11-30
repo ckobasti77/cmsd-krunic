@@ -63,7 +63,16 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="sr" className={`${serif.variable} ${sans.variable} ${mono.variable} ${ptserif.variable} ${ptsans.variable}`}>
+    <html lang="sr" dir="ltr" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${mono.variable} ${ptserif.variable} ${ptsans.variable}`}>
+      <head>
+        {/* No-flash RTL bootstrap: restore dir/lang from localStorage before first paint.
+            Only the ar branch is needed — every other value keeps the SSR dir="ltr". */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var l=localStorage.getItem('cmsd:lang');if(l==='ar'){document.documentElement.dir='rtl';document.documentElement.lang='ar';}}catch(e){}`,
+          }}
+        />
+      </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <UIProvider>

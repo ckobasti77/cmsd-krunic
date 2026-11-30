@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CalendarBlank, Clock, List, MapPin, Phone, TextAa, Translate, X } from "@phosphor-icons/react";
-import { useUI } from "./UIProvider";
+import { useUI, LANGS } from "./UIProvider";
 import { useDialog } from "@/lib/useDialog";
 import { t } from "@/lib/i18n";
 import { CLINIC } from "@/lib/data";
@@ -52,7 +52,7 @@ export default function Header() {
         <div className="r">
           <button className="tg" onClick={toggleBig} aria-pressed={big}><TextAa size={15} /> {L.common.big}</button>
           <span className="lang"><Translate size={15} />
-            {(["sr", "en", "ru", "de"] as const).map((l) => <button key={l} className={lang === l ? "on" : ""} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}
+            {LANGS.map((l) => <button key={l} className={lang === l ? "on" : ""} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}
           </span>
         </div>
       </div></div>

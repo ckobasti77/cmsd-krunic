@@ -1,0 +1,722 @@
+import type { Sr } from "./sr";
+
+/* English copy — complete mirror of lib/copy/sr.ts (same keys, same array order,
+ * same function signatures). Register: UK-ish clinical ("tumour", "colour",
+ * "anaesthesia", "Centre"), matching the strings that came from the old i18n.ts.
+ * Terminology kept consistent across the file:
+ *   pregled → examination · dermoskopija → dermoscopy · Mohs hirurgija → Mohs surgery
+ *   tumor → tumour · ivice čiste → margins are clear · sloj → layer · uzorak → specimen
+ *   kvadrant → quadrant · zatvaranje rane → wound closure · flap/graft kept as flap/graft
+ *   mladež → mole · promena na koži → change on the skin · cenovnik → price list
+ *   Zakaži → Book · Rezerviši → Reserve · Potvrdi termin → Confirm appointment
+ * Doctor names and their Latin credential prefixes ("Prof. dr", "Spec. dr", "Prim. dr")
+ * stay as in SR (plan decision 10). Numbers and currency stay "9.000 RSD" (decision 5);
+ * only "na upit"/"od" become "on request"/"from ".
+ */
+const ar: Sr = {
+  nav: ["Healthy skin", "Aesthetics", "Mohs surgery", "Prices", "Team", "Contact"],
+  hero: {
+    h1a: "Come with a concern.", h1b: "Leave with an answer.",
+    lead: "Skin checks, dermoscopy and Mohs surgery with the team led by Prof. Aleksandar Krunić, MD, PhD, a Mohs surgeon certified by the American Board of Dermatology.",
+    c: [
+      ["I noticed a change on my skin", "1-minute check, then an exam with dermoscopy"],
+      ["I have a skin cancer diagnosis", "Mohs surgery: the tumour is removed layer by layer"],
+      ["I want fresher, healthier skin", "Botox, fillers, mesotherapy, chemical peels"],
+      ["I need a discreet exam", "STIs, also under a pseudonym"],
+    ],
+    first: "First available slot", reserve: "Reserve",
+    seal: "Micrographic (Mohs) surgery",
+    slotService: "Examination and dermoscopy ·", // price appended via fmtPrice
+    skeletonSlot: "Monday, 00 Nov · 00:00",
+    ariaIntro: "Introduction",
+    enNote: "More English content coming soon", // removed together with its JSX in B5
+  },
+  header: {
+    ribbonB: "Prototype of the new website",
+    ribbonRest: "Enigma IT · Booking here is a display only and sends no data",
+    ribbonCloseAria: "Dismiss notice",
+    homeAria: "CMSD home",
+    menuAria: "Main menu",
+    openMenuAria: "Open menu",
+    drawerAria: "Menu",
+    closeMenuAria: "Close menu",
+  },
+  common: {
+    book: "Book now", bookShort: "Book", big: "Larger text", mid: " · ", ellipsis: "…", brand: "CMSD",
+    hours: "Mon–Fri 10–20 · Sat 10–14",
+    hoursUtil: { weekdays: "Mon–Fri", wh1: "10–20", sat: "Sat", wh2: "10–14" }, // Header ribbon strip fragments
+    naUpit: "on request", od: "from ", do: "–", cenaOd: "price from",
+    call: "Call", back: "Back", nextStep: "Next",
+    layerIx: (i: number, n: number) => `Layer ${i} / ${n}`,
+    mapAria: "Map: CMSD, Požarevačka 32, Vračar",
+    mapPin: "CMSD, Požarevačka 32",
+    resultsSuffix: "res.", clearSearch: "Clear search",
+    noResults: (q: string, phone: string) => `No results for “${q}”. Message us on Viber or call ${phone}.`,
+    close: "Close",
+  },
+  toasts: {
+    bigOn: "Larger text is on.",
+    bigOff: "Larger text is off.",
+    reminder: "The reminder for your annual check-up is on (prototype).",
+    igVideo: "On the live site, an Instagram video plays here.",
+    article: "The article opens on a separate blog page.",
+  },
+  band: {
+    aria: "Certifications and facts",
+    items: [
+      ["American Board of Dermatology", "Mohs surgery"],
+      ["ICDP", "dermatopathology"],
+      ["Northwestern University", "Chicago"],
+      ["American College", "of Mohs Surgery"],
+      ["3.804+", "patients since 2024."],
+      ["7 insurance", "companies"],
+    ],
+  },
+  reviews: {
+    h2a: "What our patients",
+    h2em: "say.",
+    sum: "Selected five-star Google reviews, from the same selection the Centre shows on its own website. Move your mouse over the strip to pause it while you read.",
+    starsAria: "5 out of 5 stars",
+    google: "Google review",
+    playAria: "Start the reviews carousel",
+    pauseAria: "Pause the reviews carousel",
+    play: "Play",
+    pause: "Pause",
+    allLink: "See all reviews on Google",
+    srNote: "Reviews are in Serbian",
+  },
+  contact: {
+    h2a: "Vračar,",
+    h2em: "Požarevačka 32.",
+    lead: "Booking online is the fastest way to get a slot. If you would rather talk to someone, call us or message us on Viber, WhatsApp or Telegram.",
+    emailNote: "For reports, questions and collaboration",
+    parkB: "Parking zones and public garages nearby",
+    parkS: "At the Centre: waiting room, refreshments and Wi-Fi for companions",
+    payB: "Cash, Visa, Mastercard, DinaCard, bank transfer",
+    payS: "From abroad in EUR or USD, against a pro-forma invoice number",
+    bViber: "Viber",
+    bWhatsapp: "WhatsApp",
+    bTelegram: "Telegram",
+    bookOnline: "Book online",
+    insHeading: "Voluntary health insurance policies",
+    howTo: "How to find us",
+    giant: "Layer by layer.",
+    footCopy: (name: string) => `© 2026 ${name}, Belgrade`,
+    footProto: "Design prototype: Enigma IT",
+    footPrivacy: "Privacy",
+    toastApp: (app: string) => `On the live site this opens a ${app} chat with the Centre.`,
+  },
+  mohsPage: {
+    altEye: "Prof. dr Krunić during Mohs surgery",
+    h1Aria: "Layer by layer.",
+    h1a: "Layer",
+    h1b: "by ",
+    h1em: "layer.",
+    lead: "Mohs micrographic surgery removes skin cancer in thin layers. Every layer is examined under the microscope here in the Centre straight away, and further tissue is removed only where it is needed. Healthy skin is preserved and the scar is as small as possible.",
+    pills: ["One visit", "Local anaesthesia", "Same-day analysis", "The surgeon is also the pathologist"],
+    btnBook: "Book a consultation",
+    btnSend: "Send your biopsy report",
+    timelineAria: "Timeline: your day at the Centre — scroll with the arrow keys",
+    danA: "Your day",
+    danEm: "at the Centre.",
+    danIntro: "From arrival to wound closure, usually within a single day. Scroll through the steps.",
+    gsA: "The gold standard",
+    gsEm: "for skin cancer.",
+    gsLead: "Mohs micrographic surgery is today the standard of care for certain types of skin cancer: a high cure rate with minimal aesthetic consequences.",
+    gsCaps: [
+      "cure rate for basal cell carcinoma at first diagnosis, according to the literature",
+      "for tumours that have returned after earlier treatment",
+      "the year from which Mohs surgery has been practised in Serbia",
+      "months of subspecialty training after the dermatology specialisation",
+    ],
+    rolesAlt: "Illustrative photograph of work at the microscope",
+    rolesA: "Three roles,",
+    rolesEm: "one doctor.",
+    rolesLead: "A doctor who performs Mohs surgery is first a specialist in dermatology, and then completes subspecialty training through hundreds of cases. That is how they become qualified for three roles.",
+    roles: [
+      ["Surgeon", "Removes the cancerous part of the skin, in a thin layer and with an orientation map."],
+      ["Pathologist", "Examines the specimen under the microscope personally and marks where tumour cells remain."],
+      ["Reconstructive surgeon", "Closes the wound so that the scar is as small and as inconspicuous as possible."],
+    ],
+    indA: "When we perform",
+    indEm: "Mohs surgery.",
+    indLead: "Whether Mohs is the right choice is decided by the doctor at the examination, based on the findings and the site of the change.",
+    ind: [
+      ["Basal cell carcinoma", "The most common skin cancer. It grows slowly, but extends into deeper tissue if it is not removed completely."],
+      ["Squamous cell carcinoma", "Requires reliable removal with clear margins, which Mohs verifies immediately."],
+      ["Face, nose, ears, eyelids", "Places where every millimetre of healthy skin matters for appearance and function."],
+      ["Tumours that have returned", "After earlier treatment, when the edges of the tumour are not clear to the naked eye."],
+    ],
+    othersLabel: "Mohs is also used for rarer tumours, after specialist assessment",
+    otherT: ["Dermatofibrosarcoma protuberans", "Keratoacanthoma", "Spindle cell tumour", "Sebaceous carcinoma", "Microcystic adnexal carcinoma", "Merkel cell carcinoma", "Paget's disease", "Atypical fibroxanthoma", "Leiomyosarcoma", "Selected superficial melanomas"],
+    mapA: "The specimen map,",
+    mapEm: "quadrant by quadrant.",
+    mapLead: "The doctor divides the specimen into quadrants and records exactly where the tumour cells are. The next layer is taken only from that spot.",
+    layerTabsAria: "Specimen layers",
+    layers: [
+      { t: "Layer 1", c: "Tumour cells in quadrants II and III. The doctor marks them on the specimen map." },
+      { t: "Layer 2", c: "Only quadrant II is removed. The rest of the skin is left untouched." },
+      { t: "Layer 3", c: "The margins are clear. The wound is closed the same day." },
+    ],
+    cmpA: "Classic excision",
+    cmpAItems: ["Margins are checked on sections of the specimen", "The pathologist's report arrives afterwards", "A wider margin of healthy skin, just in case"],
+    cmpB: "Mohs surgery",
+    cmpBItems: ["The entire margin of the specimen is examined", "Result the same day, in the Centre", "Only tissue containing tumour is removed"],
+    closeA: "How the",
+    closeEm: "wound is closed.",
+    closeLead: "It depends on the site and size of the wound. In more complex cases the reconstruction is performed by our plastic or oculoplastic surgeon.",
+    close: [
+      ["Natural healing", "For smaller wounds in suitable sites."],
+      ["Linear suture", "Most wounds: excess skin from the sides is removed so that the suture lies in the plane of the skin."],
+      ["Flap", "Healthy skin from the immediate vicinity is moved across the wound."],
+      ["Graft", "Skin taken from another part of the body, for example behind the ear."],
+    ],
+    histA: "From Madison",
+    histEm: "to Vračar.",
+    histLead: "The technique originated in America almost ninety years ago. It reached Serbia in 2019, through the work of Prof. dr Krunić.",
+    hist: [
+      ["late 1930s", "Frederic E. Mohs", "The beginnings of the technique, then called chemosurgery."],
+      ["mid-1970s", "Perry Robins, NYU", "Histology of fresh frozen tissue and the first training programme for dermatologists."],
+      ["2019.", "Serbia", "Through the work of Prof. Krunić, the method is introduced in Serbia — the fourth country in Europe to recognise it officially."],
+      ["summer 2024.", "CMSD Belgrade", "The Centre for Mohs Surgery and Dermatovenereology opens in Vračar."],
+    ],
+    cenaA: "The price before",
+    cenaEm: "the first phone call.",
+    cenaLead: "The final price depends on the number of stages and on how the wound is closed. We accept cards and insurance policies.",
+    abroadB: "Patients from the region and from abroad",
+    abroadP: "They come to us from Sofia, Skopje, Bucharest, Sarajevo, Podgorica, Banja Luka and Budapest. Send your report in advance; payment is possible in EUR or USD (IBAN details), and if the procedure means you have to stay a few days, we can suggest accommodation.",
+    faq: [
+      ["Is Mohs surgery painful?", "It is performed under local anaesthesia. You stay awake, and the site of the operation is numbed."],
+      ["How long does it take?", "In most cases everything is completed within a single day: removal, analysis in the Centre and wound closure. The number of layers depends on the tumour."],
+      ["What do I need for the first appointment?", "If you have a biopsy report, send it in advance. If you do not, we start with an examination by the professor."],
+      ["What can I expect after the operation?", "Light bleeding, swelling and bruising. You receive instructions for dressings and wound care, and dates for follow-up visits."],
+      ["I am coming from abroad. How do I book?", "Send your report in advance. Prof. dr Krunić speaks English and Italian. Payment is possible in EUR or USD, and if the procedure means you have to stay a few days, we can suggest accommodation."],
+    ],
+    eduA: "The knowledge we",
+    eduEm: "pass on.",
+    eduLead: "A Mohs training programme under the mentorship of Prof. dr Aleksandar Krunić, for residents and specialists in dermatovenereology. Medical students may attend as observers.",
+    edu: [
+      ["Theory and dermatopathology", "Anatomy and histology of the skin, types of malignancy, microscopic analysis of tissue."],
+      ["Practical training", "Assisting, taking and preparing specimens, reconstruction after tumour removal."],
+      ["Working with patients and mentorship", "From diagnosis to post-operative care, case analysis and publications."],
+    ],
+    eduCta: "Send your CV",
+  },
+  booking: {
+    steps: ["Service", "Doctor", "Appointment", "Your details"],
+    sheetAria: "Appointment booking",
+    doneLabel: "Your appointment is booked",
+    close: "Close",
+    seeYou: (w: string) => `See you ${w[0].toUpperCase()}${w.slice(1)}.`,
+    protoSmall: "The reservation is a prototype display — the appointment is not actually booked and nothing has been sent to the Centre.",
+    confirmVia: (via: string) => `The confirmation is sent to ${via}. The day before your appointment we send a reminder with an “I confirm” button.`,
+    mejl: "email",
+    ticketHead: "CMSD · Vračar",
+    atTime: (x: string) => `at ${x}`,
+    pseudoLine: (name: string) => `Under the pseudonym “${name}”`,
+    polisaLabel: "Policy: ",
+    payAtCenter: "Payment at the Centre, in cash or by card",
+    protoBig: "Prototype: this is a demonstration of the interface. The appointment is not booked, no data has been sent and no record is stored.",
+    addToCal: "Add to calendar",
+    backToSite: "Back to the site",
+    step0H: "What would you like to book?",
+    noteSep: " · ",
+    step1H: "With which doctor?",
+    firstTerm: (day: string, date: number, time: string) => ` · first slot ${day} ${date} at ${time}`,
+    step2H: "Choose a time",
+    takenAria: (x: string) => `${x}, booked`,
+    satNote: "On Saturdays we work from 10 to 14. ",
+    strikeNote: "Struck-through slots are already taken.",
+    step3H: "Only your details left",
+    fPseudo: "Pseudonym",
+    fName: "Full name",
+    phPseudo: "e.g. Luka",
+    phName: "e.g. Milica Stanojević",
+    errName: (what: string) => `Please enter ${what}.`,
+    errWhatPseudo: "a pseudonym",
+    errWhatName: "your full name",
+    fPhone: "Phone",
+    phPhone: "064 123 45 67",
+    errPhone: "Please enter a phone number so that we can send the confirmation.",
+    fEmail: "Email (optional)",
+    phEmail: "name@example.com",
+    fIns: "Insurance (optional)",
+    noInsurance: "No insurance",
+    insHint: "Before your appointment, call your insurer's contact centre to obtain approval.",
+    remindQ: "How should we remind you the day before your appointment?",
+    pseudoB: "Book under a pseudonym",
+    pseudoS: "For examinations where you want full discretion.",
+    fileB: "Attach a report or a photograph",
+    fileSAttached: "Attached — in the prototype the file stays on your device and is not sent.",
+    fileSHint: "PDF or image, up to 10 MB. Optional.",
+    consentA: "By sending, you agree to the processing of your data — ",
+    consentLink: "prototype terms",
+    sumTitle: "Your appointment",
+    sumSvc: "Service",
+    byArrangement: "duration to be agreed",
+    notSelectedFem: "not selected",
+    sumDoc: "Doctor",
+    notSelectedMasc: "not selected",
+    sumDate: "Date",
+    locShort: "Vračar, Belgrade",
+    quizLabel: "Answers from the test",
+    attachLabel: "Attachment",
+    sumPrice: "Price",
+    noPrice: "—",
+    back: "Back",
+    next: "Next",
+    confirm: "Confirm appointment",
+    icsSummary: (n: string) => `CMSD – ${n}`,
+  },
+  legal: {
+    privacy: {
+      title: "Privacy",
+      lead: "Short and honest: what this website prototype does with your data — and what it does not.",
+      blocks: [
+        ["What the booking form asks for.", " Full name (or a pseudonym), phone number, optionally email and the name of your insurer, and optionally a PDF or photograph of a report."],
+        ["What happens to that data in the prototype.", " Nothing. This prototype sends nothing and stores nothing: your data stays in your browser until you close the page, the file you choose stays on your device and is not uploaded, and the slots shown are a demonstration, not a real schedule."],
+        // TODO(owner): add the name of the institution, its PIB and company registration number when the real site goes live; do not invent them.
+        ["The real site.", " Before launch we will publish a full privacy policy with all of the data controller's details — registered office, PIB and company registration number — and the legal basis for processing health data."],
+      ],
+      askLabel: "Data requests and questions.",
+      askA: " Write to ",
+      askB: " or call ",
+      askC: " — we respond as we would to any request about personal data.",
+    },
+  },
+  alt: {
+    hero: "Prof. dr Krunić analysing a specimen under the microscope",
+    moles: "Illustrative photograph of a mole on a person's back",
+    beautyImg: (name: string) => `Illustrative photograph: ${name}`,
+    profLab: "Prof. dr Aleksandar Krunić in the laboratory",
+  },
+  // data-side copy (A5): lifted byte-for-byte from lib/data.ts
+  team: {
+    docs: {
+      ak: {
+        n: "Prof. dr Aleksandar Krunić",
+        short: "Prof. dr Krunić",
+        r: "Centre founder · dermatovenereology · Mohs micrographic surgery",
+      },
+      ma: {
+        n: "Spec. dr med. Mohammed Alaaraj",
+        short: "Dr Alaaraj",
+        r: "Dermatovenereologist",
+      },
+      md: {
+        n: "Dr Marko Demenj",
+        short: "Dr Demenj",
+        r: "Specialist in dermatovenereology",
+      },
+      zz: {
+        n: "Prim. mr sci. med. Zoran Žikić",
+        short: "Prim. dr Žikić",
+        r: "Ophthalmologist · oculoplastic and reconstructive surgeon",
+      },
+    },
+    h2a: "Who examines",
+    h2em: "you.",
+    lead: "The doctor who operates is also the doctor who looks at the specimen under the microscope. That is why, with Mohs surgery, the analysis result is known the same day, while you are still in the Centre.",
+    others: {
+      ma: "Specialisation at the Clinic for Dermatovenereology, Faculty of Medicine in Belgrade. Aesthetics and lasers; at CMSD he continues his Mohs surgery training with Prof. Krunić.",
+      md: "Specialist in dermatovenereology. Examination of skin, hair and nails, dermoscopy of moles and treatment of chronic skin conditions.",
+      zz: "Blepharoplasty of the upper and lower eyelids, and reconstruction after tumour removal in the eye area.",
+    },
+    stats: [
+      "years Prof. Krunić has practised Mohs surgery, accredited by the American College of Mohs Surgery",
+      "the year from which Mohs surgery has been practised in Serbia, through his work",
+      "the summer in which the Centre for Mohs Surgery and Dermatovenereology was founded",
+      "doctors: dermatovenereologists, a Mohs surgeon and an oculoplastic surgeon",
+    ],
+    founder: "Centre founder · Mohs surgeon",
+    certs: [
+      ["American Board of Dermatology", "Certificate in micrographic (Mohs) surgery, valid until 2033."],
+      ["American College of Mohs Surgery", "Accredited Mohs surgeon for more than 20 years; lecturer at the ESMS, EADV and SSDV congresses"],
+      ["ICDP dermatopathology", "Special qualification of the International Committee for Dermatopathology"],
+      ["Northwestern University, Chicago", "Lectures and practical teaching; mentor of the Mohs training programme at CMSD"],
+    ],
+    profBtn: "Professorial examination",
+    freeTerms: "Available slots",
+    missionA: "That every patient receives the attention, expertise and quality of care we would want",
+    missionEm: "for our own family.",
+  },
+  services: {
+    items: {
+      dermo: {
+        g: "Examinations",
+        n: "Examination and dermoscopy",
+        d: "30 min",
+      },
+      spec: {
+        g: "Examinations",
+        n: "Specialist dermatovenereology examination",
+        d: "30 min",
+      },
+      prof: {
+        g: "Examinations",
+        n: "Professorial dermatovenereology examination",
+        d: "40 min",
+      },
+      krio: {
+        g: "Examinations",
+        n: "Cryotherapy (up to 5 lesions)",
+        d: "15 min",
+      },
+      diskretno: {
+        g: "Discreet",
+        n: "Examination for sexually transmitted infections",
+        d: "30 min",
+      },
+      mohs: {
+        g: "Mohs surgery",
+        n: "Mohs surgery consultation",
+        d: "40 min",
+        note: "at the price of the professorial examination",
+      },
+      botox2: {
+        g: "Aesthetics",
+        n: "Botox for the face, 2 areas",
+        d: "15 min",
+      },
+      filer: {
+        g: "Aesthetics",
+        n: "Hyaluronic acid fillers 1 mL",
+        d: "30 min",
+      },
+      piling: {
+        g: "Aesthetics",
+        n: "Chemical peel TCA 20%/30%",
+        d: "30 min",
+      },
+      blefg: {
+        g: "Eyelids",
+        n: "Blepharoplasty (upper eyelids)",
+        d: "to be agreed",
+      },
+      blef: {
+        g: "Eyelids",
+        n: "Blepharoplasty consultation",
+        d: "30 min",
+        note: "we confirm the price by phone",
+      },
+    },
+  },
+  prices: {
+    allLabel: "All",
+    h2a: "Around 70 services,",
+    h2em: "found in a second.",
+    validFrom: (insurers: string) => `All prices are in dinars and apply from 1 December 2024. Payment in cash, by Visa, Mastercard and DinaCard, or with an insurance policy: ${insurers}.`,
+    catsAria: "Areas",
+    searchPh: "Search: botox, mole, nail, biopsy…",
+    searchAria: "Search the price list",
+    noResults: (q: string, phone: string) => `No results for “${q}”. Message us on Viber or call ${phone}.`,
+    groups: {
+      mohs: {
+        name: "Mohs surgery",
+        items: ["Mohs surgery, tumour stage I", "Each further tumour stage", "Price per block", "Primary closure", "Flap/graft closure", "Excision of BCC/SCC", "Excision of BCC/SCC with flap/graft closure"],
+      },
+      pregledi: {
+        name: "Examinations",
+        items: ["Specialist dermatovenereology examination", "Follow-up specialist examination", "Dermoscopy", "Examination and dermoscopy", "Professorial dermatovenereology examination", "Professorial follow-up examination", "Home visit"],
+      },
+      benigne: {
+        name: "Benign lesions",
+        items: ["Intralesional Kenalog application", "Bleomycin injection into the lesion", "Cryotherapy (up to 5 lesions)", "Cryotherapy (10 or more lesions)", "Removal of keratoses with radio waves, up to 0.5 cm", "Removal of keratoses with radio waves, 0.5–1 cm", "Removal of keratoses with radio waves, over 1 cm", "Removal of soft fibromas (per area)", "Removal of condylomata (anogenital area)", "Anoscopy", "Podophyllin therapy", "Removal of warts by cryotherapy", "Removal of molluscum contagiosum", "Excision of benign lesions (body)", "Excision of benign lesions (face)", "Repair of ectropion"],
+      },
+      estetska: {
+        name: "Aesthetic dermatology",
+        items: ["Multivitamin mesotherapy", "Scalp mesotherapy", "Redermalisation with polynucleotides (per treatment)", "Redermalisation with polynucleotides (4 treatments)", "Hyaluronic acid fillers 1 mL", "Botox for the face, 1 area", "Botox for the face, 2 areas", "Botox for the face, 3 areas", "Botox for excessive sweating (palms/soles)", "Botox injection for excessive sweating", "Chemical peel with salicylic acid", "Chemical peel TCA 20%/30%", "Liquid nitrogen peel", "Removal of capillaries, face, small area", "Removal of capillaries, face, larger area", "PRP treatment"],
+      },
+      blef: {
+        name: "Blepharoplasty",
+        items: ["Blepharoplasty (upper eyelids)", "Blepharoplasty (lower eyelids)", "Blepharoplasty (both eyelids)"],
+      },
+      intervencije: {
+        name: "Procedures and biopsy",
+        items: ["Biopsy", "Histopathology examination", "Punch excision", "Shave excision", "Minor surgical procedure", "Major surgical procedure", "Sclerotherapy (1 leg)", "Sclerotherapy (both legs)", "Incision", "Punch biopsy"],
+      },
+      nokti: {
+        name: "Nails and other",
+        items: ["Removal of an ingrown nail", "Excision of the nail and the nail matrix", "Removal of a corn/callus under local anaesthesia", "Subcutaneous/intramuscular injection", "Infusion", "Intravenous injection", "Wound dressing", "Tick removal"],
+      },
+    },
+  },
+  beauty: {
+    h2a: "A clear price",
+    h2em: "before you ask.",
+    lead: "Hydration, texture, volume and eyelid correction, after a specialist assessment. Choose a treatment and immediately see the price and the first available slot.",
+    tabsAria: "Treatments",
+    fRadi: "Performed by",
+    fPrvi: "First slot",
+    chooseOpt: "Choose an option",
+    cena: "Price",
+    remB: "Remind me about the next treatment",
+    remS: "We get in touch on Viber as the time approaches.",
+    pick: {
+      botoks: "Botox for the face, ",
+      redermalizacija: "Redermalisation, ",
+      blef: "Blepharoplasty, ",
+      dMid: "30–45 min",
+      blefNote: "an examination is required before the procedure",
+    },
+    botoks: {
+      k: "Botox",
+      h: "Expression lines, without surgery.",
+      p: "Botox relaxes the muscles that create lines on the forehead, between the eyebrows and around the eyes. The treatment is performed by a dermatologist, in the clinic.",
+      f: [
+          ["Duration", "10–15 min"],
+          ["Effect", "up to 3 months"]
+        ],
+      doc: "Spec. dr Alaaraj",
+      o: [
+          ["1 area", "e.g. forehead"],
+          ["2 areas", "forehead and between the eyebrows"],
+          ["3 areas", "forehead, between the eyebrows, around the eyes"],
+          ["Excessive sweating", "palms or soles"]
+        ],
+    },
+    fileri: {
+      k: "Fillers",
+      h: "Volume and contour, naturally.",
+      p: "Hyaluronic acid restores volume to the lips and cheeks and softens deeper lines.",
+      f: [
+          ["Amount", "1 mL each"]
+        ],
+      doc: "Spec. dr Alaaraj",
+      o: [
+          ["Hyaluronic acid fillers", "1 mL"]
+        ],
+    },
+    mezoterapija: {
+      k: "Mesotherapy",
+      h: "Vitamins where the skin needs them.",
+      p: "Micro-injections of vitamins and minerals for fresher facial skin or stronger hair.",
+      f: [
+          ["For", "face or hair"]
+        ],
+      doc: "Spec. dr Alaaraj",
+      o: [
+          ["Multivitamin mesotherapy", "face"],
+          ["Scalp mesotherapy", "hair"]
+        ],
+    },
+    piling: {
+      k: "Chemical peel",
+      h: "Even tone, fewer dark spots.",
+      p: "Controlled removal of the surface layer of skin, for an even skin tone, acne and dark spots.",
+      f: [
+          ["Types", "salicylic, TCA, liquid nitrogen"]
+        ],
+      doc: "Spec. dr Alaaraj",
+      o: [
+          ["Salicylic acid peel", "milder"],
+          ["Chemical peel TCA 20%/30%", "deeper"],
+          ["Liquid nitrogen peel", "localised"]
+        ],
+    },
+    prp: {
+      k: "PRP",
+      h: "Your own plasma for skin and hair.",
+      p: "Platelet-rich plasma, for the face, neck, décolleté or hair, with or without added vitamins and hyaluronic acid.",
+      f: [
+          ["For", "face, neck, décolleté, hair"]
+        ],
+      doc: "Spec. dr Alaaraj",
+      o: [
+          ["PRP treatment", "depending on the area"]
+        ],
+    },
+    redermalizacija: {
+      k: "Redermalisation",
+      h: "Renewal of the skin from within.",
+      p: "Polynucleotides stimulate the renewal and elasticity of the skin. A course of treatments gives the best result.",
+      f: [
+          ["Course", "4 treatments"]
+        ],
+      doc: "Spec. dr Alaaraj",
+      o: [
+          ["Per treatment", "1 treatment"],
+          ["Package", "4 treatments"]
+        ],
+    },
+    blefaroplastika: {
+      k: "Blepharoplasty",
+      h: "A rested look, without excess skin.",
+      p: "Surgical correction of the upper and lower eyelids. It is performed by an oculoplastic surgeon, after an examination and an agreement on expectations.",
+      f: [
+          ["Eyelids", "upper, lower or both"]
+        ],
+      doc: "Prim. dr Žikić",
+      o: [
+          ["Upper eyelids", "blepharoplasty"],
+          ["Lower eyelids", "blepharoplasty"],
+          ["Both eyelids", "upper and lower"]
+        ],
+    },
+  },
+  zdrava: {
+    h2a: "A change on your skin?",
+    h2em: "Don't delay the examination.",
+    lead: "Answer six questions. If an examination is needed, you immediately see available slots. No forms and no waiting for a call.",
+    rows: [
+      { h: "Examination and dermoscopy", p: "Examination of the whole skin and of moles with a dermatoscope. Recommendation: once a year." },
+      { h: "Professorial examination", p: "Dermatovenereology examination with Prof. dr Aleksandar Krunić." },
+      { h: "Cryotherapy", p: "Removal of warts and keratoses by freezing, up to 5 changes." },
+      { h: "Discreet examination", p: "Sexually transmitted infections, with full discretion and the option of a pseudonym." },
+    ],
+    title: "Skin change test",
+    done: "Done",
+    back: "Previous question",
+    disclaimer: "The test does not replace an examination, but it helps you avoid putting one off.",
+    result: "Result",
+    riskHigh: "We recommend booking a preventive examination with a dermatologist.",
+    riskLow: "Your skin is in good condition at the moment, but keep an eye on any changes.",
+    riskHighBody: (price: string) => `A doctor should look at the change with a dermatoscope. The examination and dermoscopy take about 30 minutes and cost ${price}.`,
+    riskLowBody: "For a mole check, once a year is usually enough. We can remind you.",
+    freeSlots: "First available slots",
+    photoHint: "Add a photograph of the change (optional). The doctor sees it before the examination.",
+    photoAttached: (name: string) => `${name} · attached`,
+    otherTime: "Another time",
+    retry: "Take the test again",
+    remindBtn: "Remind me in 12 months",
+    bookAnyway: "Book an examination anyway",
+    noRisk: "no risky answers",
+    moreLine: "As well as this: condylomata, hair and nail conditions, removal of keratoses and fibromas, biopsy with histopathology, and home visits.",
+    moreLink: "Full price list",
+    quiz: {
+      questions: ["Do you have a new change on your skin?", "Does that change alter over time?", "Does it bleed?", "Does the change cause any pain or itching?", "Have you had changes like this before?", "Does anyone in your family have, or have they had, a similar change on the skin?"],
+      tags: ["new", "changing", "bleeding", "pain or itching", "previous changes", "family"],
+      yes: "Yes",
+      no: "No",
+    },
+  },
+  mohs: {
+    h2a: "The tumour is removed layer by layer, until the microscope confirms",
+    h2em: "that it is clear.",
+    lead: "Mohs surgery for basal cell and squamous cell carcinoma, especially on the face, nose, ears and eyelids. The doctor who operates examines the specimen personally, so healthy skin is preserved and the scar stays as small as possible.",
+    caps: [
+      ["Layer 1 · tumour cells in quadrants II and III", "The doctor marks them on the specimen map."],
+      ["Layer 2 · only quadrant II is removed", "The rest of the skin is left untouched."],
+      ["Layer 3 · the margins are clear", "The wound is closed the same day."],
+    ],
+    ptable: ["Mohs surgery, tumour stage I", "Each further stage", "Primary closure", "Flap/graft closure"],
+    abroad: "Coming from abroad? Write to us in English, Russian or German.",
+    moreLink: "All about Mohs surgery",
+    mapAria: "Specimen map by quadrants",
+    drop: {
+      q: "Do you have a biopsy report?",
+      ready: "The report is ready. In the prototype the file stays on your device — nothing is sent. Choose a slot for a consultation with the professor.",
+      short: "Drag a PDF or an image here.",
+      long: "Drag a PDF or an image here. We will get back to you with a proposed slot for a consultation with the professor.",
+      pickBtn: "Choose a slot",
+      pickFile: "Choose a file",
+    },
+    steps: [
+        {
+          t: "Preparation",
+          d: "The doctor marks the change and gives local anaesthesia. You are awake and feel no pain.",
+          time: "arrival",
+        },
+        {
+          t: "First layer",
+          d: "The visible part of the tumour is removed, with a thin layer of skin around it.",
+          time: "removal",
+        },
+        {
+          t: "Microscope",
+          d: "The specimen is frozen and examined immediately, in the Centre. You wait comfortably.",
+          time: "analysis",
+        },
+        {
+          t: "Only where needed",
+          d: "If a tumour cell remains, a layer is removed only from that spot on the map.",
+          time: "repeated",
+        },
+        {
+          t: "Closure",
+          d: "The wound is closed with sutures or with a reconstruction. Follow-up as agreed.",
+          time: "same day",
+        }
+      ],
+  },
+  knowledge: {
+    h2a: "The questions you ask us,",
+    h2em: "answers from our doctors.",
+    leadA: "Short video answers from Instagram ",
+    leadIg: "@cmsd_dr_krunic_beograd",
+    leadB: " and articles by our doctors, linked to the services.",
+    reels: ["Myths", "How to tell", "Small changes", "PRP"],
+    videoAria: (title: string, ep: string) => `Video: ${title} ${ep}`,
+    faqTitle: "Frequently asked questions",
+    answersCount: "32 answers",
+    faqFirstQ: "When is the first available slot?",
+    faqFirstA: (day: string, time: string) => `At the moment: ${day} at ${time}. You can see available slots for every service and every doctor while booking, and reserve one straight away.`,
+    faqFirstAFallback: "You can see available slots while booking.",
+    faq: [
+        ["Do you work on Saturdays?", "Yes, from 10 to 14. On Saturdays we can arrange examinations, treatments, wound dressings and application of therapy. On weekdays we work from 10 to 20."],
+        ["Can I use private health insurance?", "CMSD works with the insurers Uniqa, Wiener Städtische, DDOR, Triglav, Milenijum, Globos and Sava. Before you book, check the cover and the approval with your insurer."],
+        ["How can I pay for a service?", "In cash, by Visa, Mastercard and DinaCard, by bank transfer, with an insurance policy, or by payment from abroad in EUR or USD."],
+        ["Are home visits possible?", "Yes. The type of service, the date and the time are agreed in advance with a dermatovenereologist. A home visit costs 15.000 RSD."],
+        ["How often should examinations be scheduled?", "An annual examination is an opportunity for a routine check of your skin. We adjust the frequency to your risk, and new symptoms are a reason for an earlier visit."],
+        ["Do you perform skin biopsies?", "Yes. The sample is taken under local anaesthesia and analysed for a more precise diagnosis and choice of therapy."],
+        ["Can acne appear after puberty as well?", "Yes. During the examination we consider hormonal factors, stress, habits and skincare products. Acne scars can also be treated, among other things with mesotherapy."],
+        ["Can a companion wait at the centre?", "Yes — a waiting room, refreshments and Wi-Fi are available."],
+        ["Is there parking nearby?", "The area has regulated parking zones and public car parks or garages."]
+      ],
+    articles: [
+        {
+          c: "Aesthetics",
+          k: "Anti-ageing",
+          t: "5 treatments for younger-looking skin without surgery",
+        },
+        {
+          c: "Healthy skin",
+          k: "Prevention",
+          t: "How to choose the best sunscreen for your skin type",
+        },
+        {
+          c: "Healthy skin",
+          k: "Skincare",
+          t: "The best habits for caring for sensitive skin, recommended by a dermatologist",
+        }
+      ],
+  },
+  abcde: {
+    h2a: "Melanoma is caught",
+    h2em: "early.",
+    lead: "Dermoscopic examination of moles and monitoring of changes serve the early detection of melanoma. The ABCDE rule helps you know what to show the doctor.",
+    lensFree: "Dermoscope · 2.6× magnification",
+    note: "Melanoma can also be smaller than 6 mm. If you notice a new change, or a change in an existing mole, show it to a dermatologist.",
+    btnQuiz: "Take the 6-question test",
+    items: [
+        {
+          l: "A",
+          t: "Asymmetry",
+          d: "Halves of the change are not the same.",
+        },
+        {
+          l: "B",
+          t: "Border",
+          d: "Irregular, notched or ill-defined edges.",
+        },
+        {
+          l: "C",
+          t: "Colour",
+          d: "Several shades in the same change: brown, black, red.",
+        },
+        {
+          l: "D",
+          t: "Diameter",
+          d: "Often larger than 6 mm, but melanoma can be smaller.",
+        },
+        {
+          l: "E",
+          t: "Evolution",
+          d: "A change in size, shape or colour over time.",
+        }
+      ],
+  },
+  // band, reviews, contact, booking, mohsPage, legal, alt + the chrome keys of
+  // zdrava/abcde/mohs/beauty/prices/team/knowledge — mirrored from lib/copy/sr.ts.
+} satisfies Sr;
+export default ar;
