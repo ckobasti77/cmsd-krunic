@@ -5,6 +5,8 @@ import UIProvider from "./components/UIProvider";
 import Header from "./components/Header";
 import LangView from "./components/LangView";
 import Motion from "./components/Motion";
+import TextRevealGlobal from "@/lib/textReveal";
+import { TEXT_REVEAL_CSS, TEXT_REVEAL_NOSCRIPT_CSS } from "@/constants/textRevealConfig";
 import { CLINIC } from "@/lib/data";
 
 const serif = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin", "latin-ext"], weight: "400", style: ["normal", "italic"] });
@@ -75,6 +77,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: `try{var l=localStorage.getItem('cmsd:lang');if(l==='ar'){document.documentElement.dir='rtl';document.documentElement.lang='ar';}}catch(e){}`,
           }}
         />
+        {/* Text-reveal hiding CSS (compiled from constants/textRevealConfig.ts):
+            copy is opacity:0 before first paint; media-gated for reduced motion;
+            elements carrying [data-reveal-state] are always visible; the
+            noscript block below makes everything visible without JS. */}
+        <style id="text-reveal-css" dangerouslySetInnerHTML={{ __html: TEXT_REVEAL_CSS }} />
+        <noscript><style dangerouslySetInnerHTML={{ __html: TEXT_REVEAL_NOSCRIPT_CSS }} /></noscript>
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -82,6 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Motion />
           <Header />
           <main><LangView>{children}</LangView></main>
+          <TextRevealGlobal />
         </UIProvider>
       </body>
     </html>

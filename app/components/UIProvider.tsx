@@ -2,6 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { Info } from "@phosphor-icons/react";
 import type { Service } from "@/lib/data";
+import { restoreAll } from "@/lib/textReveal";
 import BookingSheet, { type BookingOpts } from "./BookingSheet";
 
 export type Lang = "sr" | "en" | "ru" | "de" | "ar";
@@ -26,6 +27,12 @@ export default function UIProvider({ children }: { children: React.ReactNode }) 
   // LangView remounts children, and child useGSAP effects run BEFORE parent effects —
   // if dir is set in a useEffect here, entrance animations read a stale dir on switch.
   const setLang = useCallback((l: Lang) => {
+    // TEXT-REVEAL CONTRACT (#1 failure mode): merge every split copy back into
+    // whole text nodes SYNCHRONOUSLY before the state update, so React re-renders
+    // whole nodes (a pending reveal-word span surviving a text swap strands the
+    // old text in a span and mixes languages). The MutationObserver rescan then
+    // re-reveals in-viewport copy word-by-word after the commit.
+    restoreAll();
     setLangS(l);
     try { localStorage.setItem("cmsd:lang", l); } catch {}
     const el = document.documentElement;

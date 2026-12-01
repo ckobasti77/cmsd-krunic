@@ -32,6 +32,7 @@ export default function Header() {
     ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
     return () => io.disconnect();
   }, [path]);
+  useEffect(() => { window.dispatchEvent(new Event("cmsd:route")); }, [path]); // text-reveal rescan (belt-and-braces vs MutationObserver)
   useDialog(drawerRef, drawer, () => setDrawer(false));
 
   const toggleBig = () => {
