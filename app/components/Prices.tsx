@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useRef, useState } from "react";
 import { MagnifyingGlass, X } from "@phosphor-icons/react";
-import { Flip, gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { Flip, gsap, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import { CAT_KEYS, CLINIC, PRICE_META, type CatKey, type DocKey } from "@/lib/data";
 import { t, fmtPrice } from "@/lib/i18n";
@@ -24,14 +24,9 @@ export default function Prices() {
   const capture = () => { if (list.current) flip.current = Flip.getState(list.current.querySelectorAll(".pr3")); };
   useGSAP(() => {
     if (!flip.current) return;
-    Flip.from(flip.current, { duration: 0.55, ease: "expo.out", absolute: false, onEnter: (els) => gsap.fromTo(els, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.015 }), onLeave: (els) => gsap.to(els, { autoAlpha: 0, duration: 0.2 }) });
+    Flip.from(flip.current, { duration: 0.55, ease: "expo.out", absolute: false, onEnter: (els) => gsap.fromTo(els, { y: 12 }, { y: 0, duration: 0.5, stagger: 0.015 }) });
     flip.current = null;
   }, { scope: list, dependencies: [cat] });
-  useGSAP(() => {
-    const split = SplitText.create("#cene .h2", { type: "lines", mask: "lines" });
-    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: root.current, start: "top 78%" } });
-    return () => split.revert();
-  }, { scope: root });
 
   const hl = (n: string) => {
     if (!nq) return n;

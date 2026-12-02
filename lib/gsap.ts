@@ -1,12 +1,11 @@
 "use client";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { Flip } from "gsap/Flip";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText, DrawSVGPlugin, Flip);
+gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin, Flip);
 gsap.defaults({ ease: "expo.out", duration: 1.1 });
 
 /*
@@ -77,7 +76,7 @@ if (!g.__safeFrom) {
   };
 }
 
-export { gsap, ScrollTrigger, SplitText, DrawSVGPlugin, Flip, useGSAP };
+export { gsap, ScrollTrigger, DrawSVGPlugin, Flip, useGSAP };
 
 // Entrance x-offsets must mirror in RTL. Safe to read here because setLang flips
 // documentElement.dir synchronously (T1.2) before LangView remounts the children.

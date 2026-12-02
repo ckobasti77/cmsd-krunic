@@ -6,6 +6,34 @@ import { TEXT_REVEAL, candidateSelector, skipSelector, OFF_SELECTOR, COUNTER_SEL
 export const isReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// ---- locale-switch hold -------------------------------------------------------
+// setLang mutates documentElement.lang synchronously, then commits the swap.
+// The contract's strict window (~+250ms after a switch) must contain ZERO
+// .reveal-word: the text stays whole while the new locale paints, then
+// re-reveals. Module-scope clock so EVERY splitter — the engine scan and the
+// case-2 Hero/Mohs effects that run at commit — obeys the same hold.
+const HOLD_MS = 400;
+// Canonical hold clock on `window`, NOT a module global: dev-mode bundlers
+// (Turbopack) can ship this module twice across chunks, and then the clock
+// armed by the runtime and the clock read by Hero/Mohs are different copies.
+const holdGet = (): number => (window as unknown as { __cmsdLangHold?: number }).__cmsdLangHold || 0;
+const holdSet = (v: number) => { (window as unknown as { __cmsdLangHold?: number }).__cmsdLangHold = v; };
+export const langHoldRemaining = () => (typeof window === "undefined" ? 0 : Math.max(0, holdGet() - performance.now()));
+/** Run `run` once the hold is over (immediately if none). Returns a cancel fn. */
+export function afterLangHold(run: () => void): () => void {
+  const ms = langHoldRemaining();
+  if (ms <= 0) { run(); return () => {}; }
+  const id = window.setTimeout(run, ms);
+  return () => window.clearTimeout(id);
+}
+function installLangWatch(): void {
+  const el = document.documentElement;
+  let seen = el.lang;
+  new MutationObserver(() => {
+    if (el.lang !== seen) { seen = el.lang; holdSet(performance.now() + HOLD_MS); }
+  }).observe(el, { attributes: true, attributeFilter: ["lang"] });
+}
+
 /**
  * Split el's text IN PLACE into inline word spans. The ORIGINAL text node is
  * MOVED into the first word span of each text run — never cloned — so React
@@ -35,7 +63,7 @@ export function splitWords(el: HTMLElement): HTMLElement[] {
       if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); continue; }
       const w = document.createElement("span");
       w.className = "reveal-word";
-      if (!originalPlaced) { w.appendChild(t); originalPlaced = true; } // MOVE the original node
+      if (!originalPlaced) { t.nodeValue = part; w.appendChild(t); originalPlaced = true; } // MOVE (and shrink) the original node
       else w.appendChild(document.createTextNode(part));
       frag.appendChild(w);
     }
@@ -119,36 +147,70 @@ export default function TextRevealGlobal() {
 
 function TextRevealRuntime() {
   useEffect(() => {
-    if (isReducedMotion()) return; // no split, no observer; CSS never hides
-    let io: IntersectionObserver | null = null;
+    installLangWatch(); // module clock feeds every splitter, reduced-motion too
+    if (isReducedMotion()) return; // no split, no gate; CSS never hides
+    // Deterministic gate, NO IntersectionObserver: ancestor clip-path wipes
+    // (e.g. gsap.from(".check", {clipPath}) ) starve IO — a word clipped out
+    // never reports intersecting — and fast scrolls can outrun the wipe,
+    // leaving copy hidden forever. A rect check against the enter line cannot
+    // lie: getBoundingClientRect ignores clipping and tweens.
     let raf = 0;
+    let holdTimer = 0;
+    const waiting = new Set<HTMLElement>();
+    // Strict window after a locale switch: text stays whole, claims/reveals
+    // pause, one scan is armed for the moment the hold expires.
+    const armHold = () => {
+      const remaining = langHoldRemaining();
+      if (remaining <= 0) return false;
+      if (!holdTimer) holdTimer = window.setTimeout(() => { holdTimer = 0; schedule(true); }, remaining + 50);
+      return true;
+    };
+    const linePassed = (el: HTMLElement) => {
+      const r = el.getBoundingClientRect();
+      if (r.height <= 0) return false;
+      // at max scroll, content stranded below the enter line can never "pass"
+      // it — reveal it instead of hiding it forever
+      const atDocBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      return atDocBottom || r.top < window.innerHeight * (1 - TEXT_REVEAL.enterRatio);
+    };
+    const checkWaiting = () => {
+      if (armHold()) return;
+      for (const el of Array.from(waiting)) {
+        if (!el.isConnected) { waiting.delete(el); continue; }
+        if (linePassed(el)) { waiting.delete(el); reveal(el); }
+      }
+    };
     const scan = () => {
-      io ??= new IntersectionObserver(
-        (entries) => entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          io!.unobserve(e.target);
-          reveal(e.target as HTMLElement);
-        }),
-        { rootMargin: `0px 0px -${Math.round(TEXT_REVEAL.enterRatio * 100)}% 0px` },
-      );
+      if (armHold()) return;
+      checkWaiting();
       document.querySelectorAll<HTMLElement>(candidateSelector).forEach((el) => {
-        if (el.hasAttribute("data-reveal-state")) return;
+        if (el.hasAttribute("data-reveal-state") || waiting.has(el)) return;
         if (el.closest("[data-reveal-state]")) return; // an ancestor already owns this text
         if (el.closest(OFF_SELECTOR) || el.closest(skipSelector) || el.matches(skipSelector)) return;
         if (el.closest(".reveal-word")) return;
         if (!(el.textContent || "").trim()) return;
-        io!.observe(el); // each candidate fires ONCE (unobserve on hit)
+        if (linePassed(el)) reveal(el);
+        else waiting.add(el);
       });
     };
-    const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(scan); };
-    schedule();
-    const mo = new MutationObserver(schedule); // LangView remounts, route changes, slots
+    // scroll: only re-check the (small) waiting set; DOM mutations/routes: full scan
+    const schedule = (full: boolean) => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => { raf = 0; if (full) scan(); else checkWaiting(); });
+    };
+    const onScroll = () => schedule(false);
+    const onFull = () => schedule(true);
+    schedule(true);
+    const mo = new MutationObserver(onFull); // LangView remounts, route changes, slots
     mo.observe(document.body, { childList: true, subtree: true });
-    const onRoute = () => schedule();
-    window.addEventListener("cmsd:route", onRoute); // fired by Header
+    window.addEventListener("cmsd:route", onFull); // fired by Header
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      mo.disconnect(); io?.disconnect(); cancelAnimationFrame(raf);
-      window.removeEventListener("cmsd:route", onRoute);
+      mo.disconnect(); cancelAnimationFrame(raf); clearTimeout(holdTimer); waiting.clear();
+      window.removeEventListener("cmsd:route", onFull);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
   return null;

@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, MagnifyingGlass } from "@phosphor-icons/react";
-import { gsap, SplitText, useGSAP, dirX } from "@/lib/gsap";
+import { gsap, useGSAP, dirX } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import { ABCDE_META, MOLES, SERVICE_META } from "@/lib/data";
 import { t, fmtPrice } from "@/lib/i18n";
@@ -31,10 +31,8 @@ export default function Abcde() {
   }, [place]);
 
   useGSAP(() => {
-    const split = SplitText.create("#melanom .h2", { type: "lines", mask: "lines" });
-    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: root.current, start: "top 78%" } });
     gsap.from(".ab-ph", { clipPath: "inset(14% 10% 14% 10% round 24px)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: ".ab-ph", start: "top 85%" } });
-    gsap.from(".ab-row", { autoAlpha: 0, x: dirX(30), stagger: 0.08, duration: 1, scrollTrigger: { trigger: ".ab-list", start: "top 85%" } });
+    gsap.from(".ab-row", { x: dirX(30), stagger: 0.08, duration: 1, scrollTrigger: { trigger: ".ab-list", start: "top 85%" } });
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const d = reduce ? 0.001 : 0.75, e = "power3";
     movers.current = {
@@ -42,7 +40,6 @@ export default function Abcde() {
       ix: gsap.quickTo(zimg.current, "x", { duration: d, ease: e }), iy: gsap.quickTo(zimg.current, "y", { duration: d, ease: e }),
     };
     if (!reduce) gsap.from(lens.current, { scale: 0, duration: 1.2, ease: "back.out(1.6)", scrollTrigger: { trigger: ".ab-ph", start: "top 60%" } });
-    return () => split.revert();
   }, { scope: root });
 
   // keep the zoomed image the right size and the lens on its mole after resizes

@@ -87,6 +87,8 @@ export default function BookingSheet({ request, onClose }: { request: Req; onClo
   return (
     <>
       <div className={`ov ${open ? "open" : ""}`} onClick={onClose} aria-hidden />
+      {/* text-reveal opted OUT: the whole .sheet is in skipSelector — dialog copy
+          (incl. this close button) must be readable the instant it opens. */}
       <aside ref={panel} className={`sheet ${open ? "open" : ""}`} role="dialog" aria-modal="true" aria-label={L.booking.sheetAria} aria-hidden={!open} inert={!open}>
         <div className="sh-h">
           {step < 4 ? (

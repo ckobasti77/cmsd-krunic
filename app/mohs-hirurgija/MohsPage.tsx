@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import { ArrowRight, Bandaids, Check, Crosshair, EnvelopeSimple, Globe, GraduationCap, Microscope, Minus, Plus, Scissors, Syringe, Needle, Leaf, Stack, Swap } from "@phosphor-icons/react";
 const STEP_ICONS = [Syringe, Scissors, Microscope, Crosshair, Bandaids];
-import { gsap, SplitText, useGSAP, dirX } from "@/lib/gsap";
+import { gsap, useGSAP, dirX } from "@/lib/gsap";
 import { useUI } from "../components/UIProvider";
 import Rings from "../components/Rings";
 import MohsMap from "../components/MohsMap";
@@ -25,31 +25,24 @@ export default function MohsPage() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const isAr = lang === "ar"; // Arabic: char-splitting breaks glyph joining — animate whole lines instead.
-      const h = SplitText.create(".mh-hero h1", { type: isAr ? "lines" : "chars,lines", mask: "lines", aria: "none" });
-      gsap.from(isAr ? h.lines : h.chars, { yPercent: 110, stagger: isAr ? 0.12 : 0.025, duration: 1.4, ease: "expo.out", delay: 0.1 });
       gsap.from(".mh-hero .rings-bg .ring", { drawSVG: "0%", duration: 2.4, stagger: 0.08, ease: "power2.inOut" });
       gsap.from(".mh-hero .eye", { scale: 0, duration: 1.6, ease: "expo.out", delay: 0.5 });
       gsap.to(".mh-hero .rings-bg", { rotate: 60, ease: "none", scrollTrigger: { trigger: ".mh-hero", start: "top top", end: "bottom top", scrub: true } });
-      gsap.from(".mh-intro > *", { autoAlpha: 0, y: 24, stagger: 0.12, duration: 1.2, delay: 0.6 });
-      gsap.utils.toArray<HTMLElement>(".mp-h").forEach((el) => {
-        const s = SplitText.create(el, { type: "lines", mask: "lines" });
-        gsap.from(s.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: el, start: "top 82%" } });
-      });
-      gsap.from(".ind > div", { autoAlpha: 0, y: 30, stagger: 0.1, duration: 1, scrollTrigger: { trigger: ".ind", start: "top 85%" } });
-      gsap.from(".cmp > div", { autoAlpha: 0, y: 40, stagger: 0.15, duration: 1.2, scrollTrigger: { trigger: ".cmp", start: "top 85%" } });
-      gsap.from(".gs .g", { autoAlpha: 0, y: 40, stagger: 0.1, duration: 1.1, scrollTrigger: { trigger: ".gs", start: "top 85%" } });
+      gsap.from(".mh-intro > *", { y: 24, stagger: 0.12, duration: 1.2, delay: 0.6 });
+      gsap.from(".ind > div", { y: 30, stagger: 0.1, duration: 1, scrollTrigger: { trigger: ".ind", start: "top 85%" } });
+      gsap.from(".cmp > div", { y: 40, stagger: 0.15, duration: 1.2, scrollTrigger: { trigger: ".cmp", start: "top 85%" } });
+      gsap.from(".gs .g", { y: 40, stagger: 0.1, duration: 1.1, scrollTrigger: { trigger: ".gs", start: "top 85%" } });
       gsap.utils.toArray<HTMLElement>(".gs .gv").forEach((el) => {
         const end = Number(el.dataset.v), o = { v: end > 1000 ? end - 30 : 0 };
         gsap.to(o, { v: end, duration: 2.2, ease: "power3.out", onUpdate: () => { el.textContent = String(Math.round(o.v)); }, scrollTrigger: { trigger: ".gs", start: "top 85%" } });
       });
       gsap.from(".roles-ph", { clipPath: "inset(0% 0% 100% 0% round 22px)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: ".roles", start: "top 80%" } });
       gsap.fromTo(".roles-ph img", { yPercent: -8, scale: 1.12 }, { yPercent: 8, scale: 1.12, ease: "none", scrollTrigger: { trigger: ".roles", start: "top bottom", end: "bottom top", scrub: true } });
-      gsap.from(".role", { autoAlpha: 0, x: dirX(40), stagger: 0.12, duration: 1, scrollTrigger: { trigger: ".roles", start: "top 75%" } });
+      gsap.from(".role", { x: dirX(40), stagger: 0.12, duration: 1, scrollTrigger: { trigger: ".roles", start: "top 75%" } });
       gsap.fromTo(".hist-line i", { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: ".hist", start: "top 80%", end: "bottom 60%", scrub: 0.6 } });
-      gsap.from(".hp", { autoAlpha: 0, y: 30, stagger: 0.15, duration: 1, scrollTrigger: { trigger: ".hist", start: "top 80%" } });
-      gsap.from(".cls > div", { autoAlpha: 0, y: 30, rotate: 1.5, stagger: 0.1, duration: 1, scrollTrigger: { trigger: ".cls", start: "top 85%" } });
-      gsap.from(".otags span", { autoAlpha: 0, y: 12, stagger: 0.04, duration: 0.7, scrollTrigger: { trigger: ".otags", start: "top 90%" } });
+      gsap.from(".hp", { y: 30, stagger: 0.15, duration: 1, scrollTrigger: { trigger: ".hist", start: "top 80%" } });
+      gsap.from(".cls > div", { y: 30, rotate: 1.5, stagger: 0.1, duration: 1, scrollTrigger: { trigger: ".cls", start: "top 85%" } });
+      gsap.from(".otags span", { y: 12, stagger: 0.04, duration: 0.7, scrollTrigger: { trigger: ".otags", start: "top 90%" } });
       const lm = gsap.utils.selector(".lmap");
       gsap.from(lm(".rg"), { drawSVG: "0%", stagger: 0.15, duration: 1.4, scrollTrigger: { trigger: ".lmap", start: "top 80%" } });
       gsap.from(lm(".ax"), { drawSVG: "50% 50%", duration: 1.2, scrollTrigger: { trigger: ".lmap", start: "top 80%" } });
@@ -60,8 +53,8 @@ export default function MohsPage() {
       const tween = gsap.to(track, { x: () => -(track.scrollWidth - window.innerWidth), ease: "none",
         scrollTrigger: { trigger: ".hscroll", start: "top top", end: () => "+=" + (track.scrollWidth - window.innerWidth), pin: true, scrub: 0.8, invalidateOnRefresh: true } });
       gsap.utils.toArray<HTMLElement>(".hs-card").forEach((c) => {
-        gsap.from(c.querySelector("h3"), { yPercent: 60, autoAlpha: 0, duration: 1, scrollTrigger: { trigger: c, containerAnimation: tween, start: "left 80%" } });
-        gsap.from(c.querySelector(".n"), { xPercent: dirX(-30), autoAlpha: 0, duration: 1.2, scrollTrigger: { trigger: c, containerAnimation: tween, start: "left 85%" } });
+        // h3/p copy: global word reveal owns it (reveals as the card slides in)
+        gsap.from(c.querySelector(".n"), { xPercent: dirX(-30), duration: 1.2, scrollTrigger: { trigger: c, containerAnimation: tween, start: "left 85%" } });
       });
     });
   }, { scope: root });

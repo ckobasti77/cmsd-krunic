@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowRight, Check, FileArrowUp, Globe } from "@phosphor-icons/react";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { splitWords, restoreWords, afterLangHold } from "@/lib/textReveal";
 import { useUI } from "./UIProvider";
 import MohsMap from "./MohsMap";
 import { t, fmtPrice } from "@/lib/i18n";
@@ -36,11 +37,10 @@ export default function Mohs() {
   const [step, setStep] = useState(0);
   const [layer, setLayer] = useState(0);
   const cur = useRef({ s: -1, l: -1 });
+  const prevStep = useRef(-1);
 
   useGSAP(() => {
     const q = gsap.utils.selector(root);
-    const split = SplitText.create(q(".mohs h2"), { type: "lines", mask: "lines" });
-    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: root.current, start: "top 75%" } });
 
     const build = () => {
       const tl = gsap.timeline({ defaults: { ease: "power2.inOut", duration: 1 } });
@@ -75,8 +75,48 @@ export default function Mohs() {
       const tl = build();
       gsap.timeline({ scrollTrigger: { trigger: q(".map-pin")[0], start: "center center", end: "+=1600", pin: true, pinType: "transform", scrub: 0.8, anticipatePin: 1, onUpdate: (st) => onUpdate(st.progress) } }).add(tl);
     });
-    return () => split.revert();
   }, { scope: root });
+
+  // case-2 opt-out (steps-v has data-reveal="off"): pinned-step copy replays on
+  // the step's own clock with the shared splitter. Plain opacity only — NEVER
+  // autoAlpha (visibility would fight the global no-invisible-copy audit).
+  // cleanup runs on every step change, on unmount and on locale remount
+  // (LangView), which is the contract's "restore on step AND locale change".
+  useGSAP(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const prev = prevStep.current;
+    prevStep.current = step;
+    const els = Array.from(root.current!.querySelectorAll<HTMLElement>(".stepv")); // scoped, not global
+    if (prev >= 0 && prev !== step && els[prev]) {
+      ["b", "p"].forEach((sel) => {
+        const el = els[prev].querySelector<HTMLElement>(sel);
+        if (el) restoreWords(el);
+      });
+    }
+    const curEl = els[step];
+    if (!curEl) return;
+    ["b", "p"].forEach((sel) => {
+      const el = curEl.querySelector<HTMLElement>(sel);
+      if (!el) return;
+      restoreWords(el); // idempotent; clears a previous replay mid-tween
+      const play = () => {
+        const words = splitWords(el);
+        if (!words.length) return;
+        gsap.fromTo(words,
+          { opacity: 0, y: 14, filter: "blur(6px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out", stagger: 0.028, clearProps: "transform,filter", overwrite: true,
+            onComplete: () => el.setAttribute("data-reveal-state", "revealed") });
+      };
+      // Locale change: step copy stays WHOLE until the strict hold expires.
+      afterLangHold(() => { if (el.isConnected) play(); });
+    });
+    return () => {
+      els.forEach((e) => {
+        const b = e.querySelector<HTMLElement>("b"); if (b) restoreWords(b);
+        const p = e.querySelector<HTMLElement>("p"); if (p) restoreWords(p);
+      });
+    };
+  }, { scope: root, dependencies: [step] });
 
   return (
     <section ref={root} id="mohs" className="mohs" aria-labelledby="mohs-h">
@@ -84,7 +124,7 @@ export default function Mohs() {
         <div>
           <h2 id="mohs-h" className="h">{L.mohs.h2a} <em>{L.mohs.h2em}</em></h2>
           <p className="lead" style={{ marginTop: "1.2rem" }}>{L.mohs.lead}</p>
-          <div className="steps-v">
+          <div className="steps-v" data-reveal="off">
             {L.mohs.steps.map((s, i) => (
               <div key={s.t} className={`stepv ${i <= step ? "on" : ""}`}>
                 <b>{s.t} <span className="mono">{s.time}</span></b>

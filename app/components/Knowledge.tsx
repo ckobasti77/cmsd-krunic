@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { ArrowUpRight, InstagramLogo, Play, Plus } from "@phosphor-icons/react";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import Rings from "./Rings";
 import { ARTICLES_META } from "@/lib/data";
@@ -21,10 +21,7 @@ export default function Knowledge() {
   const faq: [string, string][] = [[L.knowledge.faqFirstQ, f ? L.knowledge.faqFirstA(dayLong(f.d, lang).toLowerCase(), f.t) : L.knowledge.faqFirstAFallback], ...(L.knowledge.faq as [string, string][])];
 
   useGSAP(() => {
-    const split = SplitText.create("#znanje .h2", { type: "lines", mask: "lines" });
-    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: root.current, start: "top 78%" } });
-    gsap.from(".reel", { autoAlpha: 0, y: 60, rotate: 2, stagger: 0.1, duration: 1.2, scrollTrigger: { trigger: ".reels", start: "top 85%" } });
-    return () => split.revert();
+    gsap.from(".reel", { y: 60, rotate: 2, stagger: 0.1, duration: 1.2, scrollTrigger: { trigger: ".reels", start: "top 85%" } });
   }, { scope: root });
 
   return (

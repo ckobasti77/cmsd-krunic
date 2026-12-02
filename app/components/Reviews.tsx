@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { GoogleLogo, Star } from "@phosphor-icons/react";
-import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { REVIEWS } from "@/lib/data";
 import { useUI } from "./UIProvider";
 import { t } from "@/lib/i18n";
@@ -36,8 +36,6 @@ export default function Reviews() {
   };
 
   useGSAP(() => {
-    const split = SplitText.create("#utisci .h2", { type: "lines", mask: "lines" });
-    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: root.current, start: "top 78%" } });
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const offs: (() => void)[] = [];
@@ -61,7 +59,6 @@ export default function Reviews() {
       return () => offs.forEach((f) => f());
     });
     mm.add("(prefers-reduced-motion: reduce)", () => { setPaused(true); });
-    return () => split.revert();
   }, { scope: root });
 
   return (

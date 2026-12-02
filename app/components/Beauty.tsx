@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { ArrowRight } from "@phosphor-icons/react";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import { BEAUTY_KEYS, BEAUTY_META } from "@/lib/data";
 import { t, fmtPrice } from "@/lib/i18n";
@@ -42,15 +42,12 @@ export default function Beauty() {
   const f = days.length ? firstFree(days, bk === "blefaroplastika" ? "zz" : "ma", 1)[0] : null;
 
   useGSAP(() => {
-    const split = SplitText.create("#lepa .h2", { type: "lines", mask: "lines" });
-    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: root.current, start: "top 78%" } });
     gsap.from(".face .fl", { drawSVG: "0%", duration: 2.2, stagger: 0.08, ease: "power2.inOut", scrollTrigger: { trigger: ".face", start: "top 80%" } });
-    gsap.from(".bk", { autoAlpha: 0, y: 40, duration: 1.2, scrollTrigger: { trigger: ".bk", start: "top 88%" } });
-    return () => split.revert();
+    gsap.from(".bk", { y: 40, duration: 1.2, scrollTrigger: { trigger: ".bk", start: "top 88%" } });
   }, { scope: root });
   const prev = useRef(0);
   useGSAP(() => {
-    gsap.from(".bdesc > *", { autoAlpha: 0, y: 14, duration: 0.7, stagger: 0.05 });
+    gsap.from(".bdesc > *", { y: 14, duration: 0.7, stagger: 0.05 });
     const imgs = gsap.utils.toArray<HTMLElement>(".bk-ph img");
     imgs.forEach((im, i) => gsap.set(im, { zIndex: i === bi ? 2 : i === prev.current ? 1 : 0, autoAlpha: i === bi || i === prev.current ? 1 : 0 }));
     if (prev.current !== bi && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { CalendarBlank, Car, ChatCircleText, CreditCard, EnvelopeSimple, NavigationArrow, Phone, TelegramLogo, WhatsappLogo } from "@phosphor-icons/react";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import ClinicMap from "./ClinicMap";
 import { CLINIC } from "@/lib/data";
@@ -12,12 +12,9 @@ export default function Contact() {
   const { book, toast, lang } = useUI();
   const L = t(lang);
   useGSAP(() => {
-    const split = SplitText.create(".contact .h2", { type: "lines", mask: "lines" });
-    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: root.current, start: "top 75%" } });
-    gsap.from(".cl > div", { autoAlpha: 0, y: 18, stagger: 0.08, duration: 0.9, scrollTrigger: { trigger: ".cl", start: "top 85%" } });
+    gsap.from(".cl > div", { y: 18, stagger: 0.08, duration: 0.9, scrollTrigger: { trigger: ".cl", start: "top 85%" } });
     gsap.from(".mapbox", { clipPath: "inset(10% 10% 10% 10% round 22px)", duration: 1.8, ease: "expo.inOut", scrollTrigger: { trigger: ".mapbox", start: "top 85%" } });
     gsap.fromTo(".giant", { xPercent: 6 }, { xPercent: -10, ease: "none", scrollTrigger: { trigger: ".giant", start: "top bottom", end: "bottom top", scrub: true } });
-    return () => split.revert();
   }, { scope: root });
 
   const msg = (app: string) => () => toast(L.contact.toastApp(app));

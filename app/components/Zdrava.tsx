@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowCounterClockwise, Bell, Camera, CheckCircle } from "@phosphor-icons/react";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { useUI } from "./UIProvider";
 import Rings from "./Rings";
 import { SERVICE_META, type SvcKey } from "@/lib/data";
@@ -34,8 +34,10 @@ function SkinCheck() {
     window.addEventListener("cmsd:quiz", f);
     return () => window.removeEventListener("cmsd:quiz", f);
   }, []);
+  // text-reveal removal: opacity/blur dropped from the quiz-state tween (the
+  // global word system owns copy opacity); transform part kept, replays per answer.
   useGSAP(() => {
-    gsap.from(".qanim", { autoAlpha: 0, y: 16, filter: "blur(6px)", duration: 0.8, stagger: 0.06 });
+    gsap.from(".qanim", { y: 16, duration: 0.8, stagger: 0.06 });
   }, { scope: card, dependencies: [i], revertOnUpdate: true });
 
   return (
@@ -44,7 +46,7 @@ function SkinCheck() {
       <div className="top"><span className="mono">{L.zdrava.title}</span><span className="mono num">{done ? L.zdrava.done : `${i + 1} / ${Q.length}`}</span></div>
       <div className="progress"><span style={{ transform: `scaleX(${i / Q.length})` }} /></div>
       {!done ? (<>
-        <div className="qq serif qanim">{Q[i]}</div>
+        <div className="qq serif qanim" data-reveal="text">{Q[i]}</div>
         <div className="qhist qanim">{a.map((v, k) => <span key={k} className={v === yes ? "y" : ""}>{QT[k]}: {v}</span>)}</div>
         <div className="yn qanim">{[L.zdrava.quiz.yes, L.zdrava.quiz.no].map((v) => <button key={v} onClick={() => setA([...a, v])}>{v}</button>)}</div>
         {i > 0 ? <button className="back qanim" onClick={() => setA(a.slice(0, -1))}><ArrowLeft size={15} /> {L.zdrava.back}</button>
@@ -80,11 +82,8 @@ export default function Zdrava() {
   const [img, setImg] = useState(ROWS[0].img);
 
   useGSAP((_, contextSafe) => {
-    const split = SplitText.create("#zdrava .h2", { type: "lines", mask: "lines" });
-    gsap.from(split.lines, { yPercent: 100, stagger: 0.08, duration: 1.2, scrollTrigger: { trigger: "#zdrava .sh", start: "top 82%" } });
-    gsap.from("#zdrava .sh .lead", { autoAlpha: 0, y: 20, duration: 1, scrollTrigger: { trigger: "#zdrava .sh", start: "top 80%" } });
-    gsap.from(".check", { clipPath: "inset(12% 8% 12% 8% round 24px)", autoAlpha: 0.4, duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: ".check", start: "top 85%" } });
-    gsap.from(".svc", { autoAlpha: 0, y: 30, stagger: 0.08, duration: 1, scrollTrigger: { trigger: ".svc-list", start: "top 85%" } });
+    gsap.from(".check", { clipPath: "inset(12% 8% 12% 8% round 24px)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: ".check", start: "top 85%" } });
+    gsap.from(".svc", { y: 30, stagger: 0.08, duration: 1, scrollTrigger: { trigger: ".svc-list", start: "top 85%" } });
     const mm = gsap.matchMedia();
     mm.add("(hover: hover) and (min-width: 821px)", () => {
       const xTo = gsap.quickTo(peek.current, "x", { duration: 0.6, ease: "power3" });
@@ -96,7 +95,6 @@ export default function Zdrava() {
       list.addEventListener("mousemove", move as EventListener); list.addEventListener("mouseenter", show); list.addEventListener("mouseleave", hide);
       return () => { list.removeEventListener("mousemove", move as EventListener); list.removeEventListener("mouseenter", show); list.removeEventListener("mouseleave", hide); };
     });
-    return () => split.revert();
   }, { scope: root });
 
   return (

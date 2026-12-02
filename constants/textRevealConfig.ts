@@ -44,6 +44,8 @@ export const skipSelector = [
   ".btn",
   ".chip",
   ".sr-only", // button/chip text + a11y-only content
+  ".peek", // cursor-following result preview: visibility-toggled popover copy
+  '[class*="maplibregl"]', // maplibre controls/attribution chrome
 ].join(", ");
 
 export const OFF_SELECTOR = '[data-reveal="off"]';
@@ -61,7 +63,7 @@ const EXEMPT = [[...SKIP_PARTS.map((s) => `${s}, ${s} *`), `${OFF_SELECTOR}, ${O
 // NOTE: do NOT split candidate selectors on "," — SPAN_CANDIDATE contains
 // commas inside :not(); each entry here is one atomic selector.
 export function compileRevealCss(): string {
-  const hidden = [...TAG_CANDIDATES, SPAN_CANDIDATE, '[data-reveal="text"] span'].map((sel) => `${sel}:not(${EXEMPT})`);
+  const hidden = [...TAG_CANDIDATES, SPAN_CANDIDATE, '[data-reveal="text"]'].map((sel) => `${sel}:not(${EXEMPT})`);
   return [
     `@media (prefers-reduced-motion: no-preference){`,
     `:where(${hidden.join(",")}){opacity:0}`,

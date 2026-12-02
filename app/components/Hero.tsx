@@ -1,7 +1,8 @@
 "use client";
 import { useRef } from "react";
 import { ArrowRight, LockSimple, Microscope, Scan, SealCheck, Sparkle } from "@phosphor-icons/react";
-import { gsap, SplitText, useGSAP, dirX } from "@/lib/gsap";
+import { gsap, useGSAP, dirX } from "@/lib/gsap";
+import { splitWords, restoreWords, afterLangHold } from "@/lib/textReveal";
 import { useUI } from "./UIProvider";
 import { t, fmtPrice } from "@/lib/i18n";
 import { firstFree, useDays } from "@/lib/slots";
@@ -28,25 +29,39 @@ export default function Hero() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const split = SplitText.create(".hero h1 .ln", { type: "lines", mask: "lines", linesClass: "split-line" });
+      // case-2 opt-out (data-reveal="off"): the hero heading animates on the
+      // hero's OWN clock, but with the shared splitter — word spans, never
+      // SplitText lines. clearProps keeps inline opacity:1 (the .reveal-word
+      // base rule is opacity:0; clearing opacity would re-hide the heading).
+      const lns = Array.from(root.current!.querySelectorAll<HTMLElement>("h1 .ln"));
+      const playHead = () => {
+        const words = lns.flatMap((ln) => splitWords(ln));
+        if (!words.length) return;
+        const order = [...words].sort(() => Math.random() - 0.5);
+        gsap.set(order, { opacity: 0, y: 14, filter: "blur(6px)" });
+        gsap.to(order, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out", stagger: 0.028, delay: 0.35, clearProps: "transform,filter",
+          onComplete: () => lns.forEach((ln) => ln.setAttribute("data-reveal-state", "revealed")) });
+      };
+      // Locale switch: the heading stays WHOLE through the strict hold window,
+      // then plays on the shared clock (a fresh mount plays immediately).
+      afterLangHold(() => { if (root.current?.isConnected) playHead(); });
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
       tl.fromTo(".lens", { "--iris": "6%" }, { "--iris": "120%", duration: 2.1, ease: "expo.inOut" }, 0)
         .from(".lens img", { scale: 1.32, duration: 2.6, ease: "expo.out" }, 0.1)
         .from(".reticle .tk", { drawSVG: "50% 50%", duration: 1.2, stagger: 0.04 }, 0.4)
         .to(".reticle", { autoAlpha: 0.35, duration: 1.2 }, 1.6)
-        .from(split.lines, { yPercent: 105, duration: 1.3, stagger: 0.09 }, 0.35)
         .from(".hero .lead", { autoAlpha: 0, y: 18, filter: "blur(6px)", duration: 1.2 }, 0.75)
         .from(".hero .row", { autoAlpha: 0, y: 24, duration: 1, stagger: 0.07 }, 0.9)
         .from(".seal", { autoAlpha: 0, y: -12, duration: 0.9 }, 1.5)
         .from(".slot", { autoAlpha: 0, x: dirX(-40), filter: "blur(8px)", duration: 1.2 }, 1.35);
       // gentle parallax of the photo as the hero leaves
       gsap.to(".lens img", { yPercent: 8, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
-      return () => split.revert();
+      return () => { lns.forEach(restoreWords); };
     });
   }, { scope: root });
 
   return (
-    <section ref={root} className="wrap hero" aria-label={L.hero.ariaIntro}>
+    <section ref={root} className="wrap hero" data-reveal="off" aria-label={L.hero.ariaIntro}>
       <div>
         <h1 className="h" aria-label={`${L.hero.h1a} ${L.hero.h1b}`}><span className="ln" style={{ display: "block" }} aria-hidden="true">{L.hero.h1a}</span><span className="ln" style={{ display: "block" }} aria-hidden="true"><em>{L.hero.h1b}</em></span></h1>
         <p className="lead">{L.hero.lead}</p>

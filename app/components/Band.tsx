@@ -20,6 +20,7 @@ export default function Band() {
   }, { scope: root });
   return (
     <div ref={root} className="band" aria-label={L.band.aria}>
+      {/* text-reveal opted OUT: continuous marquee, decorative (skipSelector .band) */}
       <div className="band-track">
         {[...L.band.items, ...L.band.items].map(([a, b], i) => (
           <span key={i} className="band-item" aria-hidden={i >= L.band.items.length}>{a} <i>{b}</i> <Asterisk size={26} weight="bold" /></span>

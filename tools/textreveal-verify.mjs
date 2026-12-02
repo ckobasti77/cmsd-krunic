@@ -8,6 +8,8 @@ import { chromium } from "playwright-core";
 const BASE = process.argv[2] || "http://localhost:3171";
 const ROUTE = process.argv[3] || "/";
 const REDUCED = process.argv.includes("--reduced");
+// copy we never own (mirrors skipSelector): their visibility is not ours to audit
+const NOT_OURS = '.util,.hdr,.ribbon,.mbar,.drawer,.sheet,.footer,.rv,.band,input,textarea,select,label,.drop,.toast,.btn,.chip,.sr-only,.peek,[class*="maplibregl"],[data-reveal="off"],[data-reveal="off"] *';
 const B = await chromium.launch({ executablePath: "/opt/playwright/chromium-1255/chrome-linux64/chrome" });
 const ctx = await B.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: REDUCED ? "reduce" : "no-preference" });
 const p = await ctx.newPage();
@@ -23,9 +25,9 @@ await p.evaluate(async () => {
   }
 });
 await p.waitForTimeout(3500); // let the last tweens finish
-const inv = await p.evaluate(() => [...document.querySelectorAll("*")]
-  .filter((e) => e.offsetParent && e.textContent.trim() && getComputedStyle(e).opacity === "0")
-  .map((e) => e.tagName + "." + (e.className && e.className.toString ? e.className.toString().split(" ").join(".") : "")));
+const inv = await p.evaluate((NOT_OURS) => [...document.querySelectorAll("*")]
+  .filter((e) => e.offsetParent && e.textContent.trim() && getComputedStyle(e).opacity === "0" && !e.closest(NOT_OURS))
+  .map((e) => e.tagName + "." + (e.className && e.className.toString ? e.className.toString().split(" ").join(".") : "")), NOT_OURS);
 const pending = await p.evaluate(() => document.querySelectorAll('[data-reveal-state="pending"]').length);
 const words = await p.evaluate(() => document.querySelectorAll(".reveal-word").length);
 const claimed = await p.evaluate(() => document.querySelectorAll("[data-reveal-state]").length);
